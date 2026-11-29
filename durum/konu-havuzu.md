@@ -53,7 +53,7 @@ Görev her çalıştığında yayin-gunlugu.json'da **son 30 günde kullanılmam
 - R: Antibiyotikten sonra bağırsağına ne olur? ✅ (27.11.2026 akşam)
 
 ## Bütirat ve bağırsak duvarı
-- R: Bütirat nedir? Bağırsak duvarının yakıtı — eksik olunca ne olur
+- R: Bütirat nedir? Bağırsak duvarının yakıtı — eksik olunca ne olur ✅ (29.11.2026 akşam)
 - K: Bağırsak duvarı yıprandığında vücudun verdiği 5 sinyal ✅ (28.11.2026 öğle, 4 işaret)
 - R: Bağırsak duvarı neden kendini yenileyemez hale gelir?
 
