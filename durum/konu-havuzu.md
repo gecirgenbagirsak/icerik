@@ -31,7 +31,7 @@ Görev her çalıştığında yayin-gunlugu.json'da **son 30 günde kullanılmam
 - R: Akşam olunca karnın neden balon gibi şişiyor? ✅ (17.11.2026 YouTube)
 - K: Şişkinliğin 5 gizli sebebi (flora dengesizliği, hassaslaşmış bağırsak duvarı, sindirim enzimi yetersizliği, stres–bağırsak ekseni, gıda hassasiyeti) ✅ (27.11.2026 öğle, 4 sebep)
 - R: Kabızlık ile ishal arasında gidip gelmek ne anlatıyor?
-- K: "Her şeyi denedim ama geçmiyor": şikâyetlerin neden geri geldiği
+- K: "Her şeyi denedim ama geçmiyor": şikâyetlerin neden geri geldiği ✅ (29.11.2026 öğle)
 
 ## Reflü ve mide
 - R: Uzun süre mide ilacı kullanmanın gözden kaçan yanı: emilim
