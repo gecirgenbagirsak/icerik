@@ -34,7 +34,7 @@ Görev her çalıştığında yayin-gunlugu.json'da **son 30 günde kullanılmam
 - K: "Her şeyi denedim ama geçmiyor": şikâyetlerin neden geri geldiği ✅ (29.11.2026 öğle)
 
 ## Reflü ve mide
-- R: Uzun süre mide ilacı kullanmanın gözden kaçan yanı: emilim
+- R: Uzun süre mide ilacı kullanmanın gözden kaçan yanı: emilim ✅ (30.11.2026 akşam)
 - K: Reflünün sanılmayan 4 kaynağı ✅ (22.11.2026 öğle)
 
 ## Cilt – bağırsak ekseni
