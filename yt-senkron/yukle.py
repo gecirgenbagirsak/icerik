@@ -85,21 +85,26 @@ def yukle(yt, video, ogr, kanal):
 
 
 def kapak_tak(yt, vid, ogr, kanal, video=None):
-    """Videoya premium kapağı takar. Release'te kapak yoksa videodan yerinde üretir; 3 kez dener.
+    """Videoya premium kapağı takar; 3 kez dener.
+    Kapak, yükleme anında videodan yüz odaklı yöntemle (ozgun.kapak) yeniden üretilir; böylece kuyruktaki
+    eski (yüzü görünmeyen) Release kapakları kullanılmaz. Üretim başarısızsa Release'teki kapağa düşer.
     Hiçbir video kapaksız kalmasın diye başarısızsa False döner (sonraki çalışmada tekrar denenir)."""
     kapak = f"/tmp/{ogr['id']}_{kanal}.jpg"
-    if not os.path.exists(kapak) and not asset_indir(f"{ogr['id']}_{kanal}.jpg", kapak):
+    if not os.path.exists(kapak):
         try:
             if not video:
                 video = f"/tmp/{ogr['id']}.mp4"
                 if not os.path.exists(video) and not asset_indir(f"{ogr['id']}.mp4", video):
-                    return False
-            from ozgun import kapak as kapak_uret
-            kapak_uret(video, ogr["baslik"][kanal].replace(" #shorts", ""), kanal, kapak)
-            print("  kapak Release'te yoktu, videodan üretildi")
+                    raise RuntimeError("video arşivde yok")
+            import ozgun
+            ozgun.kapak(video, ogr["baslik"][kanal].replace(" #shorts", ""), kanal, kapak)
+            print(f"  kapak videodan üretildi ({'yüz bulundu' if ozgun._SON_YUZ else 'yüz bulunamadı'})")
         except Exception as e:
-            print(f"  kapak üretilemedi: {e}")
-            return False
+            print(f"  kapak üretilemedi ({e}); Release'teki kapak deneniyor")
+            if os.path.exists(kapak):
+                os.remove(kapak)
+            if not asset_indir(f"{ogr['id']}_{kanal}.jpg", kapak):
+                return False
     for deneme in range(3):
         try:
             yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(kapak)).execute()

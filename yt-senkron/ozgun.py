@@ -259,21 +259,95 @@ def _kare_puani(im):
     return netlik * poz * kontrast
 
 
+_KASKAD = None
+_SON_YUZ = None       # son seçilen karedeki yüz (kayıt / denetim için)
+
+
+def _yuz_bul(im):
+    """Karedeki en büyük, net, ön cepheden yüzü (x, y, w, h) olarak döndürür; yoksa None.
+    Yanlış alarmı azaltmak için iki ayrı OpenCV yüz modeli de aynı yeri yüz saymalı."""
+    global _KASKAD
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return None
+    if not hasattr(cv2, "CascadeClassifier"):              # OpenCV 5: yüz modeli yok -> eski yönteme düş
+        return None
+    if _KASKAD is None:
+        _KASKAD = [cv2.CascadeClassifier(cv2.data.haarcascades + ad) for ad in
+                   ("haarcascade_frontalface_alt2.xml", "haarcascade_frontalface_default.xml")]
+    olcek = 640 / im.width
+    gri = cv2.cvtColor(np.array(im.resize((640, round(im.height * olcek)))), cv2.COLOR_RGB2GRAY)
+    gri = cv2.equalizeHist(gri)
+    min_boy = max(28, int(min(gri.shape) * 0.07))
+    a = _KASKAD[0].detectMultiScale(gri, 1.08, 5, minSize=(min_boy, min_boy))
+    b = _KASKAD[1].detectMultiScale(gri, 1.08, 6, minSize=(min_boy, min_boy))
+    adaylar = []
+    for (x, y, w, h) in a:
+        for (x2, y2, w2, h2) in b:
+            kes = max(0, min(x + w, x2 + w2) - max(x, x2)) * max(0, min(y + h, y2 + h2) - max(y, y2))
+            if kes > 0.5 * min(w * h, w2 * h2):
+                adaylar.append((x, y, w, h))
+                break
+    if not adaylar:
+        return None
+    x, y, w, h = max(adaylar, key=lambda r: r[2] * r[3])
+    return tuple(round(v / olcek) for v in (x, y, w, h))
+
+
+def _yuz_puani(im, yuz):
+    """Yüzlü karenin puanı: yüz büyük, net, iyi pozlanmış ve kadrajın kenarına yapışık değilse yüksek."""
+    x, y, w, h = yuz
+    bolge = im.crop((x, y, x + w, y + h)).convert("L").resize((128, 128))
+    netlik = min(ImageStat.Stat(bolge.filter(ImageFilter.FIND_EDGES)).var[0] / 300, 1.5)
+    parlak = ImageStat.Stat(bolge).mean[0]
+    poz = 1.0 - min(abs(parlak - 135) / 135, 0.8)
+    boy = min(h / im.height, 0.45) / 0.45
+    kenar = 1.0
+    if x < im.width * 0.03 or x + w > im.width * 0.97 or y < im.height * 0.02:
+        kenar = 0.4                                        # yüz kadrajdan taşıyor
+    return 10 + 100 * (0.35 + boy) * netlik * poz * kenar * _goz_carpani(im, yuz)
+
+
+def _goz_carpani(im, yuz):
+    """Gözler açık ve kameraya dönükse 1.0; tek göz 0.75; göz yoksa (kırpma, yan bakış) 0.5."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return 1.0
+    x, y, w, h = yuz
+    ust = im.crop((x, y + int(h * 0.15), x + w, y + int(h * 0.6))).convert("L").resize((200, 90))
+    gri = cv2.equalizeHist(np.array(ust))
+    goz = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_eye.xml")
+    n = len(goz.detectMultiScale(gri, 1.05, 4, minSize=(22, 22), maxSize=(80, 80)))
+    return 1.0 if n >= 2 else (0.75 if n == 1 else 0.5)
+
+
 def en_iyi_kare(video, gecici):
-    """Videonun %12-%82 arasından 9 kare alır, en net ve iyi pozlanmış kareyi döndürür."""
+    """Videonun %6-%94 arasından 28 kare alır. Yüz görünen kareler her zaman önce gelir; aralarından
+    yüzü en büyük, en net ve en iyi pozlanmış olan seçilir. Yüz yoksa en net kare döner.
+    Seçilen yüzün konumu kare.info['yuz'] içinde taşınır (kırpma yüzü ortalar)."""
     sure = _video_sure(video)
     adaylar = []
-    for i, oran in enumerate([0.12, 0.2, 0.28, 0.36, 0.44, 0.52, 0.6, 0.7, 0.82]):
+    oranlar = [0.06 + i * (0.88 / 27) for i in range(28)]
+    for i, oran in enumerate(oranlar):
         yol = f"{gecici}.{i}.png"
         r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{max(0.5, sure * oran):.2f}", "-i", video,
                             "-frames:v", "1", yol])
         if r.returncode == 0 and os.path.exists(yol):
             im = Image.open(yol).convert("RGB")
-            adaylar.append((_kare_puani(im), im))
             os.remove(yol)
+            yuz = _yuz_bul(im)
+            puan = _yuz_puani(im, yuz) if yuz else min(_kare_puani(im) / 4000, 5)
+            adaylar.append((puan, im, yuz))
     if not adaylar:
         raise RuntimeError("videodan kare alınamadı")
-    return max(adaylar, key=lambda x: x[0])[1]
+    global _SON_YUZ
+    _, im, yuz = max(adaylar, key=lambda x: x[0])
+    im.info["yuz"] = _SON_YUZ = yuz
+    return im
 
 
 def _rotus(im):
@@ -282,9 +356,25 @@ def _rotus(im):
     return im.filter(ImageFilter.UnsharpMask(radius=2.2, percent=90, threshold=2))
 
 
-def _kapla(im, w, h, dikey_kay=0.4):
-    """Görseli w x h alanı tamamen kaplayacak şekilde ölçekler ve kırpar (yüz genelde üst-ortada)."""
+def _kapla(im, w, h, dikey_kay=0.4, yuz_hedef=None):
+    """Görseli w x h alanı tamamen kaplayacak şekilde ölçekler ve kırpar.
+    yuz_hedef=(x, y, boy): karede yüz bulunduysa yüz merkezi çıktıda (x, y) noktasına, yüz yüksekliği
+    yaklaşık 'boy' piksele getirilir; yüz yazı alanına girmesin ve kesilmesin diye gerekirse yakınlaştırılır."""
     o = max(w / im.width, h / im.height)
+    yuz = im.info.get("yuz")
+    if yuz and yuz_hedef:
+        fx, fy = yuz[0] + yuz[2] / 2, yuz[1] + yuz[3] / 2
+        tx, ty, tb = yuz_hedef
+        s = min(max(o, tb / yuz[3]), max(o, 2.6))
+        for _ in range(8):                                  # yüz hedef noktaya oturana kadar yakınlaş
+            gw, gh = max(w, round(im.width * s)), max(h, round(im.height * s))
+            x0 = min(max(0, round(fx * s - tx)), gw - w)
+            y0 = min(max(0, round(fy * s - ty)), gh - h)
+            if abs(fx * s - x0 - tx) < w * 0.12 or s >= 3.2:
+                break
+            s *= 1.12
+        im = im.resize((gw, gh), Image.LANCZOS)
+        return im.crop((x0, y0, x0 + w, y0 + h))
     im = im.resize((max(w, round(im.width * o)), max(h, round(im.height * o))), Image.LANCZOS)
     x0 = (im.width - w) // 2
     y0 = int((im.height - h) * dikey_kay)
@@ -434,7 +524,10 @@ def _kapak_yatay(kare, baslik, kanal):
     st, k = KAPAK_STIL[kanal], KANALLAR[kanal]
     W, H = 1920, 1080
     gorsel_w = 1180
-    foto = _rotus(_kapla(kare, gorsel_w, H, 0.35))
+    # yüz, yazı panelinin koyulaştığı bölgeden uzakta ve büyük dursun:
+    # anahtar -> görsel solda, yüz merkezi x≈390;  gidersiz -> görsel sağda, yüz merkezi x≈1530 (görselde 790)
+    yuz_x = 390 if st["gorsel"] == "sol" else 790
+    foto = _rotus(_kapla(kare, gorsel_w, H, 0.35, (yuz_x, 400, 300)))
     zemin = _degrade(W, H, st["koyu"], st["orta"]) if st["gorsel"] == "sag" else _degrade(W, H, st["orta"], st["koyu"])
     # zemine fotoğrafın bulanık hâli: panel düz renk görünmesin, derinlik kazansın
     bul = _kapla(kare, W, H, 0.35).filter(ImageFilter.GaussianBlur(40))
@@ -491,7 +584,7 @@ def _kapak_yatay(kare, baslik, kanal):
 def _kapak_dikey(kare, baslik, kanal):
     st, k = KAPAK_STIL[kanal], KANALLAR[kanal]
     W, H = 1080, 1920
-    img = _rotus(_kapla(kare, W, H, 0.3))
+    img = _rotus(_kapla(kare, W, H, 0.3, (W // 2, 560, 340)))   # yüz üst bölümde, yazı alanının üstünde
     img = _vinyet(img, 0.45)
     # alt yarı: kanal renginde koyu degrade (yazı alanı)
     alt = _maske_cizgisel(W, H, int(H * 0.40), int(H * 0.78), "asagi")
@@ -524,10 +617,19 @@ def _kapak_dikey(kare, baslik, kanal):
     return img
 
 
-def kapak(video, baslik, kanal, hedef, dikey=None):
+def kapak(video, baslik, kanal, hedef, dikey=None, kare_sn=None, yuz=None):
     """Premium kapak üretir. dikey=None ise videonun yönüne göre karar verilir
-    (dikey video / Shorts -> 1080x1920, yatay -> 1920x1080)."""
-    kare = en_iyi_kare(video, hedef + ".kare")
+    (dikey video / Shorts -> 1080x1920, yatay -> 1920x1080).
+    Elle düzeltme: kare_sn = kapakta kullanılacak saniye, yuz = (x, y, w, h) o karede öne çıkarılacak yüz."""
+    if kare_sn is None:
+        kare = en_iyi_kare(video, hedef + ".kare")
+    else:
+        yol = hedef + ".kare.png"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{kare_sn:.2f}", "-i", video,
+                        "-frames:v", "1", yol], check=True)
+        kare = Image.open(yol).convert("RGB")
+        os.remove(yol)
+        kare.info["yuz"] = tuple(yuz) if yuz else _yuz_bul(kare)
     if dikey is None:
         dikey = kare.height > kare.width
     img = _kapak_dikey(kare, baslik, kanal) if dikey else _kapak_yatay(kare, baslik, kanal)
