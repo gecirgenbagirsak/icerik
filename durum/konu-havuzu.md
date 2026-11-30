@@ -18,7 +18,7 @@ Görev her çalıştığında yayin-gunlugu.json'da **son 30 günde kullanılmam
 - R: "Tahlillerim temiz ama şikâyetim geçmiyor" (BİLGİ §11) ✅ (21.11.2026 akşam)
 
 ## Demir eksikliği (en çok ilgi)
-- K: Demir eksikliğinin gözden kaçan 6 belirtisi (saç dökülmesi, tırnak kırılması, buz yeme isteği, nefes darlığı, soğuk eller, halsizlik) → hepsinin ortak kaynağı → DM
+- K: Demir eksikliğinin gözden kaçan 6 belirtisi (saç dökülmesi, tırnak kırılması, buz yeme isteği, nefes darlığı, soğuk eller, halsizlik) → hepsinin ortak kaynağı → DM ✅ (30.11.2026 öğle, 5 işaret)
 - R: "Demir ilacı kullanıyorum ama yükselmiyor" — sorun alımda değil emilimde olabilir ✅ (17.11.2026 akşam)
 - K: Ferritinin neden dolmadığı: 4 gizli sebep (emilim sorunu, bağırsak iltihabı, gizli kayıp, mide asidinin baskılanması)
 - R: Demir yükseliyor sonra tekrar düşüyor: bu döngünün sebebi
