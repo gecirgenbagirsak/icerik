@@ -38,7 +38,7 @@ Görev her çalıştığında yayin-gunlugu.json'da **son 30 günde kullanılmam
 - K: Reflünün sanılmayan 4 kaynağı ✅ (22.11.2026 öğle)
 
 ## Cilt – bağırsak ekseni
-- R: Sivilceler geçmiyorsa sebebi bağırsakta olabilir
+- R: Sivilceler geçmiyorsa sebebi bağırsakta olabilir ✅ (01.12.2026 akşam)
 - K: Bağırsak ile cilt arasındaki bağ: 4 işaret (akne, egzama, kızarıklık, kuruluk) ve neden aynı kaynaktan beslenirler
 
 ## Yorgunluk, beyin sisi, ruh hali
