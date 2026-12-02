@@ -1,553 +1,571 @@
 [
- {
-  "tarih": "2026-11-17",
-  "slot": "test",
-  "format": "karusel",
-  "konu": "Bağırsağın yardım istiyor olabilir: 5 işaret",
-  "klasor": "icerik/2026-11-18-ornek-v2",
-  "pixabay": [
-   6080984,
-   2493327,
-   1850268,
-   3805349,
-   1851143,
-   4941765,
-   1085063,
-   5678998
-  ],
-  "instagram": "https://www.instagram.com/p/Df2PDGCjWK0/"
- },
- {
-  "tarih": "2026-11-17",
-  "slot": "test",
-  "format": "reels",
-  "konu": "Bağırsak duvarı neden geçirgen olur?",
-  "klasor": "icerik/2026-11-18-ornek-v2",
-  "pixabay": [
-   168342,
-   349469,
-   94791,
-   81025,
-   44637,
-   79170,
-   356885,
-   61678,
-   71125,
-   208770
-  ],
-  "youtube": "https://youtube.com/shorts/PamQRSP3Xaw",
-  "not": "YouTube'a private test olarak yüklendi, kullanıcı herkese açtı. Instagram'da reels olarak paylaşılmadı."
- },
- {
-  "tarih": "2026-11-17",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Akşam olunca karnın neden balon gibi şişiyor?",
-  "klasor": "medya/2026-11-17-aksam (bulutta kaldı)",
-  "pixabay": [
-   61699
-  ],
-  "youtube": "https://youtube.com/shorts/ZQE98j8r98E",
-  "instagram": null,
-  "not": "Bulut testi: GitHub erişimi kapalı olduğu için Instagram paylaşılamadı, sadece YouTube."
- },
- {
-  "tarih": "2026-11-17",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Demir ilacı kullanıyorum ama yükselmiyor — sorun emilimde olabilir",
-  "klasor": "medya/2026-11-17-aksam",
-  "pixabay": [
-   83875,
-   233390,
-   57049,
-   78736,
-   46989,
-   61682,
-   11604,
-   83870
-  ],
-  "instagram": "https://www.instagram.com/reel/Df2WWAhiJSu/",
-  "youtube": "https://youtube.com/shorts/9DHCGSQ8qMQ"
- },
- {
-  "tarih": "2026-11-18",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Lif de yedim su da içtim, yine gidemiyorum: kabızlığın gözden kaçan 4 sebebi",
-  "klasor": "medya/2026-11-18-ogle",
-  "pixabay": [
-   5308379,
-   6059889,
-   2637841,
-   3087585,
-   2385799,
-   5505598,
-   1274056
-  ],
-  "instagram": "https://www.instagram.com/p/Df4JuRCiCLD/",
-  "youtube": "https://youtube.com/shorts/wdf4GI4UyZI"
- },
- {
-  "tarih": "2026-11-18",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Yediğim her şey dokunuyor — yemekten sonra tuvalete koşmanın sebebi",
-  "klasor": "medya/2026-11-18-aksam",
-  "pixabay": [
-   25033,
-   44646,
-   135138,
-   124252,
-   44647,
-   43459,
-   174003
-  ],
-  "instagram": "https://www.instagram.com/reel/Df5AxgpFkI1/",
-  "youtube": "https://youtube.com/shorts/_qiEH_VvbR4"
- },
- {
-  "tarih": "2026-11-19",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Demir içiyorum ama yükselmiyor: 3 gizli kilit (emilim, iltihap, mide)",
-  "klasor": "medya/2026-11-19-ogle",
-  "pixabay": [
-   377438,
-   9828897,
-   2681502,
-   2590564,
-   1617909,
-   2594435
-  ],
-  "instagram": "https://www.instagram.com/p/Df6ufq8jm-b/",
-  "youtube": "https://youtube.com/shorts/kcidFrwKqWM"
- },
- {
-  "tarih": "2026-11-19",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Bir hafta kabız, bir hafta ishal — bağırsak neden karar veremiyor?",
-  "klasor": "medya/2026-11-19-aksam",
-  "pixabay": [
-   61706,
-   151295,
-   61702,
-   365916,
-   113861,
-   349792,
-   151297,
-   34473
-  ],
-  "instagram": "https://www.instagram.com/reel/Df7lX7jk4QZ/",
-  "youtube": "https://youtube.com/shorts/gpp60RXEWGw"
- },
- {
-  "tarih": "2026-11-20",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Sürekli ishal: yediklerin vücuduna hiç uğramadan gidiyor olabilir — 5 sebep",
-  "klasor": "medya/2026-11-20-ogle",
-  "pixabay": [
-   413690,
-   2609115,
-   3096733,
-   2042536,
-   1492052,
-   2191104,
-   2048905,
-   9849092
-  ],
-  "instagram": "https://www.instagram.com/p/Df9Tjg7kcoj/",
-  "youtube": "https://youtube.com/shorts/zIUDmKV23VA"
- },
- {
-  "tarih": "2026-11-20",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "8 saat uyuyorum, yorgun kalkıyorum — yorgunluğun bağırsak bağlantısı",
-  "klasor": "medya/2026-11-20-aksam",
-  "pixabay": [
-   224421,
-   83874,
-   31672,
-   20564,
-   236256,
-   27230,
-   149477
-  ],
-  "instagram": "https://www.instagram.com/reel/Df-KVAdlLtQ/",
-  "youtube": "https://youtube.com/shorts/i7wsWMIoxGM"
- },
- {
-  "tarih": "2026-11-21",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Her kremi denedim, sivilcem geçmiyor: cilt bağırsağın aynası",
-  "klasor": "medya/2026-11-21-ogle",
-  "pixabay": [
-   1606765,
-   4664847,
-   2359653,
-   10110207,
-   6664876,
-   4331973,
-   10309858
-  ],
-  "instagram": "https://www.instagram.com/p/Df_4KIPivth/",
-  "youtube": "https://youtube.com/shorts/M2UjuQedBtQ"
- },
- {
-  "tarih": "2026-11-21",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Tahlillerim temiz ama şikâyetim geçmiyor",
-  "klasor": "medya/2026-11-21-aksam",
-  "pixabay": [
-   346861,
-   293081,
-   26732,
-   49814,
-   83864,
-   148597,
-   143376
-  ],
-  "instagram": "https://www.instagram.com/reel/DgAvGWcjUQs/",
-  "youtube": "https://youtube.com/shorts/tusmQtBIMYA"
- },
- {
-  "tarih": "2026-11-22",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Göğsüm yanıyor, ekşi su geliyor: reflünün sanılmayan 4 kaynağı",
-  "klasor": "medya/2026-11-22-ogle",
-  "pixabay": [
-   3082830,
-   8512733,
-   6759823,
-   2630140,
-   3186730,
-   1879453,
-   2096998
-  ],
-  "instagram": "https://www.instagram.com/p/DgCdL5CDC0V/",
-  "youtube": "",
-  "not": "YouTube yuklemesi uploadLimitExceeded hatasi verdi (gunluk yukleme limiti)"
- },
- {
-  "tarih": "2026-11-22",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Sabah düz, akşam 6 aylık hamile gibi — akşam şişkinliğinin sebebi",
-  "klasor": "medya/2026-11-22-aksam",
-  "pixabay": [
-   1015,
-   38084,
-   11608,
-   119969,
-   20112,
-   184541,
-   47551,
-   1049
-  ],
-  "instagram": "https://www.instagram.com/reel/DgDUkJaD8NC/",
-  "youtube": "https://youtube.com/shorts/86fda6Clf9c"
- },
- {
-  "tarih": "2026-11-23",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Probiyotik kullandım, fark etmedi: 4 olası sebep",
-  "klasor": "medya/2026-11-23-ogle",
-  "pixabay": [
-   3079060,
-   3069032,
-   2868705,
-   4804263,
-   7582123,
-   5801502,
-   2699801
-  ],
-  "instagram": "https://www.instagram.com/p/DgFBxlljKbg/",
-  "youtube": "https://youtube.com/shorts/7lL3rVkzQjo"
- },
- {
-  "tarih": "2026-11-23",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "3 gündür tuvalete çıkamadım — bağırsak tembel değil, aç olabilir",
-  "klasor": "medya/2026-11-23-aksam",
-  "pixabay": [
-   352726,
-   25028,
-   84374,
-   84372,
-   25028,
-   206173,
-   119967,
-   164360
-  ],
-  "instagram": "https://www.instagram.com/reel/DgF461qjVyK/",
-  "youtube": "https://youtube.com/shorts/TZyMlHokqzg"
- },
- {
-  "tarih": "2026-11-24",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Bağırsak florası neden bozulur: 4 tetikleyici",
-  "klasor": "medya/2026-11-24-ogle",
-  "pixabay": [
-   2821941,
-   8287535,
-   833085,
-   10274921,
-   3442227,
-   2786277,
-   4171740
-  ],
-  "instagram": "https://www.instagram.com/p/DgHm1LZiCY3/",
-  "youtube": "https://youtube.com/shorts/PegrPwjfRB0"
- },
- {
-  "tarih": "2026-11-24",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Serum oldum, 3 ay sonra yine düştü — demir neden depoda tutunamıyor",
-  "klasor": "medya/2026-11-24-aksam",
-  "pixabay": [
-   272619,
-   299667,
-   354150,
-   94792,
-   26799,
-   35461,
-   299669,
-   174615
-  ],
-  "instagram": "https://www.instagram.com/reel/DgIdbAvDfkD/",
-  "youtube": "https://youtube.com/shorts/DWFTsFrmj9g"
- },
- {
-  "tarih": "2026-11-26",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Sürekli hastalanıyorsan: bağırsakla bağlantılı 4 olası sebep",
-  "klasor": "medya/2026-11-26-ogle",
-  "pixabay": [
-   698964,
-   1853400,
-   1064659,
-   2171052,
-   1733352,
-   841165,
-   2564506
-  ],
-  "instagram": "https://www.instagram.com/p/DgMwSTlDOLR/",
-  "youtube": "https://youtube.com/shorts/U8UGx4G2GXM"
- },
- {
-  "tarih": "2026-11-26",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Moralin sebepsiz mi düşük? Serotoninin %90'ı bağırsakta",
-  "klasor": "medya/2026-11-26-aksam",
-  "pixabay": [
-   106087,
-   350293,
-   143567,
-   85063,
-   361707,
-   32630,
-   139743,
-   979
-  ],
-  "instagram": "https://www.instagram.com/reel/DgNnHGrhYLo/",
-  "youtube": "https://youtube.com/shorts/AMiIRtctgo0"
- },
- {
-  "tarih": "2026-11-27",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Az yesem de şişiyorum: 4 olası sebep",
-  "klasor": "medya/2026-11-27-ogle",
-  "pixabay": [
-   5308379,
-   1850268,
-   6059889,
-   3061663,
-   2637841,
-   865110,
-   5505598
-  ],
-  "instagram": "https://www.instagram.com/p/DgPWJw7jDfN/",
-  "youtube": "https://youtube.com/shorts/Okwu1Ifms4M"
- },
- {
-  "tarih": "2026-11-27",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Antibiyotik bitti ama bağırsak düzelmedi — flora bahçesi",
-  "klasor": "medya/2026-11-27-aksam",
-  "pixabay": [
-   44637,
-   5448,
-   361689,
-   44759,
-   44647,
-   83875,
-   233390,
-   170258
-  ],
-  "instagram": "https://www.instagram.com/reel/DgQL4tVOScy/",
-  "youtube": "https://youtube.com/shorts/Ql_eKLaX_KU"
- },
- {
-  "tarih": "2026-11-28",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Bağırsak süzgeci yıprandığında 4 işaret (geçirgen bağırsak)",
-  "klasor": "medya/2026-11-28-ogle",
-  "pixabay": [
-   2563615,
-   2493327,
-   3126444,
-   8750234,
-   7826175,
-   5721371,
-   1867874
-  ],
-  "instagram": "https://www.instagram.com/p/DgR5wjBjJLG/",
-  "youtube": "https://youtube.com/shorts/77Yez1eeFQ8"
- },
- {
-  "tarih": "2026-11-28",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Tatlı krizi neden bu kadar güçlü — bağırsak florası bağlantısı",
-  "klasor": "medya/2026-11-28-aksam",
-  "pixabay": [
-   3952,
-   186709,
-   12669,
-   321183,
-   284334,
-   348334,
-   272239,
-   293074
-  ],
-  "instagram": "https://www.instagram.com/reel/DgSwlA1KIWZ/",
-  "youtube": "https://youtube.com/shorts/rxdKgRtuAbQ"
- },
- {
-  "tarih": "2026-11-29",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Her şeyi denedim ama geçmiyor: şikâyet neden geri geliyor (4 olası sebep)",
-  "klasor": "medya/2026-11-29-ogle",
-  "pixabay": [
-   2590564,
-   4364282,
-   2821941,
-   4721324,
-   3913086,
-   4367407,
-   9849100
-  ],
-  "instagram": "https://www.instagram.com/p/DgUeyc1DPwu/",
-  "youtube": "https://youtube.com/shorts/T-c3nk54Gm0"
- },
- {
-  "tarih": "2026-11-29",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Bütirat: bağırsak hücrelerinin yakıtı — bağırsak yakıtsız mı kalmış?",
-  "klasor": "medya/2026-11-29-aksam",
-  "pixabay": [
-   168342,
-   61706,
-   13305,
-   9854,
-   55691,
-   22318,
-   124252,
-   64289
-  ],
-  "instagram": "https://www.instagram.com/reel/DgVWQqZBU0W/",
-  "youtube": "https://youtube.com/shorts/I9w8fbCSELw"
- },
- {
-  "tarih": "2026-11-30",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Demir eksikliğinin gözden kaçan 5 işareti",
-  "klasor": "medya/2026-11-30-ogle",
-  "pixabay": [
-   7185943,
-   3499608,
-   4818761,
-   5653459,
-   8251470,
-   3506782,
-   2385795,
-   1889392
-  ],
-  "instagram": "https://www.instagram.com/p/DgXDfHpjJeV/",
-  "youtube": "https://youtube.com/shorts/n-bnDbyM4wg"
- },
- {
-  "tarih": "2026-11-30",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Uzun süre mide ilacı: yanma susar ama sebep ortada — emilim ve flora",
-  "klasor": "medya/2026-11-30-aksam",
-  "pixabay": [
-   45286,
-   38220,
-   4062,
-   105686,
-   44647,
-   149712,
-   143378,
-   113861
-  ],
-  "instagram": "https://www.instagram.com/reel/DgX6rF7IHX6/",
-  "youtube": "https://youtube.com/shorts/frlGbU2k9-o"
- },
- {
-  "tarih": "2026-12-01",
-  "slot": "ogle",
-  "format": "karusel",
-  "konu": "Beyin sisi: kafam hep sisli, dağınık — bağırsak-beyin bağlantısı (4 olası sebep)",
-  "klasor": "medya/2026-12-01-ogle",
-  "pixabay": [
-   6920633,
-   8312775,
-   2681502,
-   1185626,
-   4009096,
-   4366034,
-   2614569
-  ],
-  "instagram": "https://www.instagram.com/p/DgZosS_DOUO/",
-  "youtube": "https://youtube.com/shorts/rQ9gvbsMu4w"
- },
- {
-  "tarih": "2026-12-01",
-  "slot": "aksam",
-  "format": "reels",
-  "konu": "Her kremi denedim ama sivilce geçmiyor — cilt bağırsağın aynası",
-  "klasor": "medya/2026-12-01-aksam",
-  "pixabay": [
-   210574,
-   79392,
-   200698,
-   116972,
-   25598,
-   79395,
-   79386,
-   178472
-  ],
-  "instagram": "https://www.instagram.com/reel/DgafUmhOTPw/",
-  "youtube": "https://youtube.com/shorts/VfS6hzjlrtY"
- }
+  {
+    "tarih": "2026-11-17",
+    "slot": "test",
+    "format": "karusel",
+    "konu": "Bağırsağın yardım istiyor olabilir: 5 işaret",
+    "klasor": "icerik/2026-11-18-ornek-v2",
+    "pixabay": [
+      6080984,
+      2493327,
+      1850268,
+      3805349,
+      1851143,
+      4941765,
+      1085063,
+      5678998
+    ],
+    "instagram": "https://www.instagram.com/p/Df2PDGCjWK0/"
+  },
+  {
+    "tarih": "2026-11-17",
+    "slot": "test",
+    "format": "reels",
+    "konu": "Bağırsak duvarı neden geçirgen olur?",
+    "klasor": "icerik/2026-11-18-ornek-v2",
+    "pixabay": [
+      168342,
+      349469,
+      94791,
+      81025,
+      44637,
+      79170,
+      356885,
+      61678,
+      71125,
+      208770
+    ],
+    "youtube": "https://youtube.com/shorts/PamQRSP3Xaw",
+    "not": "YouTube'a private test olarak yüklendi, kullanıcı herkese açtı. Instagram'da reels olarak paylaşılmadı."
+  },
+  {
+    "tarih": "2026-11-17",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Akşam olunca karnın neden balon gibi şişiyor?",
+    "klasor": "medya/2026-11-17-aksam (bulutta kaldı)",
+    "pixabay": [
+      61699
+    ],
+    "youtube": "https://youtube.com/shorts/ZQE98j8r98E",
+    "instagram": null,
+    "not": "Bulut testi: GitHub erişimi kapalı olduğu için Instagram paylaşılamadı, sadece YouTube."
+  },
+  {
+    "tarih": "2026-11-17",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Demir ilacı kullanıyorum ama yükselmiyor — sorun emilimde olabilir",
+    "klasor": "medya/2026-11-17-aksam",
+    "pixabay": [
+      83875,
+      233390,
+      57049,
+      78736,
+      46989,
+      61682,
+      11604,
+      83870
+    ],
+    "instagram": "https://www.instagram.com/reel/Df2WWAhiJSu/",
+    "youtube": "https://youtube.com/shorts/9DHCGSQ8qMQ"
+  },
+  {
+    "tarih": "2026-11-18",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Lif de yedim su da içtim, yine gidemiyorum: kabızlığın gözden kaçan 4 sebebi",
+    "klasor": "medya/2026-11-18-ogle",
+    "pixabay": [
+      5308379,
+      6059889,
+      2637841,
+      3087585,
+      2385799,
+      5505598,
+      1274056
+    ],
+    "instagram": "https://www.instagram.com/p/Df4JuRCiCLD/",
+    "youtube": "https://youtube.com/shorts/wdf4GI4UyZI"
+  },
+  {
+    "tarih": "2026-11-18",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Yediğim her şey dokunuyor — yemekten sonra tuvalete koşmanın sebebi",
+    "klasor": "medya/2026-11-18-aksam",
+    "pixabay": [
+      25033,
+      44646,
+      135138,
+      124252,
+      44647,
+      43459,
+      174003
+    ],
+    "instagram": "https://www.instagram.com/reel/Df5AxgpFkI1/",
+    "youtube": "https://youtube.com/shorts/_qiEH_VvbR4"
+  },
+  {
+    "tarih": "2026-11-19",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Demir içiyorum ama yükselmiyor: 3 gizli kilit (emilim, iltihap, mide)",
+    "klasor": "medya/2026-11-19-ogle",
+    "pixabay": [
+      377438,
+      9828897,
+      2681502,
+      2590564,
+      1617909,
+      2594435
+    ],
+    "instagram": "https://www.instagram.com/p/Df6ufq8jm-b/",
+    "youtube": "https://youtube.com/shorts/kcidFrwKqWM"
+  },
+  {
+    "tarih": "2026-11-19",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Bir hafta kabız, bir hafta ishal — bağırsak neden karar veremiyor?",
+    "klasor": "medya/2026-11-19-aksam",
+    "pixabay": [
+      61706,
+      151295,
+      61702,
+      365916,
+      113861,
+      349792,
+      151297,
+      34473
+    ],
+    "instagram": "https://www.instagram.com/reel/Df7lX7jk4QZ/",
+    "youtube": "https://youtube.com/shorts/gpp60RXEWGw"
+  },
+  {
+    "tarih": "2026-11-20",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Sürekli ishal: yediklerin vücuduna hiç uğramadan gidiyor olabilir — 5 sebep",
+    "klasor": "medya/2026-11-20-ogle",
+    "pixabay": [
+      413690,
+      2609115,
+      3096733,
+      2042536,
+      1492052,
+      2191104,
+      2048905,
+      9849092
+    ],
+    "instagram": "https://www.instagram.com/p/Df9Tjg7kcoj/",
+    "youtube": "https://youtube.com/shorts/zIUDmKV23VA"
+  },
+  {
+    "tarih": "2026-11-20",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "8 saat uyuyorum, yorgun kalkıyorum — yorgunluğun bağırsak bağlantısı",
+    "klasor": "medya/2026-11-20-aksam",
+    "pixabay": [
+      224421,
+      83874,
+      31672,
+      20564,
+      236256,
+      27230,
+      149477
+    ],
+    "instagram": "https://www.instagram.com/reel/Df-KVAdlLtQ/",
+    "youtube": "https://youtube.com/shorts/i7wsWMIoxGM"
+  },
+  {
+    "tarih": "2026-11-21",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Her kremi denedim, sivilcem geçmiyor: cilt bağırsağın aynası",
+    "klasor": "medya/2026-11-21-ogle",
+    "pixabay": [
+      1606765,
+      4664847,
+      2359653,
+      10110207,
+      6664876,
+      4331973,
+      10309858
+    ],
+    "instagram": "https://www.instagram.com/p/Df_4KIPivth/",
+    "youtube": "https://youtube.com/shorts/M2UjuQedBtQ"
+  },
+  {
+    "tarih": "2026-11-21",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Tahlillerim temiz ama şikâyetim geçmiyor",
+    "klasor": "medya/2026-11-21-aksam",
+    "pixabay": [
+      346861,
+      293081,
+      26732,
+      49814,
+      83864,
+      148597,
+      143376
+    ],
+    "instagram": "https://www.instagram.com/reel/DgAvGWcjUQs/",
+    "youtube": "https://youtube.com/shorts/tusmQtBIMYA"
+  },
+  {
+    "tarih": "2026-11-22",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Göğsüm yanıyor, ekşi su geliyor: reflünün sanılmayan 4 kaynağı",
+    "klasor": "medya/2026-11-22-ogle",
+    "pixabay": [
+      3082830,
+      8512733,
+      6759823,
+      2630140,
+      3186730,
+      1879453,
+      2096998
+    ],
+    "instagram": "https://www.instagram.com/p/DgCdL5CDC0V/",
+    "youtube": "",
+    "not": "YouTube yuklemesi uploadLimitExceeded hatasi verdi (gunluk yukleme limiti)"
+  },
+  {
+    "tarih": "2026-11-22",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Sabah düz, akşam 6 aylık hamile gibi — akşam şişkinliğinin sebebi",
+    "klasor": "medya/2026-11-22-aksam",
+    "pixabay": [
+      1015,
+      38084,
+      11608,
+      119969,
+      20112,
+      184541,
+      47551,
+      1049
+    ],
+    "instagram": "https://www.instagram.com/reel/DgDUkJaD8NC/",
+    "youtube": "https://youtube.com/shorts/86fda6Clf9c"
+  },
+  {
+    "tarih": "2026-11-23",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Probiyotik kullandım, fark etmedi: 4 olası sebep",
+    "klasor": "medya/2026-11-23-ogle",
+    "pixabay": [
+      3079060,
+      3069032,
+      2868705,
+      4804263,
+      7582123,
+      5801502,
+      2699801
+    ],
+    "instagram": "https://www.instagram.com/p/DgFBxlljKbg/",
+    "youtube": "https://youtube.com/shorts/7lL3rVkzQjo"
+  },
+  {
+    "tarih": "2026-11-23",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "3 gündür tuvalete çıkamadım — bağırsak tembel değil, aç olabilir",
+    "klasor": "medya/2026-11-23-aksam",
+    "pixabay": [
+      352726,
+      25028,
+      84374,
+      84372,
+      25028,
+      206173,
+      119967,
+      164360
+    ],
+    "instagram": "https://www.instagram.com/reel/DgF461qjVyK/",
+    "youtube": "https://youtube.com/shorts/TZyMlHokqzg"
+  },
+  {
+    "tarih": "2026-11-24",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Bağırsak florası neden bozulur: 4 tetikleyici",
+    "klasor": "medya/2026-11-24-ogle",
+    "pixabay": [
+      2821941,
+      8287535,
+      833085,
+      10274921,
+      3442227,
+      2786277,
+      4171740
+    ],
+    "instagram": "https://www.instagram.com/p/DgHm1LZiCY3/",
+    "youtube": "https://youtube.com/shorts/PegrPwjfRB0"
+  },
+  {
+    "tarih": "2026-11-24",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Serum oldum, 3 ay sonra yine düştü — demir neden depoda tutunamıyor",
+    "klasor": "medya/2026-11-24-aksam",
+    "pixabay": [
+      272619,
+      299667,
+      354150,
+      94792,
+      26799,
+      35461,
+      299669,
+      174615
+    ],
+    "instagram": "https://www.instagram.com/reel/DgIdbAvDfkD/",
+    "youtube": "https://youtube.com/shorts/DWFTsFrmj9g"
+  },
+  {
+    "tarih": "2026-11-26",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Sürekli hastalanıyorsan: bağırsakla bağlantılı 4 olası sebep",
+    "klasor": "medya/2026-11-26-ogle",
+    "pixabay": [
+      698964,
+      1853400,
+      1064659,
+      2171052,
+      1733352,
+      841165,
+      2564506
+    ],
+    "instagram": "https://www.instagram.com/p/DgMwSTlDOLR/",
+    "youtube": "https://youtube.com/shorts/U8UGx4G2GXM"
+  },
+  {
+    "tarih": "2026-11-26",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Moralin sebepsiz mi düşük? Serotoninin %90'ı bağırsakta",
+    "klasor": "medya/2026-11-26-aksam",
+    "pixabay": [
+      106087,
+      350293,
+      143567,
+      85063,
+      361707,
+      32630,
+      139743,
+      979
+    ],
+    "instagram": "https://www.instagram.com/reel/DgNnHGrhYLo/",
+    "youtube": "https://youtube.com/shorts/AMiIRtctgo0"
+  },
+  {
+    "tarih": "2026-11-27",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Az yesem de şişiyorum: 4 olası sebep",
+    "klasor": "medya/2026-11-27-ogle",
+    "pixabay": [
+      5308379,
+      1850268,
+      6059889,
+      3061663,
+      2637841,
+      865110,
+      5505598
+    ],
+    "instagram": "https://www.instagram.com/p/DgPWJw7jDfN/",
+    "youtube": "https://youtube.com/shorts/Okwu1Ifms4M"
+  },
+  {
+    "tarih": "2026-11-27",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Antibiyotik bitti ama bağırsak düzelmedi — flora bahçesi",
+    "klasor": "medya/2026-11-27-aksam",
+    "pixabay": [
+      44637,
+      5448,
+      361689,
+      44759,
+      44647,
+      83875,
+      233390,
+      170258
+    ],
+    "instagram": "https://www.instagram.com/reel/DgQL4tVOScy/",
+    "youtube": "https://youtube.com/shorts/Ql_eKLaX_KU"
+  },
+  {
+    "tarih": "2026-11-28",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Bağırsak süzgeci yıprandığında 4 işaret (geçirgen bağırsak)",
+    "klasor": "medya/2026-11-28-ogle",
+    "pixabay": [
+      2563615,
+      2493327,
+      3126444,
+      8750234,
+      7826175,
+      5721371,
+      1867874
+    ],
+    "instagram": "https://www.instagram.com/p/DgR5wjBjJLG/",
+    "youtube": "https://youtube.com/shorts/77Yez1eeFQ8"
+  },
+  {
+    "tarih": "2026-11-28",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Tatlı krizi neden bu kadar güçlü — bağırsak florası bağlantısı",
+    "klasor": "medya/2026-11-28-aksam",
+    "pixabay": [
+      3952,
+      186709,
+      12669,
+      321183,
+      284334,
+      348334,
+      272239,
+      293074
+    ],
+    "instagram": "https://www.instagram.com/reel/DgSwlA1KIWZ/",
+    "youtube": "https://youtube.com/shorts/rxdKgRtuAbQ"
+  },
+  {
+    "tarih": "2026-11-29",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Her şeyi denedim ama geçmiyor: şikâyet neden geri geliyor (4 olası sebep)",
+    "klasor": "medya/2026-11-29-ogle",
+    "pixabay": [
+      2590564,
+      4364282,
+      2821941,
+      4721324,
+      3913086,
+      4367407,
+      9849100
+    ],
+    "instagram": "https://www.instagram.com/p/DgUeyc1DPwu/",
+    "youtube": "https://youtube.com/shorts/T-c3nk54Gm0"
+  },
+  {
+    "tarih": "2026-11-29",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Bütirat: bağırsak hücrelerinin yakıtı — bağırsak yakıtsız mı kalmış?",
+    "klasor": "medya/2026-11-29-aksam",
+    "pixabay": [
+      168342,
+      61706,
+      13305,
+      9854,
+      55691,
+      22318,
+      124252,
+      64289
+    ],
+    "instagram": "https://www.instagram.com/reel/DgVWQqZBU0W/",
+    "youtube": "https://youtube.com/shorts/I9w8fbCSELw"
+  },
+  {
+    "tarih": "2026-11-30",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Demir eksikliğinin gözden kaçan 5 işareti",
+    "klasor": "medya/2026-11-30-ogle",
+    "pixabay": [
+      7185943,
+      3499608,
+      4818761,
+      5653459,
+      8251470,
+      3506782,
+      2385795,
+      1889392
+    ],
+    "instagram": "https://www.instagram.com/p/DgXDfHpjJeV/",
+    "youtube": "https://youtube.com/shorts/n-bnDbyM4wg"
+  },
+  {
+    "tarih": "2026-11-30",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Uzun süre mide ilacı: yanma susar ama sebep ortada — emilim ve flora",
+    "klasor": "medya/2026-11-30-aksam",
+    "pixabay": [
+      45286,
+      38220,
+      4062,
+      105686,
+      44647,
+      149712,
+      143378,
+      113861
+    ],
+    "instagram": "https://www.instagram.com/reel/DgX6rF7IHX6/",
+    "youtube": "https://youtube.com/shorts/frlGbU2k9-o"
+  },
+  {
+    "tarih": "2026-12-01",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Beyin sisi: kafam hep sisli, dağınık — bağırsak-beyin bağlantısı (4 olası sebep)",
+    "klasor": "medya/2026-12-01-ogle",
+    "pixabay": [
+      6920633,
+      8312775,
+      2681502,
+      1185626,
+      4009096,
+      4366034,
+      2614569
+    ],
+    "instagram": "https://www.instagram.com/p/DgZosS_DOUO/",
+    "youtube": "https://youtube.com/shorts/rQ9gvbsMu4w"
+  },
+  {
+    "tarih": "2026-12-01",
+    "slot": "aksam",
+    "format": "reels",
+    "konu": "Her kremi denedim ama sivilce geçmiyor — cilt bağırsağın aynası",
+    "klasor": "medya/2026-12-01-aksam",
+    "pixabay": [
+      210574,
+      79392,
+      200698,
+      116972,
+      25598,
+      79395,
+      79386,
+      178472
+    ],
+    "instagram": "https://www.instagram.com/reel/DgafUmhOTPw/",
+    "youtube": "https://youtube.com/shorts/VfS6hzjlrtY"
+  },
+  {
+    "tarih": "2026-12-02",
+    "slot": "ogle",
+    "format": "karusel",
+    "konu": "Demir içiyorum ama ferritinim dolmuyor: 4 olası sebep",
+    "klasor": "medya/2026-12-02-ogle",
+    "pixabay": [
+      857957,
+      6949392,
+      2696408,
+      5005761,
+      97433,
+      1353562,
+      791761
+    ],
+    "instagram": "",
+    "youtube": ""
+  }
 ]
