@@ -22,7 +22,7 @@ Görev her çalıştığında yayin-gunlugu.json'da **son 30 günde kullanılmam
 - R: "Demir ilacı kullanıyorum ama yükselmiyor" — sorun alımda değil emilimde olabilir ✅ (17.11.2026 akşam)
 - K: Ferritinin neden dolmadığı: 4 gizli sebep (emilim sorunu, bağırsak iltihabı, gizli kayıp, mide asidinin baskılanması) ✅ (02.12.2026 öğle)
 - R: Demir yükseliyor sonra tekrar düşüyor: bu döngünün sebebi
-- K: Laktoferrin nedir? Vücudun demiri taşıma sistemi nasıl çalışır, nerede aksar
+- K: Laktoferrin nedir? Vücudun demiri taşıma sistemi nasıl çalışır, nerede aksar ✅ (03.12.2026 öğle)
 - R: Sabah yorgun uyanmanın sebebi düşük ferritin olabilir mi?
 
 ## Şişkinlik ve sindirim
