@@ -59,5 +59,5 @@ Görev her çalıştığında yayin-gunlugu.json'da **son 30 günde kullanılmam
 
 ## "Neden geçmiyor" serisi (satışa en yakın)
 - K: Probiyotik kullandın ama işe yaramadı mı? 4 olası sebep ✅ (23.11.2026 öğle)
-- R: Diyet yapıyorsun ama şişkinlik geçmiyor: sebebi
+- R: Diyet yapıyorsun ama şişkinlik geçmiyor: sebebi ✅ (03.12.2026 akşam)
 - K: Doktora gittin, "tahlillerin temiz" dendi ama şikâyetin sürüyor: neden olabilir
