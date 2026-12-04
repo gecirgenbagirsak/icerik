@@ -1,12 +1,14 @@
 # @gecirgenbagirsak günlük içerik kuralları
 
-Bu dosya, her gün otomatik çalışan içerik görevinin uyduğu kurallardır. Kullanıcı (Ege Işık) bunları 17.11.2026'da onayladı.
+Bu dosya, her gün otomatik çalışan içerik görevinin uyduğu kurallardır. Kullanıcı (Ege Işık) bunları 17.11.2026'da onayladı; 05.12.2026'da sağlık beyanı mevzuatına göre güncellendi.
+
+> **ÖNCE `durum/SAGLIK-BEYANI.md` OKU.** O dosya bu dosyanın üstündedir; çelişkide o geçerlidir. Her üretim `motor/beyan_kontrol.py` denetiminden geçer.
 
 ## Hesap
 - Instagram botId: `01a1caef-0eda-7327-b1c8-4ff3afb8f256` (@gecirgenbagirsak)
 - YouTube: `python motor/youtube.py yukle ...` (yalnızca youtube.upload izni; **herkese açık** yüklenir — kilit yok, test edildi)
 - TikTok: henüz bağlı değil, atla.
-- Kitle: çoğu Türkiye'den kadın, 25–55 yaş. En çok ilgi gören konular: demir eksikliği/ferritin, halsizlik, şişkinlik, cilt, reflü, Candida, bağırsak florası.
+- Kitle: çoğu Türkiye'den kadın, 25–55 yaş. İlgi gören konular: halsizlik, şişkinlik, kabızlık/ishal, sindirim, cilt, bağırsak-beyin bağlantısı, mikrobiyota (yalnızca genel bilgi; ürün/öge yok).
 - Bilgi: yalnızca genel kabul görmüş, iyi bilinen bilgileri kullan. Emin olmadığın rakam, çalışma veya iddiayı yazma.
 
 ## Dosya düzeni (depo: github.com/gecirgenbagirsak/icerik)
@@ -37,48 +39,46 @@ ChatPlace/Virale AI üretim araçları (virale_*_generate, montage, carousel_gen
 - Taşan, kesilen ya da okunmayan yazı yayınlanmaz; metin kısaltılır.
 - Kalite düşürülmez: düşük çözünürlüklü görsel seçilmez, video ayarları (`uret.py`) değiştirilmez.
 
-## İÇERİK STRATEJİSİ — SATIŞ ODAKLI (kullanıcının kesin talimatı, 17.11.2026)
-Bu hesap bir forum ya da bilgi sayfası DEĞİL; her içeriğin tek amacı izleyenin **DM'den bize ulaşmasıdır**.
-- Akış her zaman: **belirti / problem** (izleyen kendini görsün) → **neden oluyor** (kaynağı, mekanizması, sade dille) → **köprü** (çözüm kişiye göre değişir, sebebini bilmek yetmez, doğru adımı birlikte belirlemek gerekir) → **CTA: DM**.
-- **ÇÖZÜM, TAVSİYE, İPUCU VERME.** YASAK örnekler: "çaya ara ver", "kahveyi azalt", "yemeği yavaş ye", "lifli beslen", "kefir iç", "şekeri azalt", "uykuna dikkat et", "şu besinleri tüket", "X yap / Y yapma" listeleri. "Peki ne yapmalı / nereden başlamalı" slaytında bile ipucu listesi YOK.
-- Çözüm kısmı her zaman açık bırakılır ve DM'ye bağlanır. Köprü örnekleri:
-  - "Bunun sebebi herkeste farklı. Sende hangisi olduğunu birlikte bakalım."
-  - "Sebebini bilmek ilk adım. Sana uygun yolu birlikte belirleyelim."
-  - "Bu döngüyü kırmanın yolu kişiye özel. Detaylar için bize ulaş."
-- Sebep anlatımında "neden" sorusunu derinleştir (ör. demir yükselmiyor → emilim → bağırsak duvarı/flora/iltihap → demir kilitlenmesi) ama "ne yapmalı" kısmını asla verme.
-- İlaç bırakmayı ASLA önerme; teşhis koyma.
+## İÇERİK STRATEJİSİ — SAĞLIK BEYANI UYUMLU BİLGİLENDİRME (05.12.2026, kullanıcı kararı)
+Eski "satış odaklı belirti → sebep → çözüm kişiye özel → DM" akışı **kaldırıldı** (kişiye özel teşhis/çözüm imâsı ve ilaç/tahlil itibarsızlaştırma mevzuata aykırı).
+- Akış: **belirti / soru** (izleyen kendini görsün) → **sindirim sistemi nasıl çalışır, bu şikâyete neler eşlik edebilir** (genel bilgi, temkinli dil) → **güvenli kapanış** (şikâyet sürüyorsa hekime danış) → **CTA: sorular için DM**.
+- Ürün, öge (laktoferrin, bütirat, probiyotik…), takviye, gıda-sağlık vaadi YOK. Çözüm, tedavi, "kişiye özel yol" vaadi YOK.
+- İlaç, hekim, tahlil, krem, serum küçümsenmez; ilaç bırakma/değiştirme asla önerilmez — tersine "hekimine danışmadan bırakma" denir.
+- Tavsiye listesi de verilmez (ne yapmalı/ne yememeli): içerik genel bilgidir, bireysel öneri değildir.
 
 ## Bilgi ve dil kaynağı (ZORUNLU)
 - Her içerikten önce `durum/BILGI-BANKASI.md` dosyasının **0. bölümünü** ve **seçilen konunun bölümünü** oku. Bilgiler, rakamlar, benzetmeler ve kancalar oradan gelir; orada olmayan rakam/iddia kullanma.
 - **Sadelik testi:** Her cümleyi "bir hasta bunu doktoruna böyle anlatır mıydı?" diye kontrol et. Tıbbi terim varsa sadeleştir ya da yanında tek cümleyle açıkla. Bilimsel konuşma.
-- Kanca, kitlenin kendi cümlesiyle başlasın ("Tuvalete çıkamıyorum", "Yediğim her şey dokunuyor", "Demir içiyorum ama yükselmiyor").
-- İzleyen videonun sonunda **merak içinde kalmalı**: sebebi öğrendi ama "bende hangisi?" sorusunun cevabı sadece DM'de.
-- Doktora, teste veya belirli gıdalara yönlendirme YOK; tek yönlendirme DM.
+- Kanca, kitlenin kendi cümlesiyle başlasın ("Tuvalete çıkamıyorum", "Yediğim her şey dokunuyor", "Akşam karnım balon gibi"). İlaç/tedavi/tahlil başarısızlığı kancası ("demir içiyorum yükselmiyor", "her şeyi denedim geçmiyor", "tahlillerim temiz") KULLANILMAZ.
+- İzleyen videonun sonunda konuyu daha iyi anlamış olmalı; "bende hangisi, DM'de söyleriz" kurgusu YASAK.
+- Belirli gıda/ürüne yönlendirme YOK. Hekime yönlendirme ZORUNLU (kapanışta). DM yalnızca soru kanalı; teşhis/çözüm kanalı gibi sunulmaz.
 
 ## Metin ve ton
 - Türkçe, samimi, "sen" dili. Korkutma yok, vaat yok.
-- Sağlık dili temkinli: "olabilir", "destekler", "araştırmalar gösteriyor". "Tedavi eder, iyileştirir, garanti" YASAK. Hastalık teşhisi koyma.
-- Ürün adı (Lactofermin, Butyera) içerikte geçebilir ama sağlık iddiasıyla birlikte değil; satış DM'de yapılır.
-- **CTA:** "DM'den yaz" KULLANMA. Kullan: "Detaylı bilgi için DM üzerinden bize ulaşın" / "Detaylı bilgi almak istersen DM üzerinden bize ulaşabilirsin".
-- Karusel son slayt: `tip: cta`, `buton: "Detaylı bilgi için DM'den ulaşın"`, `not: "Bu içerik bilgilendirme amaçlıdır."`
-- Reel son sahne: `kapanis: {"ust": "Detaylı bilgi için", "ana": "DM üzerinden bize ulaşın"}` (altyazı otomatik kapanır).
-- Açıklama (caption): kanca cümle (belirti/soru) + 1-2 kısa paragraf SEBEP + köprü cümlesi ("Sende neden kaynaklandığını birlikte netleştirelim.") + ZORUNLU kapanış bloğu (her açıklamada, hashtag'lerin hemen üstünde, aynen): "Detaylı bilgi için DM üzerinden bize ulaşabilirsiniz 💬" + yeni satır "📩 Instagram: @gecirgenbagirsak" + yeni satır "👉 https://www.instagram.com/gecirgenbagirsak/" + 8-10 Türkçe hashtag. Açıklamada da tavsiye/ipucu YOK. Emoji ölçülü.
+- Sağlık dili temkinli: "olabilir", "ilişkili görülebilir". "Tedavi eder, iyileştirir, onarır, çözüm, garanti" YASAK. Herhangi bir şeyin bir şeyi "desteklediği" söylenmez (sağlık beyanı imâsı). Hastalık teşhisi koyma.
+- Ürün/öge adı (Lactofermin, Butyera, laktoferrin, bütirat, probiyotik, prebiyotik) otomatik içerikte HİÇ geçmez (hashtag dahil).
+- **CTA:** "Merak ettiklerini DM üzerinden bize yazabilirsin." / "Sorularını DM üzerinden iletebilirsin." Teşhis/sebep bulma/çözüm vaadi eklenmez.
+- Karusel son slayt: `tip: cta`, `buton: "Sorularını DM'den yazabilirsin"`, `not: "Genel bilgilendirme amaçlıdır. Tanı ve tedavi için hekiminize danışın."`
+- Reel son sahne: `kapanis: {"ust": "Şikâyetin sürüyorsa", "ana": "Hekimine danış"}` (altyazı otomatik kapanır).
+- Açıklama (caption): kanca cümle (belirti/soru) + 1-2 kısa paragraf genel bilgi (ürün/öge yok, temkinli dil) + ZORUNLU kapanış bloğu (hashtag'lerin hemen üstünde, aynen):
+  "ℹ️ Bu içerik genel bilgilendirme amaçlıdır; teşhis ve tedavi yerine geçmez. Şikâyetlerin için hekimine danış." + yeni satır "💬 Merak ettiklerini DM üzerinden bize yazabilirsin." + yeni satır "📩 Instagram: @gecirgenbagirsak" + 6-8 Türkçe hashtag (SAGLIK-BEYANI.md izinli listesinden). "Sende neden kaynaklandığını birlikte netleştirelim" YASAK. Emoji ölçülü.
 
 ## Karusel (öğlen)
-- 6-8 slayt, 1080×1350. Kapak (`tip: kapak`, güçlü kanca) → belirtiler veya sebepler (numaralı) → **köprü slaytı** (numarasız; başlık örn. "Sebebi herkeste farklı", metin: çözümün kişiye özel olduğu, birlikte bakmak gerektiği — tavsiye listesi YOK) → CTA.
-- CTA slaytı metni örn.: "Bu işaretlerden hangileri sende var? Sende neden kaynaklandığını birlikte netleştirelim."
+- 6-8 slayt, 1080×1350. Kapak (`tip: kapak`, güçlü kanca) → belirtiler veya olası ilişkiler (numaralı, genel bilgi) → **güvenli kapanış slaytı** (numarasız; başlık örn. "Ne zaman hekime?", metin: "Şikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danış.") → CTA.
+- CTA slaytı metni örn.: başlık "Bu konuda merak ettiğin ne?", metin "Sorularını DM üzerinden bize yazabilirsin."
 - **Sayfa numarası yok.** Madde numarası (`no`) sadece başlıktaki listeyle birebir (ör. "5 işaret" → 1..5). Kapak/öneri/CTA slaytlarında `no` yok.
 - Madde metni en fazla ~140 karakter; başlık kısa.
 - uret.py karuselden ayrıca `karusel_video.mp4` (YouTube Shorts) üretir: her slayt ekranda, slayt metni seslendirilir. Seslendirme varsayılan olarak başlık + metindir; daha akıcı olsun istersen slayta `"ses": "..."` alanı ekle (sade, tek-iki cümle). Kapakta 'Kaydırarak oku' videoda otomatik gizlenir. Video ≤ 90 sn olmalı.
 
 ## Reels (akşam)
 - 6-8 sahne, toplam 30-45 sn. İlk sahne kanca + `baslik` (üstte turuncu kutu, kısa soru). Her sahne 1 cümle seslendirme.
-- Sahne akışı: belirti (1-2 sahne) → sebep/mekanizma (3-4 sahne) → köprü (1 sahne: "Bunun sebebi herkeste farklı; sende neyden kaynaklandığını birlikte bulalım.") → kapanış kartı (seslendirme: "Detaylı bilgi almak istersen DM üzerinden bize ulaşabilirsin."). Çözüm/ipucu sahnesi YOK.
+- Sahne akışı: belirti (1-2 sahne) → sindirim sistemi nasıl çalışır / neler eşlik edebilir (3-4 sahne, genel bilgi) → kapanış kartı (seslendirme: "Bu video genel bilgilendirme içindir. Şikâyetin sürüyorsa hekimine danış. Merak ettiklerini DM üzerinden bize yazabilirsin."). Çözüm/ipucu/ürün sahnesi YOK.
 - Her sahneye konuya uyan 1-2 Pixabay video klibi (`video: id` veya `[id, id]`).
 - Dosya ≤ 20 MB (uret.py zaten sınırlıyor).
 - YouTube başlığı: ≤ 90 karakter, sonunda ` #Shorts`. Açıklama = reel_aciklama.txt. (Instagram ile aynı metin; YouTube'da DM olmadığı için açıklamadaki Instagram hesabı satırları bunu karşılar.)
 
 ## Kalite kontrolü (yayından önce zorunlu)
+- Sağlık beyanı: `motor/beyan_kontrol.py` geçmeden üretim olmaz (uret.py otomatik çalıştırır). Ayrıca SAGLIK-BEYANI.md'deki 10 yasağı metinde tek tek kontrol et.
 - Karusel: tüm slaytları birleştirip bak (ffmpeg hstack/vstack) — yazı yüzü kapatıyor mu, Türkçe karakterler doğru mu, numaralar doğru mu.
 - Reels: 4-5 kare çıkarıp bak (ffmpeg -ss). Siyah kare, yanlış kırpma, okunmayan altyazı varsa düzelt ve yeniden üret.
 - Sorun düzeltilemiyorsa YAYINLAMA; raporla.

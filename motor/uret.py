@@ -552,6 +552,9 @@ def main():
     spec = json.loads((klasor / "icerik.json").read_text(encoding="utf-8"))
     handle = spec.get("hesap", "gecirgenbagirsak")
     kanca_kontrol(spec)
+    if handle == "gecirgenbagirsak":
+        import beyan_kontrol  # TİTCK sağlık beyanı denetimi (durum/SAGLIK-BEYANI.md); ihlalde durur
+        beyan_kontrol.kontrol_et(spec)
     for eski in list(klasor.glob("karusel_*.png")):
         eski.unlink()
     if "karusel" in spec:

@@ -16,9 +16,9 @@ Sen @gecirgenbagirsak ("Bağırsaklarınıza Doğal Çözümler", Ege Işık) he
 - İsteğe bağlı (ücretli üyelikler): MAGNIFIC_API_KEY (stok görsel/video), ELEVENLABS_API_KEY (+ isteğe bağlı ELEVENLABS_VOICE_ID). Yoksa ya da üyelik/kredi bitmişse sistem kendiliğinden Pixabay + Edge sesine döner; bu bir hata DEĞİLDİR, DURMA. Raporda hangi kaynakların kullanıldığını yaz.
 
 ## 1. Oku
-**En önemli kural:** içerik SATIŞ ODAKLIDIR — belirti → neden → "çözüm kişiye özel" köprüsü → DM. Hiçbir tavsiye/ipucu/"şunu yap, bunu yapma" verilmez (KURALLAR.md "İÇERİK STRATEJİSİ").
+**En önemli kural:** önce `durum/SAGLIK-BEYANI.md` dosyasını TAMAMEN oku; tüm kuralların üstündedir (TİTCK sağlık beyanı mevzuatı). İçerik genel bilgilendirmedir: belirti → sindirim sistemi nasıl çalışır / neler eşlik edebilir → "şikâyet sürüyorsa hekimine danış" → sorular için DM. Ürün/öge adı (laktoferrin, bütirat, probiyotik…), tedavi/çözüm vaadi, kişiye özel teşhis imâsı ("sende neden kaynaklandığını birlikte netleştirelim"), ilaç/hekim/tahlil küçümseme, tanıklık YASAK. Tavsiye/ipucu listesi de verilmez.
 Konu seçildikten sonra `durum/BILGI-BANKASI.md`'nin 0. bölümünü ve konunun bölümünü oku (`grep -n "^## " durum/BILGI-BANKASI.md` ile bul; tüm dosyayı okuma). Metni buradaki bilgi, benzetme ve kitle cümleleriyle, çok sade dille yaz.
-`durum/KURALLAR.md` (KESİNLİKLE uy), `durum/konu-havuzu.md`, `durum/yayin-gunlugu.json`. Örnek yapı: `medya/2026-11-18-ornek-v2/` yoksa KURALLAR.md'deki şemayı kullan.
+`durum/SAGLIK-BEYANI.md` (BAĞLAYICI), `durum/KURALLAR.md` (KESİNLİKLE uy), `durum/konu-havuzu.md`, `durum/yayin-gunlugu.json`. Örnek yapı: `medya/2026-11-18-ornek-v2/` yoksa KURALLAR.md'deki şemayı kullan.
 
 ## 2. Tekrar kontrolü
 Günlükte bugünün tarihi (Europe/Istanbul) + bu slot + instagram linki varsa DUR — zaten paylaşılmış.
@@ -37,13 +37,13 @@ Günlükte bugünün tarihi (Europe/Istanbul) + bu slot + instagram linki varsa 
  "karusel": {"slides": [
     {"tip": "kapak", "foto": 123, "odak": 0.2, "baslik": "...", "alt": "..."},
     {"no": 1, "foto": 123, "odak": 0.3, "baslik": "...", "metin": "..."},
-    {"foto": 123, "baslik": "Sebebi herkeste farklı", "metin": "Aynı şikâyetin arkasında farklı kaynaklar olabilir. Sende hangisi olduğunu birlikte netleştirelim."},
-    {"tip": "cta", "foto": 123, "odak": 0.15, "baslik": "...", "metin": "...", "buton": "Detaylı bilgi için DM'den ulaşın", "not": "Bu içerik bilgilendirme amaçlıdır."}],
+    {"foto": 123, "baslik": "Ne zaman hekime?", "metin": "Şikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danış."},
+    {"tip": "cta", "foto": 123, "odak": 0.15, "baslik": "Bu konuda merak ettiğin ne?", "metin": "Sorularını DM üzerinden bize yazabilirsin.", "buton": "Sorularını DM'den yazabilirsin", "not": "Genel bilgilendirme amaçlıdır. Tanı ve tedavi için hekiminize danışın."}],
    "aciklama": "..."},
  "reel": {"sahneler": [
     {"video": [111, 222], "baslik": "Kısa kanca sorusu?", "ses": "..."},
     {"video": 333, "x": 0.7, "ses": "..."},
-    {"video": 444, "kapanis": {"ust": "Detaylı bilgi için", "ana": "DM üzerinden bize ulaşın"}, "ses": "Detaylı bilgi almak istersen DM üzerinden bize ulaşabilirsin. ..."}],
+    {"video": 444, "kapanis": {"ust": "Şikâyetin sürüyorsa", "ana": "Hekimine danış"}, "ses": "Bu video genel bilgilendirme içindir. Şikâyetin sürüyorsa hekimine danış. Merak ettiklerini DM üzerinden bize yazabilirsin."}],
    "aciklama": "..."}}
 ```
 
@@ -51,7 +51,8 @@ Günlükte bugünün tarihi (Europe/Istanbul) + bu slot + instagram linki varsa 
 - KANCA (zorunlu): karuselin ilk slaytı `"tip": "kapak"` + `baslik`; reels'in ilk sahnesinde `baslik`. Kanca en fazla 50 karakter, kısa, merak uyandıran bir soru/iddia. Yoksa `uret.py` "KANCA HATASI" ile durur → düzelt.
 - `$PY motor/uret.py medya/<klasör>` — yazı alana sığmazsa önce kendiliğinden küçülür; yine sığmazsa "sığmıyor, kısalt" hatasıyla durur → o metni kısalt, tekrar üret. Taşan/kesilen yazı ASLA yayınlanmaz.
 - Görsel kontrol: `$PY motor/kontrol.py medya/<klasör> /tmp/kontrol.jpg` → görseli aç. Kırmızı taralı alanlar Instagram/YouTube arayüzünün kapattığı yerlerdir. Kontrol et: (1) hiçbir yazı kırmızı alana girmiyor, (2) yazı taşmamış/kesilmemiş, (3) yüz ve konu kadrajda (videoda gerekirse `"x"`, karuselde `"odak"` ile düzelt), (4) kapak kancası ilk bakışta okunuyor, (5) görsel konuyla alakalı. Biri bile tutmuyorsa düzelt ve tekrar üret.
-- Metin kontrolü: tüm slayt/sahne metinlerini ve açıklamayı tek tek oku; içinde tavsiye, ipucu, "yap/yapma", "azalt/artır/tüket/kaçın" türü bir öneri varsa çıkar ve yerine sebep anlatımı + DM köprüsü koy.
+- Sağlık beyanı denetimi: `uret.py` üretimden önce `motor/beyan_kontrol.py` çalıştırır; "SAĞLIK BEYANI HATASI" verirse metni SAGLIK-BEYANI.md'ye göre düzelt (kelime oyunuyla atlatmak YASAK) ve tekrar üret. Elle de çalıştırılabilir: `$PY motor/beyan_kontrol.py medya/<klasör>`.
+- Metin kontrolü: tüm slayt/sahne metinlerini ve açıklamayı tek tek oku; SAGLIK-BEYANI.md'deki 10 yasağın her birini tek tek sor. Tavsiye, ipucu, "yap/yapma" önerisi varsa çıkar; yerine genel bilgi + hekime danış kapanışı koy. Emin değilsen o cümleyi çıkar.
 - Sorun varsa düzelt ve tekrar üret. 2 denemede düzelmezse YAYINLAMA, günlüğe "hata" kaydı yaz, raporla.
 
 ## 5. Kaydet ve yayınla
