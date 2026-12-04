@@ -13,6 +13,7 @@ Sen @gecirgenbagirsak ("Bağırsaklarınıza Doğal Çözümler", Ege Işık) he
   ffmpeg yoksa: `sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg`. (uret.py proxy sertifikasını kendisi ayarlar.)
 - GitHub'a gönderimi SADECE `motor/yayinla.py` yapar (GitHub API ile). `git push` KULLANMA — bulut proxy'si engelliyor ve gerek yok. "Unpushed commit" uyarısı gelirse yok say; commit atma.
 - Gerekli ortam değişkenleri (bulut): PIXABAY_KEY, GH_TOKEN, YOUTUBE_TOKEN_JSON. Eksikse hangi değişkenin eksik olduğunu raporla ve DUR.
+- İsteğe bağlı (ücretli üyelikler): MAGNIFIC_API_KEY (stok görsel/video), ELEVENLABS_API_KEY (+ isteğe bağlı ELEVENLABS_VOICE_ID). Yoksa ya da üyelik/kredi bitmişse sistem kendiliğinden Pixabay + Edge sesine döner; bu bir hata DEĞİLDİR, DURMA. Raporda hangi kaynakların kullanıldığını yaz.
 
 ## 1. Oku
 **En önemli kural:** içerik SATIŞ ODAKLIDIR — belirti → neden → "çözüm kişiye özel" köprüsü → DM. Hiçbir tavsiye/ipucu/"şunu yap, bunu yapma" verilmez (KURALLAR.md "İÇERİK STRATEJİSİ").
@@ -25,7 +26,10 @@ Günlükte bugünün tarihi (Europe/Istanbul) + bu slot + instagram linki varsa 
 ## 3. Konu ve içerik
 - Son 30 günde kullanılmamış konu seç (ogle → K, aksam → R; akşam konusu öğlenle aynı olmasın).
 - Klasör: `medya/<YYYY-MM-DD>-<slot>/icerik.json`. ogle: sadece "hesap" + "karusel"; aksam: sadece "hesap" + "reel".
-- Pixabay: `$PY motor/medya.py ara foto|video "<ingilizce sorgu>" /tmp/onizleme.jpg` → önizlemeyi aç → ID seç. Son 14 günün ID'lerini kullanma.
+- Görsel arama: `$PY motor/medya.py ara foto|video "<ingilizce sorgu>" /tmp/onizleme.jpg` → önizlemeyi aç → ID seç. Son 14 günün ID'lerini kullanma. Sonuç sırası: kendi stok depomuz (`"d:123"`, etiket `[depo]`, en kaliteli, öncelikli), Magnific (`"m:123"`), Pixabay (sayı). ID'yi listede nasıl yazıyorsa öyle kopyala. Depo GH_TOKEN ile okunur; erişilemezse araç kendiliğinden atlar.
+- Karusel fotoğrafında genişliği 1600 px altı olanları (önizleme etiketinde px yazar) seçme; bulanık görünür.
+- Uygun görsel çıkmazsa 2-3 farklı sorgu dene. Tıbbi terim yerine sahne/duygu ara ("woman holding stomach on couch", "tired woman at desk" gibi).
+- `uret.py` "Magnific: ..." hatasıyla durursa (günlük sınır doldu / üyelik bitti), `"m:"` önekli ID'ler için aramayı tekrar yap (artık Pixabay'den gelir), ID'leri değiştir ve tekrar üret.
 
 ### icerik.json şeması
 ```json
@@ -44,8 +48,9 @@ Günlükte bugünün tarihi (Europe/Istanbul) + bu slot + instagram linki varsa 
 ```
 
 ## 4. Üret ve kontrol et
-- `$PY motor/uret.py medya/<klasör>`
-- Karusel: tüm slaytları ffmpeg ile tek görselde birleştir, aç, kontrol et. Reels: her sahneden 1 kare çıkar, tek görselde birleştir, aç, kontrol et.
+- KANCA (zorunlu): karuselin ilk slaytı `"tip": "kapak"` + `baslik`; reels'in ilk sahnesinde `baslik`. Kanca en fazla 50 karakter, kısa, merak uyandıran bir soru/iddia. Yoksa `uret.py` "KANCA HATASI" ile durur → düzelt.
+- `$PY motor/uret.py medya/<klasör>` — yazı alana sığmazsa önce kendiliğinden küçülür; yine sığmazsa "sığmıyor, kısalt" hatasıyla durur → o metni kısalt, tekrar üret. Taşan/kesilen yazı ASLA yayınlanmaz.
+- Görsel kontrol: `$PY motor/kontrol.py medya/<klasör> /tmp/kontrol.jpg` → görseli aç. Kırmızı taralı alanlar Instagram/YouTube arayüzünün kapattığı yerlerdir. Kontrol et: (1) hiçbir yazı kırmızı alana girmiyor, (2) yazı taşmamış/kesilmemiş, (3) yüz ve konu kadrajda (videoda gerekirse `"x"`, karuselde `"odak"` ile düzelt), (4) kapak kancası ilk bakışta okunuyor, (5) görsel konuyla alakalı. Biri bile tutmuyorsa düzelt ve tekrar üret.
 - Metin kontrolü: tüm slayt/sahne metinlerini ve açıklamayı tek tek oku; içinde tavsiye, ipucu, "yap/yapma", "azalt/artır/tüket/kaçın" türü bir öneri varsa çıkar ve yerine sebep anlatımı + DM köprüsü koy.
 - Sorun varsa düzelt ve tekrar üret. 2 denemede düzelmezse YAYINLAMA, günlüğe "hata" kaydı yaz, raporla.
 

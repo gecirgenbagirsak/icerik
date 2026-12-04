@@ -1,7 +1,8 @@
-"""Ücretsiz içerik motoru v2: gerçek fotoğraf/video (Pixabay) + yazı + Türkçe seslendirme.
+"""İçerik motoru v3: gerçek fotoğraf/video (Magnific, yoksa Pixabay) + yazı + Türkçe seslendirme
+(ElevenLabs, kredi yoksa ücretsiz edge-tts). Ücretli servisler bitince ücretsiz düzen kendiliğinden devam eder.
 
 Kullanım:  py uret.py <icerik-klasoru>      (klasörde icerik.json olmalı)
-Hiçbir ChatPlace / Virale kredisi kullanmaz: Pixabay + Pillow + ffmpeg + edge-tts.
+Hiçbir ChatPlace / Virale kredisi kullanmaz.
 
 icerik.json:
   karusel.slides[]: tip (kapak|madde|cta), baslik, metin/alt, no, foto (Pixabay foto ID),
@@ -31,11 +32,41 @@ KOYU_YESIL = (14, 34, 28)
 TURUNCU = (240, 158, 50)
 BEYAZ = (255, 255, 255)
 ACIK = (225, 236, 228)
-SES = "tr-TR-EmelNeural"  # alternatif: tr-TR-AhmetNeural
+SES = "tr-TR-EmelNeural"  # alternatif: tr-TR-AhmetNeural (ücretsiz Edge sesi, yedek)
+
+# ElevenLabs (ücretli üyelik varken). Anahtar: ELEVENLABS_API_KEY ya da Chatplace kökünde elevenlabs-anahtar.txt.
+# Kredi bir videonun tamamına yetmiyorsa o video baştan sona Edge ile üretilir (sesler karışmaz).
+EL_SES = os.environ.get("ELEVENLABS_VOICE_ID") or "EXAVITQu4vr4xnSDxMaL"  # ElevenLabs ses kimliği
+EL_MODEL = os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"  # 1 karakter = 1 kredi
+EL_ANAHTAR_DOSYASI = Path(__file__).resolve().parent.parent.parent / "elevenlabs-anahtar.txt"
+
+
+# Güvenli alan (1080x1920 dikey video): Instagram/YouTube arayüzü üstte ~200 px, altta ~480 px ve
+# sağ kenarda (beğen/yorum ikonları) ~140 px'i kapatır. Yazılar bu bölgelere girmez.
+GUVENLI_UST, GUVENLI_ALT, GUVENLI_SAG = 200, 1440, 940
+KANCA_MAX = 50  # kapak / ilk sahne kancası en fazla bu kadar karakter
+
+
+class MetinTasti(ValueError):
+    """Metin, yazı küçültülse bile ayrılan alana sığmıyor: metni kısalt."""
 
 
 def font(path, size):
     return ImageFont.truetype(path, size)
+
+
+def sigdir(draw, text, path, size, max_w, max_satir, min_size=None):
+    """Metni en fazla max_satir satıra sığana kadar yazıyı küçült. (font, satırlar, oran) döner."""
+    min_size = min_size or int(size * 0.72)
+    boyut = size
+    while True:
+        f = font(path, boyut)
+        lines = sar(draw, text, f, max_w)
+        if len(lines) <= max_satir:
+            return f, lines, boyut / size
+        if boyut <= min_size:
+            raise MetinTasti(f"Metin {max_satir} satıra sığmıyor, kısalt: {text[:60]}")
+        boyut = max(min_size, int(boyut * 0.92))
 
 
 def sar(draw, text, fnt, max_w):
@@ -108,23 +139,29 @@ def karusel(spec, out: Path, handle, pill=True, onek="karusel"):
         d = ImageDraw.Draw(img)
         tw = W - 2 * M
 
-        # Metin bloğunu alttan yukarı yerleştir
-        parcalar = []  # (lines, font, renk, satır_yük, önce_boşluk)
-        if kind == "kapak":
-            fb = font(FONT_BL, 104)
-            parcalar.append((sar(d, s["baslik"], fb, tw), fb, BEYAZ, 112, 0))
-            if s.get("alt"):
-                fa = font(FONT_R, 44)
-                parcalar.append((sar(d, s["alt"], fa, tw), fa, ACIK, 58, 34))
-        else:
-            fb = font(FONT_BL, 84 if kind != "cta" else 92)
-            parcalar.append((sar(d, s["baslik"], fb, tw), fb, BEYAZ, 94, 0))
-            if s.get("metin"):
-                fm = font(FONT_R, 42)
-                parcalar.append((sar(d, s["metin"], fm, tw), fm, ACIK, 58, 30))
+        # Metin bloğunu alttan yukarı yerleştir; sığmazsa yazıyı adım adım küçült (taşma yok)
         alt_bosluk = 150 if (kind == "cta" and s.get("buton")) or kind == "kapak" else 120
-        toplam = sum(len(l) * lh + b for l, _, _, lh, b in parcalar)
-        y = H - alt_bosluk - toplam - 20
+        ust_sinir = 110 + (176 if s.get("no") else 50 if kind != "kapak" else 0)  # hesap adı + numara/çizgi
+        for k in (1.0, 0.93, 0.86, 0.80, 0.74):
+            parcalar = []  # (lines, font, renk, satır_yük, önce_boşluk)
+            if kind == "kapak":
+                fb = font(FONT_BL, int(104 * k))
+                parcalar.append((sar(d, s["baslik"], fb, tw), fb, BEYAZ, int(112 * k), 0))
+                if s.get("alt"):
+                    fa = font(FONT_R, int(44 * max(k, 0.86)))
+                    parcalar.append((sar(d, s["alt"], fa, tw), fa, ACIK, int(58 * max(k, 0.86)), 34))
+            else:
+                fb = font(FONT_BL, int((84 if kind != "cta" else 92) * k))
+                parcalar.append((sar(d, s["baslik"], fb, tw), fb, BEYAZ, int(94 * k), 0))
+                if s.get("metin"):
+                    fm = font(FONT_R, int(42 * max(k, 0.86)))
+                    parcalar.append((sar(d, s["metin"], fm, tw), fm, ACIK, int(58 * max(k, 0.86)), 30))
+            toplam = sum(len(l) * lh + b for l, _, _, lh, b in parcalar)
+            y = H - alt_bosluk - toplam - 20
+            if y >= ust_sinir:
+                break
+        else:
+            raise MetinTasti(f"Slayt {i} metni sığmıyor, başlığı/metni kısalt: {s['baslik'][:50]}")
 
         if s.get("no"):
             r = 58
@@ -177,8 +214,94 @@ def _bulut_ssl():
     return os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
 
 
-async def tts(text, mp3):
+class SesHatasi(RuntimeError):
+    """ElevenLabs bu video için kullanılamadı; video Edge ile baştan üretilir."""
+
+
+_EL = {"kalan": None, "sorgulandi": False}
+
+
+def el_anahtar():
+    if os.environ.get("ELEVENLABS_API_KEY"):
+        return os.environ["ELEVENLABS_API_KEY"].strip()
+    if EL_ANAHTAR_DOSYASI.exists():
+        return EL_ANAHTAR_DOSYASI.read_text(encoding="utf-8-sig").strip() or None
+    return None
+
+
+def _el_istek(yol, govde=None):
+    import urllib.request
+    req = urllib.request.Request(
+        "https://api.elevenlabs.io/v1" + yol, method="POST" if govde else "GET",
+        data=json.dumps(govde).encode() if govde else None,
+        headers={"xi-api-key": el_anahtar(), "Content-Type": "application/json", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return json.loads(r.read())
+
+
+def el_kalan():
+    """Kalan ElevenLabs kredisi; öğrenilemezse None."""
+    if not _EL["sorgulandi"]:
+        _EL["sorgulandi"] = True
+        try:
+            a = _el_istek("/user/subscription")
+            _EL["kalan"] = int(a["character_limit"]) - int(a["character_count"])
+        except Exception as e:
+            print(f"  [ses] ElevenLabs kredi bilgisi alınamadı: {e}")
+    return _EL["kalan"]
+
+
+def ses_motoru(metinler):
+    """Bu videonun tüm metinleri için tek motor seç: 'eleven' ya da 'edge'."""
+    if not el_anahtar():
+        return "edge"
+    gerek = sum(len(m) for m in metinler) + 50
+    kalan = el_kalan()
+    if kalan is not None and kalan < gerek:
+        print(f"  [ses] ElevenLabs kredisi yetmiyor ({kalan} < {gerek}), Edge sesi kullanılıyor")
+        return "edge"
+    print(f"  [ses] ElevenLabs ({gerek} karakter, kalan {kalan})")
+    return "eleven"
+
+
+def el_tts(text, mp3):
+    import base64
+    try:
+        d = _el_istek(f"/text-to-speech/{EL_SES}/with-timestamps?output_format=mp3_44100_128", {
+            "text": text, "model_id": EL_MODEL,
+            "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "speed": 1.05}})
+    except Exception as e:
+        _EL["kalan"] = 0  # bu çalışmada bir daha deneme
+        raise SesHatasi(f"ElevenLabs: {e}") from e
+    Path(mp3).write_bytes(base64.b64decode(d["audio_base64"]))
+    al = d.get("normalized_alignment") or d["alignment"]
+    words, cur, bas, bit = [], "", 0.0, 0.0
+    for ch, a, b in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+        if ch.isspace():
+            if cur:
+                words.append((bas, bit, cur))
+            cur = ""
+            continue
+        if not cur:
+            bas = a
+        cur += ch
+        bit = b
+    if cur:
+        words.append((bas, bit, cur))
+    # Edge gibi: noktalama altyazıda görünmesin (soru/ünlem kalsın)
+    words = [(a, b, w.strip("\"'“”‘’.,;:…—–-")) for a, b, w in words]
+    words = [x for x in words if x[2]]
+    if _EL["kalan"] is not None:
+        _EL["kalan"] -= len(text)
+    if not words:
+        raise SesHatasi("ElevenLabs zamanlama bilgisi boş")
+    return words
+
+
+async def tts(text, mp3, motor="edge"):
     """Seslendirme + kelime zamanlamaları (altyazı için)."""
+    if motor == "eleven":
+        return el_tts(text, mp3)
     import edge_tts
     proxy = _bulut_ssl()
     for deneme in range(4):
@@ -231,9 +354,11 @@ def altyazi_png(text, path, W=1080, H=1920):
     d = ImageDraw.Draw(img)
     f = font(FONT_BL, 86)
     tr_buyuk = text.replace("i", "İ").replace("ı", "I").upper()  # Türkçe büyük harf
-    lines = sar(d, tr_buyuk, f, W - 160)
-    y = 1180 - len(lines) * 100 / 2
-    yaz(d, (80, y), lines, f, BEYAZ, 100, align="center", max_w=W - 160, stroke=7)
+    kenar = W - GUVENLI_SAG  # sağdaki ikon alanı kadar soldan da boşluk: yazı ortalı kalır
+    f, lines, k = sigdir(d, tr_buyuk, FONT_BL, 86, W - 2 * kenar, 2, 64)
+    lh = int(100 * k)
+    y = 1180 - len(lines) * lh / 2
+    yaz(d, (kenar, y), lines, f, BEYAZ, lh, align="center", max_w=W - 2 * kenar, stroke=7)
     img.save(path)
 
 
@@ -243,35 +368,44 @@ def sahne_katmani(path, handle, baslik=None, kapanis=None, W=1080, H=1920):
     img.alpha_composite(ust_golge(W, 420), (0, 0))
     d = ImageDraw.Draw(img)
     hf = font(FONT_B, 38)
-    d.text(((W - d.textlength("@" + handle, font=hf)) / 2, H - 330), "@" + handle, font=hf, fill=BEYAZ)
+    d.text(((W - d.textlength("@" + handle, font=hf)) / 2, GUVENLI_ALT - 60), "@" + handle, font=hf, fill=BEYAZ)
     if kapanis:
         # Sade kapanış: küçük üst satır + ana mesaj, ince turuncu çizgi
-        uf, af = font(FONT_R, 46), font(FONT_BL, 68)
-        ana = sar(d, kapanis["ana"], af, W - 200)
+        uf = font(FONT_R, 46)
+        af, ana, k = sigdir(d, kapanis["ana"], FONT_BL, 68, W - 280, 3)
         y = 1250 - len(ana) * 80
         d.rectangle([(W - 90) / 2, y - 60, (W + 90) / 2, y - 52], fill=TURUNCU)
         ust = kapanis.get("ust", "")
         if ust:
             d.text(((W - d.textlength(ust, font=uf)) / 2, y), ust, font=uf, fill=ACIK)
             y += 72
-        yaz(d, (100, y), ana, af, BEYAZ, 80, align="center", max_w=W - 200)
+        yaz(d, (140, y), ana, af, BEYAZ, 80, align="center", max_w=W - 280)
     if baslik:
-        bf = font(FONT_BL, 70)
-        lines = sar(d, baslik, bf, W - 200)
-        bh = len(lines) * 84 + 50
-        d.rounded_rectangle([70, 250, W - 70, 250 + bh], 36, fill=(*TURUNCU, 255))
-        yaz(d, (100, 270), lines, bf, KOYU_YESIL, 84, align="center", max_w=W - 200)
+        bf, lines, k = sigdir(d, baslik, FONT_BL, 70, W - 200, 3)
+        lh = int(84 * k)
+        bh = len(lines) * lh + 50
+        d.rounded_rectangle([70, GUVENLI_UST + 50, W - 70, GUVENLI_UST + 50 + bh], 36, fill=(*TURUNCU, 255))
+        yaz(d, (100, GUVENLI_UST + 70), lines, bf, KOYU_YESIL, lh, align="center", max_w=W - 200)
     img.save(path)
 
 
 def reel(spec, out: Path, handle):
+    motor = ses_motoru([s["ses"] for s in spec["sahneler"]])
+    try:
+        return _reel(spec, out, handle, motor)
+    except SesHatasi as e:
+        print(f"  [ses] {e} -> reels Edge sesiyle baştan üretiliyor")
+        return _reel(spec, out, handle, "edge")
+
+
+def _reel(spec, out: Path, handle, motor):
     tmp = out / "_tmp"
     shutil.rmtree(tmp, ignore_errors=True)
-    tmp.mkdir()
+    tmp.mkdir(exist_ok=True)  # Drive kilidi yüzünden silinemediyse de devam et
     parcalar = []
     for i, s in enumerate(spec["sahneler"], 1):
         mp3 = tmp / f"s{i}.mp3"
-        words = asyncio.run(tts(s["ses"], mp3))
+        words = asyncio.run(tts(s["ses"], mp3, motor))
         dur = sure(mp3) + 0.25
         klipler = s["video"] if isinstance(s["video"], list) else [s["video"]]
         dosyalar = [medya.indir_video(v) for v in klipler]
@@ -347,10 +481,19 @@ def slayt_sesi(s):
 
 
 def karusel_video(spec, out: Path):
+    motor = ses_motoru([slayt_sesi(s) for s in spec["slides"]])
+    try:
+        return _karusel_video(spec, out, motor)
+    except SesHatasi as e:
+        print(f"  [ses] {e} -> karusel videosu Edge sesiyle baştan üretiliyor")
+        return _karusel_video(spec, out, "edge")
+
+
+def _karusel_video(spec, out: Path, motor):
     """Karusel slaytlarından YouTube Shorts videosu: 9:16, bulanık arka plan, seslendirme, hafif yakınlaşma."""
     tmp = out / "_tmpk"
     shutil.rmtree(tmp, ignore_errors=True)
-    tmp.mkdir()
+    tmp.mkdir(exist_ok=True)  # Drive kilidi yüzünden silinemediyse de devam et
     slaytlar = sorted(out.glob("karusel_*.jpg"))
     handle = (json.loads((out / "icerik.json").read_text(encoding="utf-8")).get("hesap", "gecirgenbagirsak"))
     if spec["slides"] and spec["slides"][0].get("tip") == "kapak":
@@ -359,7 +502,7 @@ def karusel_video(spec, out: Path):
     parcalar = []
     for i, (s, jpg) in enumerate(zip(spec["slides"], slaytlar), 1):
         mp3 = tmp / f"k{i}.mp3"
-        asyncio.run(tts(slayt_sesi(s), mp3))
+        asyncio.run(tts(slayt_sesi(s), mp3, motor))
         dur = max(sure(mp3) + 0.5, 3.0)
         kare = int(dur * 30)
         mp4 = tmp / f"k{i}.mp4"
@@ -367,8 +510,8 @@ def karusel_video(spec, out: Path):
               f"[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,"
               f"eq=brightness=-0.12[bg];"
               f"[b]scale=1080:-2,zoompan=z='min(zoom+0.0004,1.05)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-              f"d={kare}:s=1080x1350:fps=30[fg];"
-              f"[bg][fg]overlay=0:(H-h)/2,fade=in:0:8,format=yuv420p[v]")
+              f"d={kare}:s=1080x1350:fps=30,scale=928:1160:flags=lanczos[fg];"
+              f"[bg][fg]overlay=76:{GUVENLI_UST},fade=in:0:8,format=yuv420p[v]")
         subprocess.run([
             "ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(jpg), "-i", str(mp3),
             "-filter_complex", fc, "-map", "[v]", "-map", "1:a", "-af", "apad", "-t", f"{dur:.3f}",
@@ -384,11 +527,31 @@ def karusel_video(spec, out: Path):
     return final
 
 
+def kanca_kontrol(spec):
+    """Kapakta / ilk sahnede kısa bir kanca olmalı; yoksa üretme."""
+    hatalar = []
+    if "karusel" in spec:
+        ilk = spec["karusel"]["slides"][0]
+        if ilk.get("tip") != "kapak" or not ilk.get("baslik"):
+            hatalar.append("Karuselin ilk slaytı başlıklı bir 'kapak' olmalı (kanca).")
+        elif len(ilk["baslik"]) > KANCA_MAX:
+            hatalar.append(f"Kapak kancası {len(ilk['baslik'])} karakter, en fazla {KANCA_MAX}: {ilk['baslik']}")
+    if "reel" in spec:
+        ilk = spec["reel"]["sahneler"][0]
+        if not ilk.get("baslik"):
+            hatalar.append("Reels'in ilk sahnesinde 'baslik' (kanca) olmalı.")
+        elif len(ilk["baslik"]) > KANCA_MAX:
+            hatalar.append(f"Reels kancası {len(ilk['baslik'])} karakter, en fazla {KANCA_MAX}: {ilk['baslik']}")
+    if hatalar:
+        raise SystemExit("KANCA HATASI:\n- " + "\n- ".join(hatalar))
+
+
 def main():
     klasor = Path(sys.argv[1]).resolve()
     sadece_video = "--sadece-video" in sys.argv  # mevcut slaytlardan sadece YouTube videosunu üret
     spec = json.loads((klasor / "icerik.json").read_text(encoding="utf-8"))
     handle = spec.get("hesap", "gecirgenbagirsak")
+    kanca_kontrol(spec)
     for eski in list(klasor.glob("karusel_*.png")):
         eski.unlink()
     if "karusel" in spec:

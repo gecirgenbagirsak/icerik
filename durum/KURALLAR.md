@@ -22,13 +22,20 @@ Bu dosya, her gün otomatik çalışan içerik görevinin uyduğu kurallardır. 
 - Kısa düşün, kısa raporla.
 
 ## Kredi kuralı (KESİN)
-ChatPlace/Virale AI üretim araçları (virale_*_generate, montage, carousel_generate, image_generate vb.) **asla** kullanılmaz. Sadece: Pixabay (medya.py), uret.py, youtube.py, virale_publish_content, virale_publication_status, virale_ai_balance (kontrol için).
+ChatPlace/Virale AI üretim araçları (virale_*_generate, montage, carousel_generate, image_generate vb.) **asla** kullanılmaz. Sadece: Magnific/Pixabay (medya.py), ElevenLabs/Edge seslendirme (uret.py), uret.py, youtube.py, virale_publish_content, virale_publication_status, virale_ai_balance (kontrol için).
 
 ## Görsel stil
 - Rahatsızlığı yaşayan **gerçek insanlar**: karnını tutan, halsiz, aynada cildine bakan, yorgun vb. İzleyen "bu benim" demeli.
-- Pixabay araması İngilizce yapılır: `python motor/medya.py ara foto "woman stomach pain" /tmp/onizleme.jpg` / `ara video ...`. Önizleme görselini aç, en uygun, gerçekçi, kaliteli olanı seç. Karikatür, 3D figür, çizgi film, aşırı yapay görünen AI görsel, kan/iğrenç görüntü, çıplaklık seçme.
-- Aynı Pixabay ID'sini son 14 günde kullanma (yayin-gunlugu.json'a bak).
+- Görsel araması (Magnific, yoksa Pixabay) İngilizce yapılır: `python motor/medya.py ara foto "woman stomach pain" /tmp/onizleme.jpg` / `ara video ...`. Önizleme görselini aç, en uygun, gerçekçi, kaliteli olanı seç. Karikatür, 3D figür, çizgi film, aşırı yapay görünen AI görsel, kan/iğrenç görüntü, çıplaklık seçme.
+- Aynı görsel ID'sini (Pixabay ya da "m:" Magnific) son 14 günde kullanma (yayin-gunlugu.json'a bak).
 - Videoda yüz kırpılıyorsa sahneye `"x": 0..1` ver (yatay kırpma noktası); karuselde `"odak": 0..1` (dikey).
+- Öncelik kendi stok depomuzdaki (`"d:"`) görsellerde: lisanslı ve yüksek çözünürlüklü. Karusel fotoğrafı en az 1600 px genişlikte olmalı.
+
+## Kalite ve güvenli alan (KESİN)
+- Kapakta / reels'in ilk sahnesinde kanca ZORUNLU (en fazla 50 karakter). Kancasız içerik yayınlanmaz.
+- Yazılar Instagram/YouTube arayüzünün altında kalmaz: `motor/kontrol.py` görselindeki kırmızı alanlara yazı girmez.
+- Taşan, kesilen ya da okunmayan yazı yayınlanmaz; metin kısaltılır.
+- Kalite düşürülmez: düşük çözünürlüklü görsel seçilmez, video ayarları (`uret.py`) değiştirilmez.
 
 ## İÇERİK STRATEJİSİ — SATIŞ ODAKLI (kullanıcının kesin talimatı, 17.11.2026)
 Bu hesap bir forum ya da bilgi sayfası DEĞİL; her içeriğin tek amacı izleyenin **DM'den bize ulaşmasıdır**.
