@@ -205,11 +205,22 @@ def depo_dosya_url(yol):
 _DIZIN = {}
 
 
+def depo_yerel():
+    """Depo diskte klonlanmışsa yolu (bulut rutinine kaynak olarak bağlanınca /home/user/stok-depo)."""
+    for aday in (os.environ.get("STOK_DEPO_YOLU"), KOK.parent / "stok-depo", "/home/user/stok-depo"):
+        if aday and (Path(aday) / "dizin.json").exists():
+            return Path(aday)
+    return None
+
+
 def depo_dizin():
-    """Depo dizinini (bir kez) indir; erişilemezse boş liste."""
+    """Depo dizinini (bir kez) oku: önce diskteki klondan, yoksa GitHub API'den; olmazsa boş liste."""
     if "d" not in _DIZIN:
         _DIZIN["d"] = []
-        if gh_anahtar():
+        yerel = depo_yerel()
+        if yerel:
+            _DIZIN["d"] = json.loads((yerel / "dizin.json").read_text(encoding="utf-8"))
+        elif gh_anahtar():
             try:
                 _DIZIN["d"] = json.loads(_get(depo_dosya_url("dizin.json"), deneme=1, basliklar=_gh_basliklar()))
             except Exception as e:
@@ -233,7 +244,9 @@ def depo_ara(tur, sorgu, adet=8):
     for _, x in puanli[:adet]:
         bilgi = f"{x.get('sure', '')}s {'dikey' if x.get('dikey') else str(x.get('w', '')) + 'px'}" \
             if tur == "video" else f"{x.get('w', '')}px"
+        yerel = depo_yerel()
         sonuc.append({"id": x["id"], "onizleme": depo_dosya_url(x["onizleme"]), "basliklar": _gh_basliklar(),
+                      "yerel": str(yerel / x["onizleme"]) if yerel else None,
                       "bilgi": bilgi, "etiket": f"[depo] {x.get('baslik', '')}"})
     return sonuc
 
@@ -248,15 +261,24 @@ def depo_indir(kimlik):
     x = next((x for x in depo_dizin() if x["id"] == kimlik), None)
     if not x:
         raise RuntimeError(f"Stok depoda bulunamadı: {kimlik}")
-    req = urllib.request.Request(f"https://api.github.com/repos/{DEPO}/releases/assets/{x['asset_id']}",
-                                 headers={**UA, **_gh_basliklar("application/octet-stream")})
-    try:
-        with urllib.request.build_opener(_YonlendirmeYok).open(req, timeout=300) as r:
-            return r.read()
-    except urllib.error.HTTPError as e:
-        if e.code in (301, 302, 307) and e.headers.get("Location"):
-            return _get(e.headers["Location"])
-        raise
+    adresler = [(f"https://api.github.com/repos/{DEPO}/releases/assets/{x['asset_id']}", "application/octet-stream")]
+    son_hata = None
+    for url, kabul in adresler:
+        req = urllib.request.Request(url, headers={**UA, **_gh_basliklar(kabul)})
+        try:
+            with urllib.request.build_opener(_YonlendirmeYok).open(req, timeout=300) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+                try:
+                    return _get(e.headers["Location"])
+                except Exception as e2:
+                    son_hata = e2
+            else:
+                son_hata = e
+        except Exception as e:
+            son_hata = e
+    raise MagnificYok(f"Stok depodan indirilemedi ({son_hata}); bu ID yerine başka görsel seç")
 
 
 # ---------------------------------------------------------------- ortak
@@ -282,7 +304,10 @@ def kontak_sayfasi(hits, cikis):
     f = ImageFont.truetype(str(Path(__file__).resolve().parent / "fonts" / "Poppins-SemiBold.ttf"), 20)
     for i, h in enumerate(hits):
         try:
-            im = Image.open(BytesIO(_get(h["onizleme"], deneme=2, basliklar=h.get("basliklar")))).convert("RGB")
+            if h.get("yerel") and Path(h["yerel"]).exists():
+                im = Image.open(h["yerel"]).convert("RGB")
+            else:
+                im = Image.open(BytesIO(_get(h["onizleme"], deneme=2, basliklar=h.get("basliklar")))).convert("RGB")
             im.thumbnail((tw, th))
         except Exception:
             im = Image.new("RGB", (tw, th), (60, 0, 0))
