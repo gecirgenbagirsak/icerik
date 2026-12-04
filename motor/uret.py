@@ -36,7 +36,7 @@ SES = "tr-TR-EmelNeural"  # alternatif: tr-TR-AhmetNeural (ücretsiz Edge sesi, 
 
 # ElevenLabs (ücretli üyelik varken). Anahtar: ELEVENLABS_API_KEY ya da Chatplace kökünde elevenlabs-anahtar.txt.
 # Kredi bir videonun tamamına yetmiyorsa o video baştan sona Edge ile üretilir (sesler karışmaz).
-EL_SES = os.environ.get("ELEVENLABS_VOICE_ID") or "EXAVITQu4vr4xnSDxMaL"  # ElevenLabs ses kimliği
+EL_SES = os.environ.get("ELEVENLABS_VOICE_ID") or "MzfWWOj9g3sIKex1YFMV"  # ElevenLabs ses kimliği: Duygu Eriş (Türkçe, kadın, sıcak; kullanıcı seçti 2026-12-04)
 EL_MODEL = os.environ.get("ELEVENLABS_MODEL") or "eleven_multilingual_v2"  # 1 karakter = 1 kredi
 EL_ANAHTAR_DOSYASI = Path(__file__).resolve().parent.parent.parent / "elevenlabs-anahtar.txt"
 
