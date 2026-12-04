@@ -43,7 +43,7 @@ Görev her çalıştığında yayin-gunlugu.json'da **son 30 günde kullanılmam
 
 ## Yorgunluk, beyin sisi, ruh hali
 - R: Öğleden sonra çöken enerji: bağırsak bağlantısı ✅ (02.12.2026 akşam)
-- K: Serotoninin büyük kısmı bağırsakta üretilir: ruh hali neden bağırsakla değişir
+- K: Serotoninin büyük kısmı bağırsakta üretilir: ruh hali neden bağırsakla değişir ✅ (04.12.2026 öğle)
 - R: Beyin sisi nedir, bağırsakla ne ilgisi var? ✅ (K olarak işlendi, 01.12.2026 öğle)
 
 ## Flora, Candida, bağışıklık
