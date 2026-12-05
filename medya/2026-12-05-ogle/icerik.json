@@ -1,0 +1,16 @@
+{
+  "hesap": "gecirgenbagirsak",
+  "karusel": {
+    "slides": [
+      {"tip": "kapak", "foto": "m:428156555", "odak": 0.4, "baslik": "Bir lokma nerelere uğrar?", "alt": "Sindirim yolculuğunun 5 durağı."},
+      {"no": 1, "foto": "d:10195829", "odak": 0.4, "baslik": "Ağız", "metin": "Sindirim çiğnemeyle başlar. Lokma küçülür, tükürük onu nemlendirir."},
+      {"no": 2, "foto": "d:119701057", "odak": 0.4, "baslik": "Yemek borusu", "metin": "Lokma, yemek borusunun kas hareketleriyle mideye doğru ilerler."},
+      {"no": 3, "foto": "d:39914283", "odak": 0.5, "baslik": "Mide", "metin": "Mide lokmayı mide sıvısıyla karıştırır ve küçük parçalara ayırır."},
+      {"no": 4, "foto": "m:7902603", "odak": 0.3, "baslik": "İnce bağırsak", "metin": "Besinlerin büyük kısmı burada kana geçer. Yani emilim çoğunlukla burada olur."},
+      {"no": 5, "foto": "m:44520560", "odak": 0.4, "baslik": "Kalın bağırsak", "metin": "Kalan kısım buraya gelir. Su geri alınır, artıklar dışarı atılmaya hazırlanır."},
+      {"foto": "m:433233131", "odak": 0.4, "baslik": "Ne zaman hekime?", "metin": "Şikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danış."},
+      {"tip": "cta", "foto": "m:3430362", "odak": 0.3, "baslik": "Bu konuda merak ettiğin ne?", "metin": "Sorularını DM üzerinden bize yazabilirsin.", "buton": "Sorularını DM'den yazabilirsin", "not": "Genel bilgilendirme amaçlıdır. Tanı ve tedavi için hekiminize danışın."}
+    ],
+    "aciklama": "Yediğin bir lokma ağızdan çıkana kadar nerelere uğruyor, hiç düşündün mü? 🍽️\n\nSindirim ağızda çiğnemeyle başlar, yemek borusundan mideye iner. Mide lokmayı küçük parçalara ayırır. Besinlerin büyük kısmı ince bağırsakta kana geçer. Kalın bağırsakta ise su geri alınır ve artıklar dışarı atılmaya hazırlanır. Kaydırarak 5 durağı sırayla gör.\n\nℹ️ Bu içerik genel bilgilendirme amaçlıdır; teşhis ve tedavi yerine geçmez. Şikâyetlerin için hekimine danış.\n💬 Merak ettiklerini DM üzerinden bize yazabilirsin.\n📩 Instagram: @gecirgenbagirsak\n\n#sindirim #sindirimsistemi #bağırsak #mikrobiyota #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı"
+  }
+}

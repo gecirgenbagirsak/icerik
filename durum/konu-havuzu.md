@@ -5,7 +5,7 @@ Görev her çalıştığında yayin-gunlugu.json'da **son 30 günde kullanılmam
 Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık konular"a ekle. Aşağıdaki "Kapatılan konular" ASLA yeniden işlenmez.
 
 ## Açık konular (uyumlu)
-- K: Sindirim yolculuğu: lokma ağızdan çıkana kadar 5 durak (BİLGİ §0)
+- ✅ (2026-12-05) K: Sindirim yolculuğu: lokma ağızdan çıkana kadar 5 durak (BİLGİ §0)
 - R: Bağırsak içeriği nasıl ilerletir? Kabızlıkta ritim (BİLGİ §1)
 - K: Kabızlıkta ne zaman hekime gitmeli? 5 işaret (BİLGİ §1)
 - R: Heyecanlanınca neden tuvalete koşarız? Stres ve bağırsak (BİLGİ §2)
