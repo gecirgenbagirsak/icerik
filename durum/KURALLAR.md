@@ -18,7 +18,7 @@ Bu dosya, her gün otomatik çalışan içerik görevinin uyduğu kurallardır. 
 - Komutlar depo kökünden çalıştırılır: `python motor/uret.py medya/<klasör>`, `python motor/yayinla.py medya/<klasör>` (Windows'ta `py`).
 
 ## Token tasarrufu (kullanıcı istedi: etkileşim düşmesin ama limit de bitmesin)
-- Her slayt/sahne için TEK Pixabay araması yap; önizlemede uygun yoksa en fazla 1 farklı sorgu daha dene.
+- Görsel aramasında tasarruf YAPILMAZ: her slayt/sahne için metne birebir uyan görsel çıkana kadar en fazla 4 farklı sorgu dene (bkz. "Görsel–metin uyumu"). Tasarruf okuma ve raporda yapılır.
 - Gereksiz dosya okuma yok: sadece KURALLAR.md, konu-havuzu.md, yayin-gunlugu.json ve örnek icerik.json.
 - Kalite kontrolünde tek birleşik görsel aç (karusel için tüm slaytlar bir görselde, reel için tüm kareler bir görselde).
 - Kısa düşün, kısa raporla.
@@ -31,7 +31,26 @@ ChatPlace/Virale AI üretim araçları (virale_*_generate, montage, carousel_gen
 - Görsel araması (Magnific, yoksa Pixabay) İngilizce yapılır: `python motor/medya.py ara foto "woman stomach pain" /tmp/onizleme.jpg` / `ara video ...`. Önizleme görselini aç, en uygun, gerçekçi, kaliteli olanı seç. Karikatür, 3D figür, çizgi film, aşırı yapay görünen AI görsel, kan/iğrenç görüntü, çıplaklık seçme.
 - Aynı görsel ID'sini (Pixabay ya da "m:" Magnific) son 14 günde kullanma (yayin-gunlugu.json'a bak).
 - Videoda yüz kırpılıyorsa sahneye `"x": 0..1` ver (yatay kırpma noktası); karuselde `"odak": 0..1` (dikey).
-- Öncelik kendi stok depomuzdaki (`"d:"`) görsellerde: lisanslı ve yüksek çözünürlüklü. Karusel fotoğrafı en az 1600 px genişlikte olmalı.
+- Kaynak sırası (depo `"d:"` → Magnific `"m:"` → Pixabay) yalnızca EŞİT UYUMDA belirleyicidir. Metne uymayan depo görseli, uyan Magnific görselinin önüne geçemez. Karusel fotoğrafı en az 1600 px genişlikte olmalı.
+
+## Görsel–metin uyumu (KESİN — 05.12.2026 kullanıcı uyarısı)
+Görsel, o slaytın/sahnenin BAŞLIK + METNİNİ anlatmalı. "Yemek yiyen/gülümseyen rastgele kadın" kabul edilmez.
+1. Aramadan ÖNCE her slayt/sahne için `"sahne"` alanına tek cümleyle ne GÖRÜNMESİ gerektiğini yaz (Türkçe). Sorguyu bu cümleden üret (İngilizce, eylem + nesne + vücut bölgesi: "woman chewing food close up", "hand on upper stomach discomfort").
+2. Seçtikten SONRA `"goruntu"` alanına önizlemede GERÇEKTE ne gördüğünü dürüstçe yaz ("kadın şarap kadehinden içiyor" gibi). `sahne` ile `goruntu` aynı eylemi/durumu anlatmıyorsa o görseli seçme, yeni sorgu yap.
+3. Eşleme örnekleri:
+   | Slayt metni | Uygun görsel | UYGUN DEĞİL |
+   |---|---|---|
+   | Ağız / çiğneme | yemek çiğneyen, lokma alan kişi yakın plan | içecek içen, şarap kadehi |
+   | Yemek borusu / yutma | su ya da lokma yutan kişi, boğaz/göğüs hizası | tırnak yiyen, düşünen kişi |
+   | Mide | elini üst karnına (mide hizası) koymuş kişi, tabak önünde dolgunluk | göbek yağı/kilo vurgusu, aynada beden eleştirisi |
+   | İnce / kalın bağırsak | elini alt karnına koymuş kişi, lifli tabak, tuvalet kapısı/banyo (zarif) | elinde su bardağıyla poz veren model |
+   | Ne zaman hekime? | hekim–hasta görüşmesi, muayene odası | kitap okuyan kişi |
+   | Şişkinlik / gaz | karnını tutan, pantolon düğmesini açan kişi | gülümseyerek salata yiyen kişi |
+   | Yorgunluk | masada başını tutan, kanepede bitkin kişi | spor yapan enerjik kişi |
+4. Belirti anlatan slaytta gülümseyen/mutlu model kullanma; belirti yoksa (genel bilgi, kapanış) nötr ve sakin görsel kullan.
+5. YASAK görsel içerik: alkol (şarap, bira, kokteyl), sigara, tartı/kilo/göbek yağı/beden eleştirisi, önce–sonra, hap/kapsül/takviye/ilaç kutusu, iğne, kan, çıplaklık, karikatür/3D/aşırı yapay AI. (`uret.py` `goruntu` alanında ve depo başlığında bunları arar; bulursa "GÖRSEL UYUM HATASI" ile durur.)
+6. Aynı karuselde aynı tip poz (ör. 3 kez "su bardağı tutan kadın") tekrarlanmaz.
+7. Uygun görsel 4 sorguda çıkmazsa slaytın metnini görsele uydurmak YASAK; bunun yerine sahneyi genelleştir (ör. "hand on stomach") ve yine gerçek bir uyum ara.
 
 ## Kalite ve güvenli alan (KESİN)
 - Kapakta / reels'in ilk sahnesinde kanca ZORUNLU (en fazla 50 karakter). Kancasız içerik yayınlanmaz.

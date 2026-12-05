@@ -228,16 +228,27 @@ def depo_dizin():
     return _DIZIN["d"]
 
 
+# Tek başına eşleşme sayılmayan genel kelimeler (yoksa "woman" geçen her depo görseli aday olur)
+GENEL_KELIME = {"woman", "women", "man", "men", "person", "people", "young", "girl", "boy", "adult", "home",
+                "the", "and", "with", "her", "his", "at", "in", "on", "photo", "close", "up", "portrait",
+                "female", "male", "lady", "guy", "indoor", "indoors", "house", "room", "background"}
+
+
 def depo_ara(tur, sorgu, adet=8):
+    """Depo sonucu, sorgudaki anlamlı (genel olmayan) kelimelerin çoğunu içermeli (2 kelimede ikisi, 3'te 2, 4'te 3)."""
     import re
-    kelimeler = {k for k in re.findall(r"\w+", sorgu.lower()) if len(k) > 2}
+    kelimeler = {k for k in re.findall(r"\w+", sorgu.lower()) if len(k) > 2} - GENEL_KELIME
+    if not kelimeler:
+        return []
+    esik = max(1, len(kelimeler) - len(kelimeler) // 3)
     puanli = []
     for x in depo_dizin():
         if x["tur"] != tur:
             continue
         metin = " ".join([x.get("baslik", ""), x.get("sorgu", ""), " ".join(x.get("etiket", []))]).lower()
-        puan = sum(1 for k in kelimeler if k in metin)
-        if puan:
+        kelime_seti = set(re.findall(r"\w+", metin))
+        puan = sum(1 for k in kelimeler if k in kelime_seti or any(w.startswith(k) for w in kelime_seti))
+        if puan >= esik:
             puanli.append((puan, x))
     puanli.sort(key=lambda t: -t[0])
     sonuc = []

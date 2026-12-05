@@ -26,7 +26,8 @@ Günlükte bugünün tarihi (Europe/Istanbul) + bu slot + instagram linki varsa 
 ## 3. Konu ve içerik
 - Son 30 günde kullanılmamış konu seç (ogle → K, aksam → R; akşam konusu öğlenle aynı olmasın).
 - Klasör: `medya/<YYYY-MM-DD>-<slot>/icerik.json`. ogle: sadece "hesap" + "karusel"; aksam: sadece "hesap" + "reel".
-- Görsel arama: `$PY motor/medya.py ara foto|video "<ingilizce sorgu>" /tmp/onizleme.jpg` → önizlemeyi aç → ID seç. Son 14 günün ID'lerini kullanma. Sonuç sırası: kendi stok depomuz (`"d:123"`, etiket `[depo]`, en kaliteli, öncelikli), Magnific (`"m:123"`), Pixabay (sayı). ID'yi listede nasıl yazıyorsa öyle kopyala. Depo GH_TOKEN ile okunur; erişilemezse araç kendiliğinden atlar.
+- GÖRSEL–METİN UYUMU (KESİN, KURALLAR.md'deki tabloyu oku): önce her slayt/sahneye `"sahne"` (ne görünmeli) yaz, sorguyu ondan üret; seçince `"goruntu"` (önizlemede gerçekte ne var) yaz. İkisi aynı eylemi/durumu anlatmıyorsa seçme, yeni sorgu dene (slayt başına en fazla 4 sorgu). Alkol, sigara, tartı/kilo, hap, kitap okuyan/rastgele gülümseyen model gibi alakasız görseller YASAK. `uret.py` bu alanlar eksikse "GÖRSEL UYUM HATASI" ile durur.
+- Görsel arama: `$PY motor/medya.py ara foto|video "<ingilizce sorgu>" /tmp/onizleme.jpg` → önizlemeyi aç → ID seç. Son 14 günün ID'lerini kullanma. Sonuç sırası: kendi stok depomuz (`"d:123"`, etiket `[depo]`), Magnific (`"m:123"`), Pixabay (sayı). Kaynak sırası yalnızca eşit uyumda önemlidir; uyum her zaman önce gelir. ID'yi listede nasıl yazıyorsa öyle kopyala. Depo GH_TOKEN ile okunur; erişilemezse araç kendiliğinden atlar.
 - Karusel fotoğrafında genişliği 1600 px altı olanları (önizleme etiketinde px yazar) seçme; bulanık görünür.
 - Uygun görsel çıkmazsa 2-3 farklı sorgu dene. Tıbbi terim yerine sahne/duygu ara ("woman holding stomach on couch", "tired woman at desk" gibi).
 - `uret.py` "Magnific: ..." hatasıyla durursa (günlük sınır doldu / üyelik bitti), `"m:"` önekli ID'ler için aramayı tekrar yap (artık Pixabay'den gelir), ID'leri değiştir ve tekrar üret.
@@ -35,22 +36,22 @@ Günlükte bugünün tarihi (Europe/Istanbul) + bu slot + instagram linki varsa 
 ```json
 {"hesap": "gecirgenbagirsak",
  "karusel": {"slides": [
-    {"tip": "kapak", "foto": 123, "odak": 0.2, "baslik": "...", "alt": "..."},
-    {"no": 1, "foto": 123, "odak": 0.3, "baslik": "...", "metin": "..."},
-    {"foto": 123, "baslik": "Ne zaman hekime?", "metin": "Şikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danış."},
+    {"tip": "kapak", "foto": 123, "odak": 0.2, "baslik": "...", "alt": "...", "sahne": "elini karnına koymuş, rahatsız görünen kadın", "goruntu": "kanepede oturan kadın iki eliyle karnını tutuyor"},
+    {"no": 1, "foto": 123, "odak": 0.3, "baslik": "...", "metin": "...", "sahne": "...", "goruntu": "..."},
+    {"foto": 123, "sahne": "hekim ile hasta görüşmesi", "goruntu": "...", "baslik": "Ne zaman hekime?", "metin": "Şikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danış."},
     {"tip": "cta", "foto": 123, "odak": 0.15, "baslik": "Bu konuda merak ettiğin ne?", "metin": "Sorularını DM üzerinden bize yazabilirsin.", "buton": "Sorularını DM'den yazabilirsin", "not": "Genel bilgilendirme amaçlıdır. Tanı ve tedavi için hekiminize danışın."}],
    "aciklama": "..."},
  "reel": {"sahneler": [
-    {"video": [111, 222], "baslik": "Kısa kanca sorusu?", "ses": "..."},
-    {"video": 333, "x": 0.7, "ses": "..."},
-    {"video": 444, "kapanis": {"ust": "Şikâyetin sürüyorsa", "ana": "Hekimine danış"}, "ses": "Bu video genel bilgilendirme içindir. Şikâyetin sürüyorsa hekimine danış. Merak ettiklerini DM üzerinden bize yazabilirsin."}],
+    {"video": [111, 222], "baslik": "Kısa kanca sorusu?", "ses": "...", "sahne": "...", "goruntu": "..."},
+    {"video": 333, "x": 0.7, "ses": "...", "sahne": "...", "goruntu": "..."},
+    {"video": 444, "sahne": "hekim ile hasta görüşmesi", "goruntu": "...", "kapanis": {"ust": "Şikâyetin sürüyorsa", "ana": "Hekimine danış"}, "ses": "Bu video genel bilgilendirme içindir. Şikâyetin sürüyorsa hekimine danış. Merak ettiklerini DM üzerinden bize yazabilirsin."}],
    "aciklama": "..."}}
 ```
 
 ## 4. Üret ve kontrol et
 - KANCA (zorunlu): karuselin ilk slaytı `"tip": "kapak"` + `baslik`; reels'in ilk sahnesinde `baslik`. Kanca en fazla 50 karakter, kısa, merak uyandıran bir soru/iddia. Yoksa `uret.py` "KANCA HATASI" ile durur → düzelt.
 - `$PY motor/uret.py medya/<klasör>` — yazı alana sığmazsa önce kendiliğinden küçülür; yine sığmazsa "sığmıyor, kısalt" hatasıyla durur → o metni kısalt, tekrar üret. Taşan/kesilen yazı ASLA yayınlanmaz.
-- Görsel kontrol: `$PY motor/kontrol.py medya/<klasör> /tmp/kontrol.jpg` → görseli aç. Kırmızı taralı alanlar Instagram/YouTube arayüzünün kapattığı yerlerdir. Kontrol et: (1) hiçbir yazı kırmızı alana girmiyor, (2) yazı taşmamış/kesilmemiş, (3) yüz ve konu kadrajda (videoda gerekirse `"x"`, karuselde `"odak"` ile düzelt), (4) kapak kancası ilk bakışta okunuyor, (5) görsel konuyla alakalı. Biri bile tutmuyorsa düzelt ve tekrar üret.
+- Görsel kontrol: `$PY motor/kontrol.py medya/<klasör> /tmp/kontrol.jpg` → görseli aç. Kırmızı taralı alanlar Instagram/YouTube arayüzünün kapattığı yerlerdir. Kontrol et: (1) hiçbir yazı kırmızı alana girmiyor, (2) yazı taşmamış/kesilmemiş, (3) yüz ve konu kadrajda (videoda gerekirse `"x"`, karuselde `"odak"` ile düzelt), (4) kapak kancası ilk bakışta okunuyor, (5) HER slaytta/sahnede görsel, üstündeki başlık + metnin anlattığı eylemi/durumu gösteriyor (slayt slayt tek tek sor: "Bu fotoğraf bu cümleyi anlatıyor mu?"; KURALLAR.md eşleme tablosu), (6) yasak görsel içerik yok (alkol, sigara, tartı/kilo, hap, kan), (7) aynı poz tekrarlanmıyor. Biri bile tutmuyorsa görseli değiştir ve tekrar üret. Raporda her slayt için "metin → görsel" eşleşmesini tek satırla yaz.
 - Sağlık beyanı denetimi: `uret.py` üretimden önce `motor/beyan_kontrol.py` çalıştırır; "SAĞLIK BEYANI HATASI" verirse metni SAGLIK-BEYANI.md'ye göre düzelt (kelime oyunuyla atlatmak YASAK) ve tekrar üret. Elle de çalıştırılabilir: `$PY motor/beyan_kontrol.py medya/<klasör>`.
 - Metin kontrolü: tüm slayt/sahne metinlerini ve açıklamayı tek tek oku; SAGLIK-BEYANI.md'deki 10 yasağın her birini tek tek sor. Tavsiye, ipucu, "yap/yapma" önerisi varsa çıkar; yerine genel bilgi + hekime danış kapanışı koy. Emin değilsen o cümleyi çıkar.
 - Sorun varsa düzelt ve tekrar üret. 2 denemede düzelmezse YAYINLAMA, günlüğe "hata" kaydı yaz, raporla.

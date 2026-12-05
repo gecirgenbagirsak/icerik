@@ -546,6 +546,47 @@ def kanca_kontrol(spec):
         raise SystemExit("KANCA HATASI:\n- " + "\n- ".join(hatalar))
 
 
+# Görselde istenmeyen içerik (goruntu açıklamasında ya da depo görsel başlığında geçerse üretim durur)
+import re  # noqa: E402
+GORSEL_YASAK = re.compile(
+    r"\b(wine|beer|alcohol\w*|cocktail|champagne|vodka|whisk(e)?y|drunk|cigarette\w*|smok\w*|vape|"
+    r"scale|weigh\w*|belly fat|fat on|overweight|obes\w*|slim\w*|before.?after|pill\w*|capsule\w*|supplement\w*|"
+    r"syringe|injection|blood|nude|naked|şarap|bira|alkol\w*|kokteyl|sigara\w*|tartı\w*|kilo\w*|"
+    r"göbek yağ\w*|zayıfla\w*|hap\w*|kapsül\w*|takviye\w*|iğne|kan)\b", re.I)
+
+
+def gorsel_uyum_kontrol(spec):
+    """Her slayt/sahnede "sahne" (ne görünmeli) ve "goruntu" (seçilen görselde gerçekte ne var) zorunlu;
+    yasak içerik (alkol, sigara, tartı/kilo, hap, kan...) varsa üretme. Bkz. KURALLAR.md 'Görsel–metin uyumu'."""
+    hatalar = []
+    parcalar = []
+    if "karusel" in spec:
+        parcalar += [(f"karusel slayt {i}", s, "foto") for i, s in enumerate(spec["karusel"]["slides"], 1)]
+    if "reel" in spec:
+        parcalar += [(f"reel sahne {i}", s, "video") for i, s in enumerate(spec["reel"]["sahneler"], 1)]
+    try:
+        import medya
+        depo = {x["id"]: x.get("baslik", "") for x in medya.depo_dizin()}
+    except Exception:
+        depo = {}
+    for yer, s, alan in parcalar:
+        for k in ("sahne", "goruntu"):
+            if len(str(s.get(k, "")).strip()) < 10:
+                hatalar.append(f"{yer}: '{k}' alanı eksik/çok kısa (sahne = bu slaytta ne görünmeli, "
+                               f"goruntu = seçtiğin görselde gerçekte ne var)")
+        m = GORSEL_YASAK.search(str(s.get("goruntu", "")))
+        if m:
+            hatalar.append(f"{yer}: görselde yasak içerik '{m.group(0)}' — başka görsel seç")
+        kimlikler = s.get(alan) if isinstance(s.get(alan), list) else [s.get(alan)]
+        for kim in kimlikler:
+            m = GORSEL_YASAK.search(depo.get(kim, "") or "")
+            if m:
+                hatalar.append(f"{yer}: depo görseli {kim} başlığında yasak içerik '{m.group(0)}' "
+                               f"({depo[kim][:60]}) — başka görsel seç")
+    if hatalar:
+        raise SystemExit("GÖRSEL UYUM HATASI:\n- " + "\n- ".join(hatalar))
+
+
 def main():
     klasor = Path(sys.argv[1]).resolve()
     sadece_video = "--sadece-video" in sys.argv  # mevcut slaytlardan sadece YouTube videosunu üret
@@ -555,6 +596,7 @@ def main():
     if handle == "gecirgenbagirsak":
         import beyan_kontrol  # TİTCK sağlık beyanı denetimi (durum/SAGLIK-BEYANI.md); ihlalde durur
         beyan_kontrol.kontrol_et(spec)
+        gorsel_uyum_kontrol(spec)
     for eski in list(klasor.glob("karusel_*.png")):
         eski.unlink()
     if "karusel" in spec:
