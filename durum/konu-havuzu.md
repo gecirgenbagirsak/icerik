@@ -11,7 +11,7 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-05) R: Heyecanlanınca neden tuvalete koşarız? Stres ve bağırsak (BİLGİ §2)
 - K: İshalde ne zaman hekime gitmeli? 5 işaret (BİLGİ §2)
 - R: Şişkinlik neden akşam artar? (BİLGİ §4) — eski 22.11 reels'ten farklı, ürün/çözüm köprüsü olmadan
-- K: Gaz nasıl oluşur? Bakterilerin mayalama işi (BİLGİ §4)
+- ✅ (2026-12-06) K: Gaz nasıl oluşur? Bakterilerin mayalama işi (BİLGİ §4)
 - R: Göğüsteki yanma nereden gelir? Mide asidinin görevi (BİLGİ §5)
 - K: Demir düşüklüğüyle birlikte görülebilen 6 belirti — ve neden hekim araştırmalı (BİLGİ §6)
 - R: Demir vücutta nasıl taşınır? Kargo benzetmesi (BİLGİ §6, ürün/öge YOK)

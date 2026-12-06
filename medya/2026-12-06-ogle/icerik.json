@@ -1,0 +1,16 @@
+{
+  "hesap": "gecirgenbagirsak",
+  "karusel": {
+    "slides": [
+      {"tip": "kapak", "foto": "m:423291794", "odak": 0.4, "baslik": "Karında gaz nasıl oluşur?", "alt": "5 adımda sindirim ve gaz.", "sahne": "elini karnına koymuş, rahatsız görünen kadın", "goruntu": "kanepede oturan kadın iki eliyle karnını tutuyor, yüzü rahatsız"},
+      {"no": 1, "foto": "m:13012927", "odak": 0.5, "baslik": "Sindirilemeyen besin", "metin": "Bazı besinler ince bağırsakta tam sindirilemez ve kalın bağırsağa ulaşır.", "sahne": "baklagil ve sebze içeren yemek tabağı", "goruntu": "nohut, fasulye, balkabağı, karnabahar içeren renkli yemek tabağı"},
+      {"no": 2, "foto": "m:15701079", "odak": 0.4, "baslik": "Bakterilerin işi", "metin": "Kalın bağırsaktaki bakteriler bu besinleri mayalar. Gaz bu sırada oluşur.", "sahne": "elini karnına koymuş oturan kişi", "goruntu": "kanepede oturan kadın elleriyle karnını tutuyor"},
+      {"no": 3, "foto": "m:417949942", "odak": 0.4, "baslik": "Fazla hissetme", "metin": "Bazı kişilerde bağırsak, normal miktardaki gazı bile fazla hissedebilir.", "sahne": "karnını tutan, rahatsız kişi", "goruntu": "kanepede yan yatan kadın elini karnına koymuş, yüzü rahatsız"},
+      {"no": 4, "foto": "d:1943944", "odak": 0.4, "baslik": "Gün boyu birikir", "metin": "Öğünlerle bu süreç gün boyu sürer. Şişkinlik akşam daha belirgin olabilir.", "sahne": "pantolonu karnına sıkmış, düğmesini kapatamayan kadın", "goruntu": "kadın kot pantolonunun düğmesini kapatmaya çalışıyor, yüzü rahatsız"},
+      {"no": 5, "foto": "m:33311134", "odak": 0.4, "baslik": "Kabızlık da etkiler", "metin": "Kabızlık, şişkinlik hissini artırabilir.", "sahne": "banyoda elini karnına koymuş kişi", "goruntu": "tuvalette oturan kadın bir elinde tuvalet kâğıdı, diğer eli karnında, yüzü rahatsız"},
+      {"foto": "m:358099254", "odak": 0.4, "baslik": "Ne zaman hekime?", "metin": "Şikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danış.", "sahne": "hekim ile hasta görüşmesi", "goruntu": "muayene odasında hekim hastayla konuşuyor"},
+      {"tip": "cta", "foto": "m:81921717", "odak": 0.3, "baslik": "Bu konuda merak ettiğin ne?", "metin": "Sorularını DM üzerinden bize yazabilirsin.", "buton": "Sorularını DM'den yazabilirsin", "not": "Genel bilgilendirme amaçlıdır. Tanı ve tedavi için hekiminize danışın.", "sahne": "hekim ile hasta görüşmesi", "goruntu": "genç kadın ve hekim masada belgeye bakıyor"}
+    ],
+    "aciklama": "Akşam karnın neden gazlı hissettiriyor, hiç merak ettin mi? 🤔\n\nBazı besinler ince bağırsakta tam sindirilemez ve kalın bağırsağa ulaşır. Oradaki bakteriler bunları mayalar; gaz bu sırada oluşur. Bazı kişilerde bağırsak normal miktardaki gazı bile fazla hissedebilir. Kabızlık da şişkinlik hissini artırabilir. Kaydırarak 5 adımı gör.\n\nℹ️ Bu içerik genel bilgilendirme amaçlıdır; teşhis ve tedavi yerine geçmez. Şikâyetlerin için hekimine danış.\n💬 Merak ettiklerini DM üzerinden bize yazabilirsin.\n📩 Instagram: @gecirgenbagirsak\n\n#şişkinlik #sindirim #bağırsak #sindirimsistemi #mikrobiyota #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı"
+  }
+}
