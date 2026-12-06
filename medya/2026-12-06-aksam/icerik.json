@@ -1,0 +1,27 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:2398596", "x": 0.1, "baslik": "Bağırsak içeriği nasıl ilerletir?",
+    "ses": "Günlerdir tuvalete çıkamıyor musun? Bağırsak içeriği nasıl ilerletir, kısaca anlatalım.",
+    "sahne": "kanepede elini karnına koymuş rahatsız kadın", "goruntu": "kanepede yatan kadın elini karnına koymuş, rahatsız görünüyor"},
+   {"video": "m:6816766",
+    "ses": "Bağırsak, düzenli dalgalar hâlinde kasılarak içeriği yavaş yavaş ileri taşır.",
+    "sahne": "elini karnına koyan kadın, bağırsak hareketi", "goruntu": "kanepede oturan kadın elini karnına koymuş"},
+   {"video": "m:2969026",
+    "ses": "Bu ritim yavaşlayınca tuvalete çıkmak seyrekleşebilir.",
+    "sahne": "alt karnını tutan rahatsız kadın", "goruntu": "kanepede yatan kadın elini karnına bastırmış, yüzünde rahatsızlık var"},
+   {"video": "m:1423288",
+    "ses": "Stres ve düzensiz geçen günler de bağırsağın ritmini etkileyebilir.",
+    "sahne": "yorgun ve gergin kadın", "goruntu": "kanepede oturan kadın kollarını kavuşturmuş, bitkin görünüyor"},
+   {"video": "m:6114585",
+    "ses": "Bekleyen içerik karında gaz ve şişkinlik hissini artırabilir.",
+    "sahne": "karnını tutan, şişkinlik hisseden kadın", "goruntu": "kadın kanepede ellerini karnına koymuş, yüzünü buruşturuyor"},
+   {"video": "m:6387653", "x": 0.8,
+    "sahne": "hekim ile hasta görüşmesi", "goruntu": "kadın hasta karın şikâyetini hekime anlatıyor",
+    "kapanis": {"ust": "Şikâyetin sürüyorsa", "ana": "Hekimine danış"},
+    "ses": "Bu video genel bilgilendirme içindir. Şikâyetin sürüyorsa hekimine danış. Merak ettiklerini DM üzerinden bize yazabilirsin."}
+  ],
+  "aciklama": "Günlerdir tuvalete çıkamıyor musun? 🤔\n\nBağırsak, düzenli dalgalar hâlinde kasılarak içeriği yavaş yavaş ilerletir. Bu ritim yavaşlayınca tuvalet seyrekleşebilir. Stres ve düzensiz günler bağırsağın ritmini etkileyebilir; bekleyen içerik de gaz ve şişkinlik hissini artırabilir.\n\nŞikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danışmak önemli.\n\nℹ️ Bu içerik genel bilgilendirme amaçlıdır; teşhis ve tedavi yerine geçmez. Şikâyetlerin için hekimine danış.\n💬 Merak ettiklerini DM üzerinden bize yazabilirsin.\n📩 Instagram: @gecirgenbagirsak\n\n#bağırsak #sindirim #sindirimsistemi #kabızlık #şişkinlik #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı"
+ }
+}
