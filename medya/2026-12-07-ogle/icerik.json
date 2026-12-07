@@ -1,0 +1,15 @@
+{
+  "hesap": "gecirgenbagirsak",
+  "karusel": {
+    "slides": [
+      {"tip": "kapak", "foto": "m:43255031", "odak": 0.5, "baslik": "Bağırsakta bir bahçe var mı?", "alt": "Mikrobiyota: 4 temel bilgi.", "sahne": "çeşitli bitkilerden oluşan yeşil bir bahçe", "goruntu": "yoğun, farklı yeşil ve kırmızı yapraklı bitkilerden oluşan bahçe"},
+      {"no": 1, "foto": "m:378593065", "odak": 0.5, "baslik": "Pek çok tür", "metin": "Bağırsakta çok sayıda farklı mikroorganizma yaşar. Buna mikrobiyota denir.", "sahne": "birbirinden farklı bitkilerin bir arada olduğu bahçe", "goruntu": "yukarıdan çekilmiş, birçok farklı yaprak ve çiçek türünün bir arada olduğu bitki yatağı"},
+      {"no": 2, "foto": "m:428973487", "odak": 0.4, "baslik": "Herkesinki farklı", "metin": "Bu dengenin yapısı kişiden kişiye değişir; iki kişinin bahçesi birbirinin aynısı olmaz.", "sahne": "farklı insanlardan oluşan sakin bir grup", "goruntu": "turuncu duvar önünde yan yana duran farklı yaş ve görünümde beş yetişkin"},
+      {"no": 3, "foto": "m:25323996", "odak": 0.0, "baslik": "Besinle bağlantısı", "metin": "Sindirilemeyen bazı besinler kalın bağırsağa ulaşır; orada bakteriler bu besinlerle karşılaşır.", "sahne": "sebze ve tam tahıl içeren besinler", "goruntu": "domates, salatalık, yeşillik, tohum ve tam tahıllı gevrek ekmek içeren masa düzeni"},
+      {"no": 4, "foto": "m:387338527", "odak": 0.4, "baslik": "Değişebilir", "metin": "Antibiyotikler bağırsaktaki bakterileri de etkileyebilir. Hekimin önerdiği şekilde kullan.", "sahne": "hekim hastaya anlatıyor", "goruntu": "muayene odasında kadın hekim, hastaya elleriyle bir şeyler anlatıyor"},
+      {"foto": "m:377680344", "odak": 0.4, "baslik": "Ne zaman hekime?", "metin": "Şikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danış.", "sahne": "hekim ile hasta görüşmesi", "goruntu": "iki kadın, hekim tabletle bir şey gösteriyor ve hasta ona bakıyor"},
+      {"tip": "cta", "foto": "m:35655519", "odak": 0.3, "baslik": "Bu konuda merak ettiğin ne?", "metin": "Sorularını DM üzerinden bize yazabilirsin.", "buton": "Sorularını DM'den yazabilirsin", "not": "Genel bilgilendirme amaçlıdır. Tanı ve tedavi için hekiminize danışın.", "sahne": "hekim ile hasta görüşmesi", "goruntu": "gülümseyen hekim, masada oturan hastanın omzuna dokunuyor"}
+    ],
+    "aciklama": "Bağırsağında bir bahçe olduğunu hiç düşündün mü? 🌱\n\nBağırsakta çok sayıda farklı mikroorganizma yaşar; buna mikrobiyota denir. Bu dengenin yapısı kişiden kişiye değişir. Sindirilemeyen bazı besinler kalın bağırsağa ulaşır ve bakterilerle karşılaşır. Antibiyotikler de bağırsaktaki bakterileri etkileyebilir; antibiyotiği hekimin önerdiği şekilde kullan. Kaydırarak 4 temel bilgiyi gör.\n\nℹ️ Bu içerik genel bilgilendirme amaçlıdır; teşhis ve tedavi yerine geçmez. Şikâyetlerin için hekimine danış.\n💬 Merak ettiklerini DM üzerinden bize yazabilirsin.\n📩 Instagram: @gecirgenbagirsak\n\n#mikrobiyota #bağırsak #sindirim #sindirimsistemi #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı"
+  }
+}
