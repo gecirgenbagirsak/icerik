@@ -44,6 +44,11 @@ def yaz(p, d):
     json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def oncelik(ogr):
+    """Kural (2026-12-07): kullanıcının @anahtarteslimeticaret'e attığı güncel videolar YouTube'a ÖNCE gider."""
+    return {"anahtarteslim-ig": 0, "magazanolsun": 1}.get(ogr.get("kaynak"), 2)
+
+
 def youtube(kanal):
     info = json.loads(os.environ["YT_TOKENS"])[kanal]
     c = Credentials.from_authorized_user_info(info, SCOPES)
@@ -134,10 +139,10 @@ def kapak_tamamla(durum):
 def main():
     kuyruk = oku(KUYRUK, [])
     durum = oku(DURUM, {"yuklenen": {}, "hata": {}})
-    # öncelik: Mağazanolsun (yeni/ileri tarihli) > diğerleri; kuyruk sırası korunur
+    # öncelik: anahtarteslimeticaret IG (kullanıcının elle paylaştığı) > Mağazanolsun > diğerleri; kuyruk sırası korunur
     isler = [(o, k) for o in kuyruk for k in o["hedefler"]
              if f"{o['id']}:{k}" not in durum["yuklenen"] and durum["hata"].get(f"{o['id']}:{k}", 0) < 3]
-    isler.sort(key=lambda x: 0 if x[0].get("kaynak") == "magazanolsun" else 1)
+    isler.sort(key=lambda x: oncelik(x[0]))
     print(f"Bekleyen {len(isler)} yükleme")
     # Zamanlama (görev her saat uyanır): TR 09-22 arası; her kanala günde GUNLUK_KANAL (4),
     # aynı kanalda iki yükleme arası en az ARALIK_SAAT; bir çalışmada kanal başına en fazla 1 yükleme.
@@ -162,7 +167,7 @@ def main():
         return gecen >= ARALIK_SAAT
 
     # sıra: bugün en az yükleme alan kanal önce, Mağazanolsun öncelikli
-    isler.sort(key=lambda x: (gunluk.get(x[1], 0), 0 if x[0].get("kaynak") == "magazanolsun" else 1))
+    isler.sort(key=lambda x: (gunluk.get(x[1], 0), oncelik(x[0])))
     yapilan, bu_tur = 0, set()
     for ogr, kanal in isler:
         if yapilan >= max(ADET, len(KANAL_LISTESI)):
