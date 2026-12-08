@@ -7,7 +7,7 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 ## Açık konular (uyumlu)
 - ✅ (2026-12-05) K: Sindirim yolculuğu: lokma ağızdan çıkana kadar 5 durak (BİLGİ §0)
 - ✅ (2026-12-06) R: Bağırsak içeriği nasıl ilerletir? Kabızlıkta ritim (BİLGİ §1)
-- K: Kabızlıkta ne zaman hekime gitmeli? 5 işaret (BİLGİ §1)
+- ✅ (2026-12-08) K: Kabızlıkta ne zaman hekime gitmeli? 5 işaret (BİLGİ §1)
 - ✅ (2026-12-05) R: Heyecanlanınca neden tuvalete koşarız? Stres ve bağırsak (BİLGİ §2)
 - K: İshalde ne zaman hekime gitmeli? 5 işaret (BİLGİ §2)
 - ✅ (2026-12-07) R: Şişkinlik neden akşam artar? (BİLGİ §4) — eski 22.11 reels'ten farklı, ürün/çözüm köprüsü olmadan

@@ -1,0 +1,16 @@
+{
+  "hesap": "gecirgenbagirsak",
+  "karusel": {
+    "slides": [
+      {"tip": "kapak", "foto": "m:34909143", "odak": 0.3, "baslik": "Kabızlıkta hekime ne zaman?", "alt": "Bilmeye değer 5 işaret.", "sahne": "elini karnına koymuş, rahatsız görünen kadın", "goruntu": "kanepede oturan kadın gözleri kapalı, elini karnına koymuş"},
+      {"no": 1, "foto": "m:431324654", "odak": 0.3, "baslik": "Yeni başladıysa", "metin": "Yıllardır düzenliyken tuvalet alışkanlığın birden değiştiyse hekimine söyle.", "sahne": "tuvalet alışkanlığındaki değişikliği düşünen kadın", "goruntu": "bornozlu kadın kapı aralığında önüne bakıyor"},
+      {"no": 2, "foto": "m:33600565", "odak": 0.5, "baslik": "Haftalarca sürüyorsa", "metin": "Şikâyet günlerce değil haftalarca devam ediyorsa hekimle konuşmanın zamanı gelmiş olabilir.", "sahne": "takvimde günlerin üstünü çizen el", "goruntu": "takvimde geçen günlerin üstünü kalemle çizen el"},
+      {"no": 3, "foto": "m:5384059", "odak": 0.3, "baslik": "Dışkıda kan görürsen", "metin": "Dışkıda kan fark edersen beklemeden hekime başvur.", "sahne": "tuvalet kapısında endişeli duran kişi", "goruntu": "banyo kapısını tutan, kenara bakan olgun kadın"},
+      {"no": 4, "foto": "d:426710655", "odak": 0.3, "baslik": "Halsizlik eşlik ediyorsa", "metin": "Belirgin halsizlik eşlik ediyor ve günlerce geçmiyorsa hekimine danış.", "sahne": "masada bitkin görünen kadın", "goruntu": "masa başında elini başına dayamış yorgun kadın"},
+      {"no": 5, "foto": "m:165593552", "odak": 0.3, "baslik": "Şiddetli ağrı varsa", "metin": "Şiddetli karın ağrısı ya da kusma eşlik ediyorsa bekleme, hekime başvur.", "sahne": "karnını tutan, ağrısı olan kadın", "goruntu": "yatakta oturan kadın iki eliyle karnını tutuyor, yüzü acılı"},
+      {"foto": "m:330099186", "odak": 0.4, "baslik": "Ne zaman hekime?", "metin": "Şikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danış.", "sahne": "hekim ile hasta görüşmesi", "goruntu": "muayene odasında kadın hekim, masada hastayla konuşuyor"},
+      {"tip": "cta", "foto": "m:35766566", "odak": 0.3, "baslik": "Bu konuda merak ettiğin ne?", "metin": "Sorularını DM üzerinden bize yazabilirsin.", "buton": "Sorularını DM'den yazabilirsin", "not": "Genel bilgilendirme amaçlıdır. Tanı ve tedavi için hekiminize danışın.", "sahne": "hekim ile hasta görüşmesi", "goruntu": "gülümseyen kadın hekim, karşısındaki hastayla elele konuşuyor"}
+    ],
+    "aciklama": "Kabızlıkta hekime ne zaman başvurmak gerekir? 🗓️\n\nKabızlık çoğu zaman geçici olabilir; ancak bazı durumlarda hekimin değerlendirmesi gerekir. Tuvalet alışkanlığın yeni değiştiyse, şikâyet haftalarca sürüyorsa, dışkıda kan varsa, belirgin halsizlik ya da şiddetli karın ağrısı eşlik ediyorsa hekimine başvur. Kaydırarak 5 işareti gör.\n\nℹ️ Bu içerik genel bilgilendirme amaçlıdır; teşhis ve tedavi yerine geçmez. Şikâyetlerin için hekimine danış.\n💬 Merak ettiklerini DM üzerinden bize yazabilirsin.\n📩 Instagram: @gecirgenbagirsak\n\n#kabızlık #bağırsak #sindirim #sindirimsistemi #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı #yorgunluk"
+  }
+}
