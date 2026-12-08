@@ -12,7 +12,7 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - K: İshalde ne zaman hekime gitmeli? 5 işaret (BİLGİ §2)
 - ✅ (2026-12-07) R: Şişkinlik neden akşam artar? (BİLGİ §4) — eski 22.11 reels'ten farklı, ürün/çözüm köprüsü olmadan
 - ✅ (2026-12-06) K: Gaz nasıl oluşur? Bakterilerin mayalama işi (BİLGİ §4)
-- R: Göğüsteki yanma nereden gelir? Mide asidinin görevi (BİLGİ §5)
+- ✅ (2026-12-08) R: Göğüsteki yanma nereden gelir? Mide asidinin görevi (BİLGİ §5)
 - K: Demir düşüklüğüyle birlikte görülebilen 6 belirti — ve neden hekim araştırmalı (BİLGİ §6)
 - R: Demir vücutta nasıl taşınır? Kargo benzetmesi (BİLGİ §6, ürün/öge YOK)
 - K: Yorgunluğun 6 olası sebebi: uyku, stres, demir, B12, D vitamini, tiroid (BİLGİ §7)
