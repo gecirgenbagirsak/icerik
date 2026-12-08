@@ -44,7 +44,7 @@ Görsel, o slaytın/sahnenin BAŞLIK + METNİNİ anlatmalı. "Yemek yiyen/gülü
    | Yemek borusu / yutma | su ya da lokma yutan kişi, boğaz/göğüs hizası | tırnak yiyen, düşünen kişi |
    | Mide | elini üst karnına (mide hizası) koymuş kişi, tabak önünde dolgunluk | göbek yağı/kilo vurgusu, aynada beden eleştirisi |
    | İnce / kalın bağırsak | elini alt karnına koymuş kişi, lifli tabak, tuvalet kapısı/banyo (zarif) | elinde su bardağıyla poz veren model |
-   | Ne zaman hekime? | hekim–hasta görüşmesi, muayene odası | kitap okuyan kişi |
+   | CTA / DM'den yaz | telefonundan mesaj yazan, telefona bakan kişi (şikâyeti olan izleyiciyi temsil eden) | kitap okuyan, alakasız gülümseyen model |
    | Şişkinlik / gaz | karnını tutan, pantolon düğmesini açan kişi | gülümseyerek salata yiyen kişi |
    | Yorgunluk | masada başını tutan, kanepede bitkin kişi | spor yapan enerjik kişi |
 4. Belirti anlatan slaytta gülümseyen/mutlu model kullanma; belirti yoksa (genel bilgi, kapanış) nötr ve sakin görsel kullan.
@@ -58,40 +58,41 @@ Görsel, o slaytın/sahnenin BAŞLIK + METNİNİ anlatmalı. "Yemek yiyen/gülü
 - Taşan, kesilen ya da okunmayan yazı yayınlanmaz; metin kısaltılır.
 - Kalite düşürülmez: düşük çözünürlüklü görsel seçilmez, video ayarları (`uret.py`) değiştirilmez.
 
-## İÇERİK STRATEJİSİ — SAĞLIK BEYANI UYUMLU BİLGİLENDİRME (05.12.2026, kullanıcı kararı)
-Eski "satış odaklı belirti → sebep → çözüm kişiye özel → DM" akışı **kaldırıldı** (kişiye özel teşhis/çözüm imâsı ve ilaç/tahlil itibarsızlaştırma mevzuata aykırı).
-- Akış: **belirti / soru** (izleyen kendini görsün) → **sindirim sistemi nasıl çalışır, bu şikâyete neler eşlik edebilir** (genel bilgi, temkinli dil) → **güvenli kapanış** (şikâyet sürüyorsa hekime danış) → **CTA: sorular için DM**.
+## İÇERİK STRATEJİSİ — DM'E GETİREN BİLGİLENDİRME (08.12.2026, kullanıcı kararı)
+Amaç: bu şikâyetleri yaşayan izleyicinin DM'den bize yazması. Ürün konuşması ve öneri **yalnızca DM'de** yapılır; paylaşımda ürün/öge/çözüm vaadi yoktur (SAGLIK-BEYANI.md).
+- Akış: **belirti / soru** (izleyen kendini görsün) → **sindirim sistemi nasıl çalışır, bu şikâyete neler eşlik edebilir** (genel bilgi, temkinli dil) → **CTA: "Sen de yaşıyorsan bize DM'den yaz"**.
+- Kapanışta, CTA'da ya da ayrı slaytta **hekime yönlendirme YOK** ("Ne zaman hekime?" slaytı, "şikâyet sürüyorsa hekimine danış" kapanışı kullanılmaz). BILGI-BANKASI.md'deki "ne zaman hekime" notları yalnızca arka plan bilgisidir; içeriğe kapanış/CTA olarak konmaz.
 - Ürün, öge (laktoferrin, bütirat, probiyotik…), takviye, gıda-sağlık vaadi YOK. Çözüm, tedavi, "kişiye özel yol" vaadi YOK.
-- İlaç, hekim, tahlil, krem, serum küçümsenmez; ilaç bırakma/değiştirme asla önerilmez — tersine "hekimine danışmadan bırakma" denir.
+- İlaç, hekim, tahlil, krem, serum küçümsenmez; ilaç bırakma/değiştirme asla önerilmez (konu ilaçsa "hekimine danışmadan bırakma" denebilir).
 - Tavsiye listesi de verilmez (ne yapmalı/ne yememeli): içerik genel bilgidir, bireysel öneri değildir.
 
 ## Bilgi ve dil kaynağı (ZORUNLU)
 - Her içerikten önce `durum/BILGI-BANKASI.md` dosyasının **0. bölümünü** ve **seçilen konunun bölümünü** oku. Bilgiler, rakamlar, benzetmeler ve kancalar oradan gelir; orada olmayan rakam/iddia kullanma.
 - **Sadelik testi:** Her cümleyi "bir hasta bunu doktoruna böyle anlatır mıydı?" diye kontrol et. Tıbbi terim varsa sadeleştir ya da yanında tek cümleyle açıkla. Bilimsel konuşma.
 - Kanca, kitlenin kendi cümlesiyle başlasın ("Tuvalete çıkamıyorum", "Yediğim her şey dokunuyor", "Akşam karnım balon gibi"). İlaç/tedavi/tahlil başarısızlığı kancası ("demir içiyorum yükselmiyor", "her şeyi denedim geçmiyor", "tahlillerim temiz") KULLANILMAZ.
-- İzleyen videonun sonunda konuyu daha iyi anlamış olmalı; "bende hangisi, DM'de söyleriz" kurgusu YASAK.
-- Belirli gıda/ürüne yönlendirme YOK. Hekime yönlendirme ZORUNLU (kapanışta). DM yalnızca soru kanalı; teşhis/çözüm kanalı gibi sunulmaz.
+- İzleyen videonun sonunda konuyu daha iyi anlamış olmalı ve "bunu ben de yaşıyorum, yazayım" demeli.
+- Paylaşımda belirli gıda/ürüne yönlendirme YOK. Kapanış her zaman DM çağrısıdır. DM'e davet serbest; ama DM teşhis/çözüm/iyileşme vaadiyle sunulmaz ("birlikte çözelim", "sende neden kaynaklandığını bulalım" YASAK).
 
 ## Metin ve ton
 - Türkçe, samimi, "sen" dili. Korkutma yok, vaat yok.
 - Sağlık dili temkinli: "olabilir", "ilişkili görülebilir". "Tedavi eder, iyileştirir, onarır, çözüm, garanti" YASAK. Herhangi bir şeyin bir şeyi "desteklediği" söylenmez (sağlık beyanı imâsı). Hastalık teşhisi koyma.
 - Ürün/öge adı (Lactofermin, Butyera, laktoferrin, bütirat, probiyotik, prebiyotik) otomatik içerikte HİÇ geçmez (hashtag dahil).
-- **CTA:** "Merak ettiklerini DM üzerinden bize yazabilirsin." / "Sorularını DM üzerinden iletebilirsin." Teşhis/sebep bulma/çözüm vaadi eklenmez.
-- Karusel son slayt: `tip: cta`, `buton: "Sorularını DM'den yazabilirsin"`, `not: "Genel bilgilendirme amaçlıdır. Tanı ve tedavi için hekiminize danışın."`
-- Reel son sahne: `kapanis: {"ust": "Şikâyetin sürüyorsa", "ana": "Hekimine danış"}` (altyazı otomatik kapanır).
+- **CTA (ZORUNLU):** "Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz." / "Bu konuda bilgi almak istersen DM'den yaz." Teşhis/sebep bulma/çözüm/iyileşme vaadi eklenmez.
+- Karusel son slayt: `tip: cta`, `baslik: "Sen de bunları yaşıyor musun?"` (konuya göre uyarlanabilir), `metin: "Detaylı bilgi almak için bize DM'den yaz."`, `buton: "Bize DM'den yaz"`. `not` yok.
+- Reel son sahne: `kapanis: {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"}` (altyazı otomatik kapanır).
 - Açıklama (caption): kanca cümle (belirti/soru) + 1-2 kısa paragraf genel bilgi (ürün/öge yok, temkinli dil) + ZORUNLU kapanış bloğu (hashtag'lerin hemen üstünde, aynen):
-  "ℹ️ Bu içerik genel bilgilendirme amaçlıdır; teşhis ve tedavi yerine geçmez. Şikâyetlerin için hekimine danış." + yeni satır "💬 Merak ettiklerini DM üzerinden bize yazabilirsin." + yeni satır "📩 Instagram: @gecirgenbagirsak" + 6-8 Türkçe hashtag (SAGLIK-BEYANI.md izinli listesinden). "Sende neden kaynaklandığını birlikte netleştirelim" YASAK. Emoji ölçülü.
+  "💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz." + yeni satır "📩 Instagram: @gecirgenbagirsak" + yeni satır "ℹ️ Genel bilgilendirme amaçlıdır." + 6-8 Türkçe hashtag (SAGLIK-BEYANI.md izinli listesinden). "Sende neden kaynaklandığını birlikte netleştirelim" YASAK. Emoji ölçülü.
 
 ## Karusel (öğlen)
-- 6-8 slayt, 1080×1350. Kapak (`tip: kapak`, güçlü kanca) → belirtiler veya olası ilişkiler (numaralı, genel bilgi) → **güvenli kapanış slaytı** (numarasız; başlık örn. "Ne zaman hekime?", metin: "Şikâyet haftalarca sürüyor, artıyor ya da günlük hayatını etkiliyorsa hekimine danış.") → CTA.
-- CTA slaytı metni örn.: başlık "Bu konuda merak ettiğin ne?", metin "Sorularını DM üzerinden bize yazabilirsin."
+- 6-8 slayt, 1080×1350. Kapak (`tip: kapak`, güçlü kanca) → belirtiler veya olası ilişkiler (numaralı, genel bilgi) → CTA (son slayt). "Ne zaman hekime?" slaytı YOK.
+- CTA slaytı metni örn.: başlık "Sen de bunları yaşıyor musun?" / "Bu belirtiler sende de var mı?", metin "Detaylı bilgi almak için bize DM'den yaz.", buton "Bize DM'den yaz".
 - **Sayfa numarası yok.** Madde numarası (`no`) sadece başlıktaki listeyle birebir (ör. "5 işaret" → 1..5). Kapak/öneri/CTA slaytlarında `no` yok.
 - Madde metni en fazla ~140 karakter; başlık kısa.
 - uret.py karuselden ayrıca `karusel_video.mp4` (YouTube Shorts) üretir: her slayt ekranda, slayt metni seslendirilir. Seslendirme varsayılan olarak başlık + metindir; daha akıcı olsun istersen slayta `"ses": "..."` alanı ekle (sade, tek-iki cümle). Kapakta 'Kaydırarak oku' videoda otomatik gizlenir. Video ≤ 90 sn olmalı.
 
 ## Reels (akşam)
 - 6-8 sahne, toplam 30-45 sn. İlk sahne kanca + `baslik` (üstte turuncu kutu, kısa soru). Her sahne 1 cümle seslendirme.
-- Sahne akışı: belirti (1-2 sahne) → sindirim sistemi nasıl çalışır / neler eşlik edebilir (3-4 sahne, genel bilgi) → kapanış kartı (seslendirme: "Bu video genel bilgilendirme içindir. Şikâyetin sürüyorsa hekimine danış. Merak ettiklerini DM üzerinden bize yazabilirsin."). Çözüm/ipucu/ürün sahnesi YOK.
+- Sahne akışı: belirti (1-2 sahne) → sindirim sistemi nasıl çalışır / neler eşlik edebilir (3-4 sahne, genel bilgi) → kapanış kartı (seslendirme: "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."). Çözüm/ipucu/ürün sahnesi YOK.
 - Her sahneye konuya uyan 1-2 Pixabay video klibi (`video: id` veya `[id, id]`).
 - Dosya ≤ 20 MB (uret.py zaten sınırlıyor).
 - YouTube başlığı: ≤ 90 karakter, sonunda ` #Shorts`. Açıklama = reel_aciklama.txt. (Instagram ile aynı metin; YouTube'da DM olmadığı için açıklamadaki Instagram hesabı satırları bunu karşılar.)

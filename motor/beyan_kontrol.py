@@ -43,9 +43,9 @@ YASAK = [
     ("Yasak hashtag", r"#(dogal\w*|candida|mantar)"),
 ]
 
+# 08.12.2026 kullanıcı kararı: kapanış hekime değil DM'e yönlendirir (SAGLIK-BEYANI.md 'ZORUNLU METİNLER').
 ZORUNLU_ACIKLAMA = [
-    ("bilgilendirme notu", r"genel bilgilendirme amaclidir"),
-    ("hekime yönlendirme", r"hekim"),
+    ("DM çağrısı", r"\bdm\b"),
 ]
 
 
@@ -92,16 +92,17 @@ def denetle(spec):
         k = spec["karusel"]
         hatalar += _zorunlu("karusel açıklama", k.get("aciklama", ""))
         son = (k.get("slides") or [{}])[-1]
-        if son.get("tip") != "cta" or "hekim" not in duzle(son.get("not", "")):
-            hatalar.append("karusel son slayt: tip 'cta' olmalı ve 'not' alanında hekime yönlendirme bulunmalı "
-                           "(\"Genel bilgilendirme amaçlıdır. Tanı ve tedavi için hekiminize danışın.\")")
+        cta_metni = duzle(" ".join(str(son.get(a, "")) for a in ("baslik", "metin", "buton")))
+        if son.get("tip") != "cta" or not re.search(r"\bdm\b", cta_metni):
+            hatalar.append("karusel son slayt: tip 'cta' olmalı ve DM çağrısı içermeli "
+                           "(metin: \"Detaylı bilgi almak için bize DM'den yaz.\", buton: \"Bize DM'den yaz\")")
     if "reel" in spec:
         r = spec["reel"]
         hatalar += _zorunlu("reel açıklama", r.get("aciklama", ""))
         son = (r.get("sahneler") or [{}])[-1]
-        if not son.get("kapanis") or "hekim" not in duzle(son.get("ses", "")):
-            hatalar.append("reel son sahne: 'kapanis' kartı ve seslendirmede hekime yönlendirme olmalı "
-                           "(\"Bu video genel bilgilendirme içindir. Şikâyetin sürüyorsa hekimine danış. ...\")")
+        if not son.get("kapanis") or not re.search(r"\bdm\b", duzle(son.get("ses", ""))):
+            hatalar.append("reel son sahne: 'kapanis' kartı ve seslendirmede DM çağrısı olmalı "
+                           "(\"Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim.\")")
     return hatalar
 
 
