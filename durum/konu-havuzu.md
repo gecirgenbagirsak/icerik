@@ -15,7 +15,7 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-08) R: Göğüsteki yanma nereden gelir? Mide asidinin görevi (BİLGİ §5)
 - K: Demir düşüklüğüyle birlikte görülebilen 6 belirti — ve neden hekim araştırmalı (BİLGİ §6)
 - R: Demir vücutta nasıl taşınır? Kargo benzetmesi (BİLGİ §6, ürün/öge YOK)
-- K: Yorgunluğun 6 olası sebebi: uyku, stres, demir, B12, D vitamini, tiroid (BİLGİ §7)
+- ✅ (2026-12-09) K: Yorgunluğun olası sebepleri: uyku, stres, beslenme, hareket (BİLGİ §7)
 - R: Bağırsak ile beyin nasıl haberleşir? (BİLGİ §7, ruh hali iddiası YOK)
 - ✅ (2026-12-07) K: Bağırsak mikrobiyotası nedir? 4 temel bilgi (BİLGİ §10)
 - R: Antibiyotik bağırsak bakterilerini nasıl etkiler? (BİLGİ §10, "hekimin önerdiği şekilde kullan" kapanışı)
