@@ -1,0 +1,27 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:3556609", "baslik": "Antibiyotikten sonra karnın değişti mi?",
+    "ses": "Antibiyotik kullandıktan sonra karnında bir değişiklik hissettin mi?",
+    "sahne": "elini karnına koymuş rahatsız kadın", "goruntu": "kadın kanepede oturmuş, elini karnının üstünde tutuyor, yüzü rahatsız"},
+   {"video": "m:5728554",
+    "ses": "Bağırsakta çok sayıda farklı mikroorganizma yaşar, tıpkı çeşitli bitkilerin olduğu bir bahçe gibi.",
+    "sahne": "çeşitli bitkilerden oluşan renkli bahçe", "goruntu": "havadan renkli çiçek açmış çalılarla dolu bir bahçe"},
+   {"video": "m:2394970",
+    "ses": "Antibiyotikler bu bahçedeki bakterileri de etkileyebilir.",
+    "sahne": "hekimin hastayla konuşması", "goruntu": "doktor masasında bir kadın hastayla konuşuyor"},
+   {"video": "m:2397851",
+    "ses": "Sonrasında geçici sindirim değişiklikleri görülebilir.",
+    "sahne": "elini karnına koymuş rahatsız kişi", "goruntu": "kanepede yatan kadın elini karnına koymuş, rahatsız görünüyor"},
+   {"video": "m:9860786",
+    "ses": "Antibiyotiği hekimin önerdiği şekilde kullanmak önemlidir. Hekimine danışmadan bırakma ya da değiştirme.",
+    "sahne": "hekimin hastaya bilgi vermesi", "goruntu": "doktor tablet üzerinden hastaya bilgi veriyor"},
+   {"video": "m:3497589",
+    "sahne": "telefonundan mesaj yazan, telefona bakan kişi", "goruntu": "kanepede oturan kadın endişeli yüzle telefona bakıyor",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Antibiyotik kullandıktan sonra karnında bir değişiklik hissettin mi? 🤔\n\nBağırsakta çok sayıda farklı mikroorganizma yaşar. Antibiyotikler bağırsaktaki bakterileri de etkileyebilir; sonrasında geçici sindirim değişiklikleri görülebilir. Antibiyotiği hekimin önerdiği şekilde kullanmak önemlidir; hekimine danışmadan bırakma ya da değiştirme.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #mikrobiyota #şişkinlik #sağlıkokuryazarlığı #bilgilendirme"
+ }
+}
