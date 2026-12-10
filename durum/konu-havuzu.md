@@ -10,6 +10,7 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-08) K: Kabızlıkta ne zaman hekime gitmeli? 5 işaret (BİLGİ §1)
 - ✅ (2026-12-05) R: Heyecanlanınca neden tuvalete koşarız? Stres ve bağırsak (BİLGİ §2)
 - K: İshalde ne zaman hekime gitmeli? 5 işaret (BİLGİ §2)
+- ✅ (2026-12-10) K: Yediğim her şey dokunuyor: ishale eşlik edebilen 5 durum (BİLGİ §2)
 - ✅ (2026-12-07) R: Şişkinlik neden akşam artar? (BİLGİ §4) — eski 22.11 reels'ten farklı, ürün/çözüm köprüsü olmadan
 - ✅ (2026-12-06) K: Gaz nasıl oluşur? Bakterilerin mayalama işi (BİLGİ §4)
 - ✅ (2026-12-08) R: Göğüsteki yanma nereden gelir? Mide asidinin görevi (BİLGİ §5)
