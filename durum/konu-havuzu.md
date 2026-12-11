@@ -22,6 +22,8 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-10) R: Antibiyotik bağırsak bakterilerini nasıl etkiler? (BİLGİ §10, "hekimin önerdiği şekilde kullan" kapanışı)
 - K: Bağırsak duvarı nasıl çalışır? Süzgeç benzetmesi (BİLGİ §9, belirtilerle eşleştirme YOK)
 
+- ✅ (2026-12-11) K: Bir hafta kabız, bir hafta ishal: ritmi değiştirebilen 5 durum (BİLGİ §3)
+
 ## Daha önce işlenmiş, uyumlu hâliyle tekrar işlenebilir (30 gün kuralına uy)
 - "3 gündür tuvalete çıkamadım" (kabızlık genel bilgi) · "Yediğim her şey dokunuyor" (ishal genel bilgi) · "Bir hafta kabız bir hafta ishal" (tanı/tedavi küçümsemeden) · "Sabah düz akşam balon" · demir düşüklüğü belirtileri · "8 saat uyuyorum yorgun kalkıyorum" (çok sebepli, hekime yönlendirme) · sivilce–bağırsak (yalnızca "araştırılıyor" dili, kremleri küçümsemeden) · antibiyotik sonrası sindirim.
 
