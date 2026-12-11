@@ -1,0 +1,27 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:2969026", "baslik": "Mide gribi geçti, karın geçmedi mi?",
+    "ses": "Mide gribi geçti ama karnındaki rahatsızlık hâlâ sürüyor mu?",
+    "sahne": "kanepede karnını tutan rahatsız kadın", "goruntu": "kanepede yatan kadın elini karnına koymuş, yüzü rahatsız"},
+   {"video": "m:1228388",
+    "ses": "Mide-bağırsak enfeksiyonu geçirdikten sonra bağırsak bir süre hassas kalabilir.",
+    "sahne": "enfeksiyon sonrası battaniyeyle dinlenen kişi", "goruntu": "kadın kanepede battaniye altında dinleniyor, elini karnına koymuş"},
+   {"video": "m:3049578",
+    "ses": "Bazı kişilerde ishal ya da şişkinlik haftalarca, hatta aylarca sürebilir.",
+    "sahne": "elini karnına koymuş uzanan kişi", "goruntu": "kadın kanepede uzanmış, elini karnının üstünde tutuyor"},
+   {"video": "m:9722839",
+    "ses": "Bu dönemde bağırsak, normal miktardaki gazı bile fazla hissedebilir.",
+    "sahne": "karnını tutan rahatsız kişi", "goruntu": "kadın kanepede uzanmış, karnını tutarak yüzünü buruşturuyor"},
+   {"video": "m:10695104",
+    "ses": "Bu, bilinen bir durumdur ve süresi kişiden kişiye değişir.",
+    "sahne": "sakin, düşünceli kişi", "goruntu": "kadın pencereden dışarı bakıyor, sakin ve düşünceli"},
+   {"video": "m:7392155",
+    "sahne": "telefonuna bakan kişi", "goruntu": "kadın kanepede oturmuş telefonuna bakıyor, ciddi ifade",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Mide gribi geçti ama karnındaki rahatsızlık hâlâ sürüyor mu? 🤔\n\nMide-bağırsak enfeksiyonu geçirdikten sonra bağırsak bir süre hassas kalabilir. Bazı kişilerde ishal ya da şişkinlik haftalarca, hatta aylarca sürebilir; bu bilinen bir durumdur ve süresi kişiden kişiye değişir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #ishal #şişkinlik #sağlıkokuryazarlığı #bilgilendirme"
+ }
+}
