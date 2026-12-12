@@ -1,0 +1,52 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {
+    "video": "m:11070999",
+    "baslik": "Yemekten sonra hemen tuvalete mi koşuyorsun?",
+    "ses": "Yemekten kısa süre sonra tuvalete gitme ihtiyacı hissediyor musun?",
+    "sahne": "masada yemek yiyen kadın",
+    "goruntu": "kadın yemek masasında oturuyor, tabağının başında yemek yiyor ve su içiyor"
+   },
+   {
+    "video": "m:11071049",
+    "ses": "Yemek mideye ulaşınca, bağırsağa da bir haber gider.",
+    "sahne": "yemek servis eden, yemeye hazırlanan kişi",
+    "goruntu": "kadın mutfakta tabağına yemek alıp servis ediyor",
+    "x": 0.75
+   },
+   {
+    "video": "m:1371610",
+    "ses": "Bağırsak bu haberle hareketlenebilir; bu, vücudun normal işleyişinin bir parçasıdır.",
+    "sahne": "elini karnına koymuş rahatsız kişi",
+    "goruntu": "kadın koltukta oturmuş, elini karnına koyup yüzünü buruşturuyor",
+    "x": 0.85
+   },
+   {
+    "video": "m:11030874",
+    "ses": "Bazı kişilerde bu hareketlenme daha güçlü hissedilebilir.",
+    "sahne": "kanepede karnını tutan kişi",
+    "goruntu": "kadın kanepede oturmuş, iki eliyle karnını tutuyor, yüzü rahatsız"
+   },
+   {
+    "video": "m:7571256",
+    "ses": "Stres ve bağırsağın hassasiyeti de bunu etkileyebilir.",
+    "sahne": "sakin, düşünceli kişi",
+    "goruntu": "kadın mutfakta duvara yaslanmış, sakin ve düşünceli duruyor",
+    "x": 0.9
+   },
+   {
+    "video": "m:10791140",
+    "sahne": "telefonuna bakan kişi",
+    "goruntu": "kadın mutfakta ayakta telefonuna bakıyor, ciddi ifade",
+    "kapanis": {
+     "ust": "Sen de yaşıyorsan",
+     "ana": "Bize DM'den yaz"
+    },
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."
+   }
+  ],
+  "aciklama": "Yemekten sonra hemen tuvalete mi koşuyorsun? 🤔\n\nYemek mideye ulaşınca bağırsakta hareketlenme olabilir; bu, vücudun normal işleyişinin bir parçasıdır. Bazı kişilerde bu hareketlenme daha güçlü hissedilebilir. Stres ve bağırsağın hassasiyeti de bunu etkileyebilir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #ishal #şişkinlik #sağlıkokuryazarlığı #bilgilendirme"
+ }
+}
