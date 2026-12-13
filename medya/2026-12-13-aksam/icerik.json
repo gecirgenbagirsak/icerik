@@ -1,0 +1,33 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:1416345", "baslik": "Karnın neden guruldar?",
+    "ses": "Sessiz bir ortamda karnın guruldadığında hiç utandın mı?",
+    "sahne": "masa başında elini karnına koymuş kadın",
+    "goruntu": "kadın ofis masasında dizüstü bilgisayarın başında, elini karnına koymuş, rahatsız ifadeyle oturuyor"},
+   {"video": "m:7484938", "x": 0.5,
+    "ses": "Yemek yerken ve yedikten sonra bağırsak hareketlenir.",
+    "sahne": "mutfakta yemek yiyen kişi",
+    "goruntu": "kadın mutfak tezgâhında kahve fincanı yanında tabağından kruvasan yiyor"},
+   {"video": "m:6126919", "x": 0.6,
+    "ses": "Karın boşken de bağırsak çalışmaya devam eder.",
+    "sahne": "buzdolabına bakan aç kişi",
+    "goruntu": "kadın açık buzdolabının önünde duruyor, içeri bakıyor"},
+   {"video": "m:8076308", "x": 0.5,
+    "ses": "İçindeki gaz ve sıvı bu hareketle karışınca ses çıkabilir.",
+    "sahne": "karnına elini koymuş kanepedeki kişi",
+    "goruntu": "kadın kanepede yan yatmış, elini karnına koymuş, rahatsız ifade"},
+   {"video": "m:7343621", "x": 0.28,
+    "ses": "Çoğu zaman guruldama, sindirimin olağan seslerinden biridir.",
+    "sahne": "sakin, düşünceli kişi",
+    "goruntu": "kadın pencerenin yanında duvara yaslanmış, sakin ve düşünceli dışarı bakıyor"},
+   {"video": "m:1454512", "x": 0.5,
+    "sahne": "telefonuna bakan kişi",
+    "goruntu": "kadın mutfakta ayakta telefonuna bakıyor, ciddi ifade",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Karnın neden guruldar? 🤔\n\nBağırsak gün boyu hareket eden bir yapıdır. Yemekten sonra hareketlenir, karın boşken de çalışmaya devam eder. İçindeki gaz ve sıvı bu hareketle karışınca ses çıkabilir. Çoğu zaman guruldama, sindirimin olağan seslerinden biridir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #şişkinlik #sağlıkokuryazarlığı #bilgilendirme #mikrobiyota"
+ }
+}

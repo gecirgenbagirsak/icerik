@@ -27,6 +27,7 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-11) K: Bir hafta kabız, bir hafta ishal: ritmi değiştirebilen 5 durum (BİLGİ §3)
 
 - ✅ (2026-12-13) K: Sabah düz, akşam balon: bağırsakta ne oluyor? (BİLGİ §4)
+- ✅ (2026-12-13) R: Karnın neden guruldar? Bağırsak hareketi ve gurultu sesleri (BİLGİ §2, genel bilgi)
 
 ## Daha önce işlenmiş, uyumlu hâliyle tekrar işlenebilir (30 gün kuralına uy)
 - "3 gündür tuvalete çıkamadım" (kabızlık genel bilgi) · "Yediğim her şey dokunuyor" (ishal genel bilgi) · "Bir hafta kabız bir hafta ishal" (tanı/tedavi küçümsemeden) · "Sabah düz akşam balon" · demir düşüklüğü belirtileri · "8 saat uyuyorum yorgun kalkıyorum" (çok sebepli, hekime yönlendirme) · sivilce–bağırsak (yalnızca "araştırılıyor" dili, kremleri küçümsemeden) · antibiyotik sonrası sindirim.
