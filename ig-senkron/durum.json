@@ -74,6 +74,9 @@
   "18077603897361508": "HTTP Error 400: Bad Request",
   "18084602633102653": "HTTP Error 400: Bad Request",
   "17916016440362239": "HTTP Error 400: Bad Request",
-  "18111644050877195": "HTTP Error 400: Bad Request"
+  "18111644050877195": "HTTP Error 400: Bad Request",
+  "17933935686029750": "HTTP Error 500: Internal Server Error",
+  "18052166888694829": "HTTP Error 500: Internal Server Error",
+  "18317863198270206": "HTTP Error 500: Internal Server Error"
  }
 }
