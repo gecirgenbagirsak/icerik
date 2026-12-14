@@ -46,3 +46,5 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - "Sürekli hastalanıyorsan sebebi bağırsakta" — bağışıklık iddiası.
 - "Bağırsak süzgeci yıprandığında 4 işaret (geçirgen bağırsak)" — belirtiyi tanıya bağlama.
 - "Cilt bağırsağın aynası / kremler işe yaramaz" — tedavi küçümseme, kesin dil.
+
+- ✅ (2026-12-14) R: Şişkinlik hep fazla gaz mı? Gaz oluşumu ve bağırsak hassasiyeti (BİLGİ §4)
