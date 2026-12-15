@@ -48,3 +48,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - "Cilt bağırsağın aynası / kremler işe yaramaz" — tedavi küçümseme, kesin dil.
 
 - ✅ (2026-12-14) R: Şişkinlik hep fazla gaz mı? Gaz oluşumu ve bağırsak hassasiyeti (BİLGİ §4)
+- ✅ (2026-12-15) K: 3 gündür tuvalete çıkamadım: kabızlığa eşlik edebilen 4 durum (BİLGİ §1)
