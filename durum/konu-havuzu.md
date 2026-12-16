@@ -51,3 +51,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-15) K: 3 gündür tuvalete çıkamadım: kabızlığa eşlik edebilen 4 durum (BİLGİ §1)
 - ✅ (2026-12-15) R: 8 saat uyuyorum, yorgun kalkıyorum: yorgunluğun çok sebepli olması (BİLGİ §7)
 - ✅ (2026-12-16) K: Sabah kalkar kalkmaz tuvalet: bağırsağın sabah ritmi, 4 temel bilgi (BİLGİ §2, genel bilgi)
+- ✅ (2026-12-16) R: Yemekten sonra karnın şişiyor mu? Yutulan hava, çiğneme ve gaz (BİLGİ §4, genel bilgi)

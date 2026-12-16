@@ -1,0 +1,37 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:11030874", "x": 0.5, "baslik": "Yemekten sonra karnın şişiyor mu?",
+    "ses": "Yemekten sonra karnın hemen şişiyor mu?",
+    "sahne": "kanepede elini karnına koymuş, rahatsız kadın",
+    "goruntu": "kadın evde kanepede oturuyor, iki eliyle karnını tutuyor, rahatsız görünüyor"},
+   {"video": "m:7114108", "x": 0.5,
+    "ses": "Aceleyle yemek, yemekle birlikte daha fazla hava yutulmasına eşlik edebilir.",
+    "sahne": "aceleyle yemek yiyen kişi",
+    "goruntu": "kadın mutfakta büyük bir lokmayı ısırıyor"},
+   {"video": "m:11092733", "x": 0.5,
+    "ses": "Çiğneme, sindirimin ilk adımıdır. Lokma ağızda küçülür.",
+    "sahne": "yemek çiğneyen kişi yakın plan",
+    "goruntu": "kadın yakın planda lokma alıp çiğniyor"},
+   {"video": "m:4949249", "x": 0.5,
+    "ses": "Yutulan havanın bir kısmı geğirmeyle çıkar, bir kısmı bağırsağa ilerler.",
+    "sahne": "masada yemek yiyen kişi",
+    "goruntu": "kadın masada oturmuş çatalla yemek yiyor"},
+   {"video": "m:1371610", "x": 0.88,
+    "ses": "Bağırsaktaki bakteriler sindirilmemiş besinleri mayalayınca da gaz oluşur.",
+    "sahne": "elini alt karnına koymuş kişi",
+    "goruntu": "kadın koltukta oturmuş, elini karnına bastırıyor, yüzü buruşuk"},
+   {"video": "m:6724948", "x": 0.5,
+    "ses": "Bazı kişilerde bağırsak, normal miktardaki gazı bile fazla hissedebilir.",
+    "sahne": "karnını tutan, rahatsız kişi",
+    "goruntu": "kadın iki eliyle karnını tutuyor, yüzünü buruşturmuş"},
+   {"video": "m:7392155", "x": 0.5,
+    "sahne": "telefonuna bakan kişi",
+    "goruntu": "kadın kanepede oturmuş telefonunda geziniyor, endişeli görünüyor",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Yemekten sonra karnın hemen şişiyor mu? 🍽️\n\nAceleyle yemek, yemekle birlikte daha fazla hava yutulmasına eşlik edebilir. Yutulan havanın bir kısmı geğirmeyle çıkar, bir kısmı bağırsağa ilerler. Bağırsaktaki bakteriler sindirilmemiş besinleri mayalayınca da gaz oluşur. Bazı kişilerde bağırsak normal miktardaki gazı bile fazla hissedebilir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #şişkinlik #mikrobiyota #sağlıkokuryazarlığı #bilgilendirme"
+ }
+}
