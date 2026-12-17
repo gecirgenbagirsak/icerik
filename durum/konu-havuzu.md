@@ -53,3 +53,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-16) K: Sabah kalkar kalkmaz tuvalet: bağırsağın sabah ritmi, 4 temel bilgi (BİLGİ §2, genel bilgi)
 - ✅ (2026-12-16) R: Yemekten sonra karnın şişiyor mu? Yutulan hava, çiğneme ve gaz (BİLGİ §4, genel bilgi)
 - ✅ (2026-12-17) K: Yemekten sonra midem ağırlaşıyor: mide nasıl çalışır? 4 temel bilgi (genel bilgi)
+- ✅ (2026-12-17) R: Karnın neden kramp kramp giriyor? Bağırsak kasılmaları, stres ve hassasiyet (BİLGİ §3, genel bilgi)
