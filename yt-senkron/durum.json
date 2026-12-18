@@ -167,7 +167,9 @@
   "ig18201402085393328:gidersiz": "W1bTLlgDt3w",
   "NTHH1tRYyDE:gidersiz": "R57Cdhhnhlo",
   "OXB3XeIiUdQ:gidersiz": "mbl5y39KDbg",
-  "4F7OC6GYqe4:gidersiz": "lCWJGoUJiQE"
+  "4F7OC6GYqe4:gidersiz": "lCWJGoUJiQE",
+  "ig17873637132653558:gidersiz": "QuEB5XrFWgs",
+  "ig17873637132653558:anahtar": "sZsC0KYRBts"
  },
  "hata": {},
  "gunluk": {
@@ -265,12 +267,16 @@
   },
   "2026-12-17": {
    "gidersiz": 4
+  },
+  "2026-12-18": {
+   "gidersiz": 1,
+   "anahtar": 1
   }
  },
- "son_yukleme": "2026-12-17T18:26:27.401588+03:00",
+ "son_yukleme": "2026-12-18T11:54:43.058266+03:00",
  "son_kanal": {
-  "gidersiz": "2026-12-17T18:26:27.401588+03:00",
-  "anahtar": "2026-12-16T19:18:55.703017+03:00"
+  "gidersiz": "2026-12-18T11:54:24.314279+03:00",
+  "anahtar": "2026-12-18T11:54:43.058266+03:00"
  },
  "kapaksiz": {}
 }
