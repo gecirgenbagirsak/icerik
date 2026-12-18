@@ -54,3 +54,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-16) R: Yemekten sonra karnın şişiyor mu? Yutulan hava, çiğneme ve gaz (BİLGİ §4, genel bilgi)
 - ✅ (2026-12-17) K: Yemekten sonra midem ağırlaşıyor: mide nasıl çalışır? 4 temel bilgi (genel bilgi)
 - ✅ (2026-12-17) R: Karnın neden kramp kramp giriyor? Bağırsak kasılmaları, stres ve hassasiyet (BİLGİ §3, genel bilgi)
+- ✅ (2026-12-18) K: Heyecanlanınca karnım ağrıyor: stres ve bağırsak, 4 temel bilgi (BİLGİ §0, genel bilgi)
