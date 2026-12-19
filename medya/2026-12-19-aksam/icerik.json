@@ -1,0 +1,37 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:2912708", "x": 0.5, "baslik": "Çıkmadan önce tuvaleti mi düşünüyorsun?",
+    "ses": "Dışarı çıkmadan önce tuvalet nerede diye mi bakıyorsun?",
+    "sahne": "dışarı çıkmak üzere koridorda telefonuna bakan kadın",
+    "goruntu": "kadın koridorda, çıkışa yakın, elindeki telefona bakıyor"},
+   {"video": "m:3556609", "x": 0.5,
+    "ses": "İshal, pek çok durumla ilişkili olabilir.",
+    "sahne": "elini karnına koymuş, rahatsız kişi",
+    "goruntu": "kadın kanepede elini karnına koymuş, yüzü rahatsız"},
+   {"video": "m:3120778", "x": 0.5,
+    "ses": "Mide-bağırsak enfeksiyonundan sonra bağırsak aylarca hassas kalabilir.",
+    "sahne": "kanepede battaniyeyle dinlenen, halsiz kişi",
+    "goruntu": "kadın yeşil battaniye üstünde kanepede yan yatıyor, elleri karnında, bitkin"},
+   {"video": "m:6095682", "x": 0.5,
+    "ses": "Stres bağırsağı hızlandırabilir.",
+    "sahne": "masasında stresli, şakaklarını tutan kadın",
+    "goruntu": "kadın dizüstü bilgisayar başında elini şakağına koymuş, stresli ve yorgun"},
+   {"video": "m:9694676", "x": 0.5,
+    "ses": "Heyecanlanınca tuvalete koşmak buna örnektir.",
+    "sahne": "gergin, boynunu ovuşturan kadın",
+    "goruntu": "kadın evde masasında bilgisayar başında boynunu ovuşturuyor, gergin"},
+   {"video": "m:6572733", "x": 0.5,
+    "ses": "Bağırsak ile beyin sürekli haberleşir.",
+    "sahne": "sakin, düşünceli kişi",
+    "goruntu": "kadın kanepede battaniyeye sarınmış, gözleri kapalı, sakin"},
+   {"video": "m:7690461", "x": 0.5,
+    "sahne": "telefonundan mesaj yazan kişi",
+    "goruntu": "kadın gri kanepede oturmuş telefonuna bakıp mesaj okuyor",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Dışarı çıkmadan önce tuvalet nerede diye mi bakıyorsun? 🚪\n\nİshal pek çok durumla ilişkili olabilir. Mide-bağırsak enfeksiyonundan sonra bağırsak aylarca hassas kalabilir. Stres de bağırsağı hızlandırabilir; heyecanlanınca tuvalete koşmak buna örnektir. Bağırsak ile beyin sürekli haberleşir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #ishal #mikrobiyota #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı"
+ }
+}
