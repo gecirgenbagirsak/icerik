@@ -1,0 +1,37 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:9433915", "x": 0.5, "baslik": "Yolculukta tuvalete çıkamıyor musun?",
+    "ses": "Yolculukta ya da tatilde tuvalete çıkamıyor musun?",
+    "sahne": "havalimanında bekleyen, yorgun kadın",
+    "goruntu": "yorgun bir kadın havalimanı terminalinde valizinin yanında bekliyor"},
+   {"video": "m:2384295", "x": 0.5,
+    "ses": "Rutin ve saatler değişince bağırsağın ritmi de değişebilir.",
+    "sahne": "saatine bakan, programı değişmiş yolcu",
+    "goruntu": "kadın havalimanı salonunda koltukta oturup saatine bakıyor"},
+   {"video": "m:6114585", "x": 0.5,
+    "ses": "Bağırsak, düzenli dalgalar hâlinde kasılarak içeriği ilerletir.",
+    "sahne": "elini karnına koymuş, rahatsız kişi",
+    "goruntu": "kadın kanepede elini karnına koymuş, yüzünü buruşturuyor"},
+   {"video": "m:2273742", "x": 0.5,
+    "ses": "Uyku düzeni, öğün saatleri ve stres bu ritmi etkileyebilir.",
+    "sahne": "endişeli, gergin kadın",
+    "goruntu": "kadın pencere kenarında oturmuş, endişeli bakıyor"},
+   {"video": "m:9645185", "x": 0.5,
+    "ses": "Bekleyen içerik karında ağırlık ve şişkinlik hissi verebilir.",
+    "sahne": "karnını tutan, rahatsız kişi",
+    "goruntu": "genç kadın kanepede karnını tutup yüzünü buruşturuyor"},
+   {"video": "m:5749700", "x": 0.5,
+    "ses": "Bağırsak ile beyin sürekli haberleşir.",
+    "sahne": "sakin, düşünceli kişi",
+    "goruntu": "kadın havalimanı koltuğunda başını eline yaslamış, düşünceli"},
+   {"video": "m:10733475", "x": 0.5,
+    "sahne": "telefonundan mesaj yazan kişi",
+    "goruntu": "kadın yeşil kanepede bağdaş kurmuş telefonuna bakıyor",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Yolculukta ya da tatilde tuvalete çıkamıyor musun? ✈️\n\nRutin ve saatler değişince bağırsağın ritmi de değişebilir. Bağırsak, düzenli dalgalar hâlinde kasılarak içeriği ilerletir; uyku düzeni, öğün saatleri ve stres bu ritmi etkileyebilir. Bekleyen içerik karında ağırlık ve şişkinlik hissi verebilir. Bağırsak ile beyin sürekli haberleşir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #kabızlık #şişkinlik #mikrobiyota #sağlıkokuryazarlığı #bilgilendirme"
+ }
+}

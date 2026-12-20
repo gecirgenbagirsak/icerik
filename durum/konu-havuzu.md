@@ -59,3 +59,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-18) R: Tuvalete çıksam da tam boşalamıyorum: bağırsak ritmi, bekleyen içerik ve gaz (BİLGİ §1, genel bilgi)
 - ✅ (2026-12-19) K: Yağlı yemekten sonra karnım bozuluyor: safra suyu ve bağırsak, 4 temel bilgi (BİLGİ §2, genel bilgi)
 - ✅ (2026-12-19) R: Dışarı çıkmadan önce tuvalet nerede diye bakıyorum: ishal, enfeksiyon sonrası hassasiyet ve stres (BİLGİ §2, genel bilgi)
+- ✅ (2026-12-20) R: Yolculukta tuvalete çıkamıyor musun? Rutin değişimi ve bağırsak ritmi (BİLGİ §1, genel bilgi)
