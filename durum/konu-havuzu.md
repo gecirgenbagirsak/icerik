@@ -61,3 +61,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-19) R: Dışarı çıkmadan önce tuvalet nerede diye bakıyorum: ishal, enfeksiyon sonrası hassasiyet ve stres (BİLGİ §2, genel bilgi)
 - ✅ (2026-12-20) R: Yolculukta tuvalete çıkamıyor musun? Rutin değişimi ve bağırsak ritmi (BİLGİ §1, genel bilgi)
 - ✅ (2026-12-21) K: Masa başında karnım ağırlaşıyor: uzun oturma, tempo ve bağırsak ritmi, 4 temel bilgi (BİLGİ §1, genel bilgi)
+- ✅ (2026-12-21) R: Akşam geç yemek yiyince karnın ağırlaşıyor mu? Mide boşalması, uzanma ve gaz (BİLGİ §4-5, genel bilgi)

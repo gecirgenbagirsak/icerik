@@ -1,0 +1,37 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:7034918", "x": 0.5, "baslik": "Geç yiyince karnın ağırlaşıyor mu?",
+    "ses": "Akşam geç yemek yiyince karnın ağırlaşıyor mu?",
+    "sahne": "elini karnına koymuş, rahatsız kadın",
+    "goruntu": "kadın kanepede oturmuş, elini karnına koyup acı çeker gibi görünüyor"},
+   {"video": "m:5512526", "x": 0.5,
+    "ses": "Mide, yediklerini bir süre bekletir, sonra azar azar bağırsağa gönderir.",
+    "sahne": "evde tabaktan yemek yiyen kadın",
+    "goruntu": "kadın kanepede oturup çatalla tabağından salata ve makarna yiyor"},
+   {"video": "m:4418060", "x": 0.5,
+    "ses": "Bu süre, öğünün miktarına ve içeriğine göre değişebilir.",
+    "sahne": "tabağı önünde oturan kişi",
+    "goruntu": "kadın masada oturuyor, önünde yemek dolu bir tabak var"},
+   {"video": "m:3497556", "x": 0.85,
+    "ses": "Yemekten hemen sonra uzanınca mide içeriği yemek borusuna doğru yükselebilir.",
+    "sahne": "yemekten sonra kanepede uzanmış, rahatsız kadın",
+    "goruntu": "kadın kanepede uzanmış, elini karnına koymuş, rahatsız görünüyor"},
+   {"video": "m:9645795", "x": 0.5,
+    "ses": "Bu da göğüste yanma ya da ağızda ekşi tat hissi verebilir.",
+    "sahne": "elini göğsüne koymuş, rahatsız kadın",
+    "goruntu": "kadın kanepede oturmuş, elini göğsüne koymuş, gözleri kapalı"},
+   {"video": "m:6324951", "x": 0.5,
+    "ses": "Karında biriken gaz da mideye baskı yapıp ağırlık hissini artırabilir.",
+    "sahne": "karnını tutan, rahatsız kadın",
+    "goruntu": "kadın kanepede karnını tutup yüzünü buruşturuyor"},
+   {"video": "m:7392155", "x": 0.5,
+    "sahne": "telefonundan mesaj yazan kişi",
+    "goruntu": "kadın deri kanepede oturup telefonuna bakıyor, endişeli görünüyor",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Akşam geç yemek yiyince karnın ağırlaşıyor mu? 🌙\n\nMide, yediklerini bir süre bekletir ve azar azar bağırsağa gönderir; bu süre öğünün miktarına ve içeriğine göre değişebilir. Yemekten hemen sonra uzanınca mide içeriği yemek borusuna doğru yükselebilir ve göğüste yanma ya da ağızda ekşi tat hissi olabilir. Karında biriken gaz da ağırlık hissini artırabilir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #şişkinlik #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı"
+ }
+}
