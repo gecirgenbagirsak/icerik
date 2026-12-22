@@ -63,3 +63,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-21) K: Masa başında karnım ağırlaşıyor: uzun oturma, tempo ve bağırsak ritmi, 4 temel bilgi (BİLGİ §1, genel bilgi)
 - ✅ (2026-12-21) R: Akşam geç yemek yiyince karnın ağırlaşıyor mu? Mide boşalması, uzanma ve gaz (BİLGİ §4-5, genel bilgi)
 - ✅ (2026-12-22) K: Açken karnım bulanıyor: boş mide, gurultu ve öğün düzeni, 4 temel bilgi (genel bilgi)
+- ✅ (2026-12-22) R: Uykusuz günde karnın da değişiyor mu? Uyku, günlük düzen ve bağırsak ritmi (BİLGİ §3, genel bilgi)
