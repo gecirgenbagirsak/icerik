@@ -15,7 +15,7 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-06) K: Gaz nasıl oluşur? Bakterilerin mayalama işi (BİLGİ §4)
 - ✅ (2026-12-08) R: Göğüsteki yanma nereden gelir? Mide asidinin görevi (BİLGİ §5)
 - ✅ (2026-12-20) K: Karnım şiş ama gaz yok gibi: şişkinlikte 4 temel bilgi (BİLGİ §4, genel bilgi)
-- K: Demir düşüklüğüyle birlikte görülebilen 6 belirti — ve neden hekim araştırmalı (BİLGİ §6)
+- ✅ (2026-12-23) K: Demir düşüklüğüyle birlikte görülebilen 6 belirti — ve neden hekim araştırmalı (BİLGİ §6)
 - R: Demir vücutta nasıl taşınır? Kargo benzetmesi (BİLGİ §6, ürün/öge YOK)
 - ✅ (2026-12-09) K: Yorgunluğun olası sebepleri: uyku, stres, beslenme, hareket (BİLGİ §7)
 - ✅ (2026-12-09) R: Bağırsak ile beyin nasıl haberleşir? (BİLGİ §7, ruh hali iddiası YOK)
