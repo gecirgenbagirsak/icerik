@@ -1,0 +1,37 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:6212424", "x": 0.5, "baslik": "Hafta sonu karnın da değişiyor mu?",
+    "ses": "Hafta sonu düzen kayınca karnın da değişiyor mu?",
+    "sahne": "yatakta elini karnına koymuş, rahatsız kadın",
+    "goruntu": "kadın yatakta yan yatmış, iki eliyle karnını tutuyor, rahatsız görünüyor"},
+   {"video": "m:1839738", "x": 0.5,
+    "ses": "Hafta sonu uyanma saati kayabilir.",
+    "sahne": "yatakta uyanıp çalar saate uzanan kadın",
+    "goruntu": "kadın yatakta yatarken uzanıp başucundaki çalar saati kapatıyor"},
+   {"video": "m:7069239", "x": 0.5,
+    "ses": "Öğün saatleri de bir miktar kayabilir.",
+    "sahne": "mutfakta geç kahvaltı eden kadın",
+    "goruntu": "kadın mutfak masasında oturmuş, tabağından kahvaltı ediyor"},
+   {"video": "m:4421981", "x": 0.5,
+    "ses": "Bağırsak, gün içinde yemeklerle ve günlük düzenle ilişkili bir ritimle çalışır.",
+    "sahne": "masada yemek yiyen kadın",
+    "goruntu": "kadın restoranda masada oturmuş, çatalla tabağındaki yemeği yiyor"},
+   {"video": "m:4955645", "x": 0.5,
+    "ses": "Düzen değişince bağırsağın ritmi de değişebilir.",
+    "sahne": "kanepede elini karnına koymuş kadın",
+    "goruntu": "kadın turuncu kanepede kıvrılmış yatıyor, elini karnına bastırıyor"},
+   {"video": "m:2398596", "x": 0.5,
+    "ses": "Bazı kişilerde bu dönemde şişkinlik ya da karın hassasiyeti görülebilir.",
+    "sahne": "kanepede karnını tutan kadın",
+    "goruntu": "kadın kanepede yan yatmış, elini karnına bastırıyor, yüzü rahatsız"},
+   {"video": "m:7721770", "x": 0.5,
+    "sahne": "telefonundan mesaj yazan kişi",
+    "goruntu": "kadın kanepede oturmuş, telefonuna bakıp ekrana dokunarak yazıyor",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Hafta sonu düzen kayınca karnın da değişiyor mu? 🛏️\n\nUyanma ve öğün saatleri kaydığında bağırsağın günlük ritmi de değişebilir. Bağırsak, gün içinde yemeklerle ve günlük düzenle ilişkili bir ritimle çalışır; bazı kişilerde bu dönemde şişkinlik ya da karın hassasiyeti görülebilir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #şişkinlik #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı"
+ }
+}
