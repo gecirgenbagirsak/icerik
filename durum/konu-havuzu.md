@@ -65,3 +65,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-22) K: Açken karnım bulanıyor: boş mide, gurultu ve öğün düzeni, 4 temel bilgi (genel bilgi)
 - ✅ (2026-12-22) R: Uykusuz günde karnın da değişiyor mu? Uyku, günlük düzen ve bağırsak ritmi (BİLGİ §3, genel bilgi)
 - ✅ (2026-12-23) R: Hafta sonu düzen kayınca karnın da değişiyor mu? Uyanma, öğün saati ve bağırsak ritmi (BİLGİ §1-3, genel bilgi)
+- ✅ (2026-12-24) K: Kahveden sonra tuvalete koşuyorum: sabah rutini, mide-bağırsak refleksi, 4 temel bilgi (BİLGİ §0-2, genel bilgi)
