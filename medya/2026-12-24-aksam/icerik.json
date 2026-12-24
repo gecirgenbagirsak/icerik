@@ -1,0 +1,37 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:6816766", "x": 0.5, "baslik": "Karnın şiş, tuvalet de seyrek mi?",
+    "ses": "Karnın şiş ve tuvalete seyrek mi çıkıyorsun?",
+    "sahne": "kanepede elini karnına koymuş, rahatsız kadın",
+    "goruntu": "kadın kanepede oturmuş, elini karnına bastırıyor, yüzü rahatsız"},
+   {"video": "m:7484973", "x": 0.5,
+    "ses": "Yediklerimiz bağırsakta düzenli dalgalar hâlinde kasılarak ilerler.",
+    "sahne": "masada yemek yiyen kadın",
+    "goruntu": "sarışın kadın çatalla salata yiyor, yakın plan"},
+   {"video": "m:2914909", "x": 0.5,
+    "ses": "Bu ritim yavaşlayınca tuvalet seyrekleşebilir.",
+    "sahne": "elini alt karnına koymuş kişi",
+    "goruntu": "turuncu kazaklı kişi iki elini alt karnına koymuş duruyor"},
+   {"video": "m:2113384", "x": 0.5,
+    "ses": "Bekleyen içerik gaz ve şişkinlik hissini artırabilir.",
+    "sahne": "karnını tutan kadın",
+    "goruntu": "mavi tişörtlü kadın kolunu karnına dolamış, karnını tutuyor"},
+   {"video": "m:9700767", "x": 0.5,
+    "ses": "Stres ve düzensiz günler de bağırsağın ritmini etkileyebilir.",
+    "sahne": "masada yorgun, stresli kadın",
+    "goruntu": "ofis masasında kadın iki eliyle yüzünü ovuyor, yorgun ve stresli görünüyor"},
+   {"video": "m:1423286", "x": 0.92,
+    "ses": "Bazı kişilerde bu, karında ağırlık hissi olarak yaşanır.",
+    "sahne": "kanepede bitkin, karnı ağır hisseden kadın",
+    "goruntu": "kadın kanepede geriye yaslanmış, kolları kavuşturulmuş, bitkin görünüyor"},
+   {"video": "m:7237684", "x": 0.68,
+    "sahne": "telefonundan mesaj yazan kişi",
+    "goruntu": "kadın masada oturmuş, telefonuna bakıp ekrana yazıyor",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Karnın şiş ve tuvalete seyrek mi çıkıyorsun? 🤔\n\nBağırsak, içeriği düzenli dalgalar hâlinde kasılarak ilerletir. Bu ritim yavaşladığında tuvalet seyrekleşebilir; bekleyen içerik de gaz ve şişkinlik hissini artırabilir. Stres ve düzensiz günler bağırsağın ritmini etkileyebilir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #şişkinlik #kabızlık #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı"
+ }
+}
