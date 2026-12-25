@@ -1,0 +1,34 @@
+name: Telegram onayli paylasim
+
+on:
+  schedule:
+    - cron: "4-59/10 * * * *"    # 10 dakikada bir; paylasma karari betikte
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-onay
+  cancel-in-progress: false
+
+jobs:
+  onay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cevaplara bak, onayliyi paylas
+        env:
+          TELEGRAM_ONAY_TOKEN: ${{ secrets.TELEGRAM_ONAY_TOKEN }}
+          ONAY_CHAT_ID: ${{ secrets.ONAY_CHAT_ID }}
+          IG_TOKENS: ${{ secrets.IG_TOKENS }}
+          YAYIN: ${{ vars.TELEGRAM_YAYIN }}    # "acik" degilse hicbir sey paylasilmaz
+          GIT_KAYDET: "1"
+        run: |
+          git config user.name "telegram-onay-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python -u telegram-onay/onay.py calis

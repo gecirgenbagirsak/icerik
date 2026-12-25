@@ -1,0 +1,417 @@
+"""Telegram onayli paylasim: @anahtarteslimeticaret kalem adam serileri.
+
+  gonder <senaryo.json>  (bilgisayarda) videoyu Paylas / Paylasma dugmeleriyle kullaniciya gonderir
+  bak                    yalnizca gelen cevaplari isler, hicbir sey paylasmaz
+  calis                  cevaplari isler; YAYIN=acik ise zamani gelen ONAYLI videoyu paylasir
+
+Kurallar: onaysiz video paylasilmaz. Yalnizca ONAY_CHAT_ID'den gelen cevap gecerlidir.
+18:30'dan sonra gelen onay ertesi gune kalir, gunde en fazla 1 paylasim.
+Yalnizca @anahtarteslimeticaret'e paylasir; @gidersizeticaret ve YouTube'a mevcut senkronlar tasir.
+
+Depo HERKESE ACIK: gunluge kisi no, mesaj metni, dosya adresi yazma. Aciklama durum.json'a onaydan sonra girer.
+Ortam: TELEGRAM_ONAY_TOKEN, ONAY_CHAT_ID, IG_TOKENS, YAYIN ("acik" degilse paylasim yok), GIT_KAYDET=1 (bulut)
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+import uuid
+
+KLASOR = os.path.dirname(os.path.abspath(__file__))
+DURUM = os.path.join(KLASOR, "durum.json")
+KAYNAK_IG = "17841459038061731"      # @anahtarteslimeticaret
+TR = datetime.timezone(datetime.timedelta(hours=3))
+YAYIN_SAATI = datetime.time(18, 30)
+YAYIN_BITIS = datetime.time(22, 0)
+EN_COK_DENEME = 3
+EVET = {"evet", "evet paylaş", "evet paylaşabilirsin", "paylaş", "paylas", "evet paylas", "onay", "onaylıyorum", "onayla"}
+HAYIR = {"hayır", "hayir", "hayır paylaşma", "paylaşma", "paylasma", "hayir paylasma", "vazgeç", "vazgec", "iptal"}
+
+
+def simdi():
+    return datetime.datetime.now(TR)
+
+
+# ---------- Telegram ----------
+class TelegramHatasi(RuntimeError):
+    pass
+
+
+def telegram(yontem, alanlar=None, dosyalar=None):
+    adres = f"https://api.telegram.org/bot{os.environ['TELEGRAM_ONAY_TOKEN'].strip()}/{yontem}"
+    if dosyalar:
+        sinir = uuid.uuid4().hex
+        govde = b""
+        for ad, deger in (alanlar or {}).items():
+            deger = deger if isinstance(deger, str) else json.dumps(deger, ensure_ascii=False)
+            govde += f'--{sinir}\r\nContent-Disposition: form-data; name="{ad}"\r\n\r\n{deger}\r\n'.encode()
+        for ad, (dosya_adi, veri, tur) in dosyalar.items():
+            govde += (f'--{sinir}\r\nContent-Disposition: form-data; name="{ad}"; filename="{dosya_adi}"\r\n'
+                      f"Content-Type: {tur}\r\n\r\n").encode() + veri + b"\r\n"
+        govde += f"--{sinir}--\r\n".encode()
+        baslik = {"Content-Type": f"multipart/form-data; boundary={sinir}"}
+    else:
+        govde = json.dumps(alanlar or {}).encode()
+        baslik = {"Content-Type": "application/json"}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(adres, data=govde, headers=baslik), timeout=180) as r:
+            return json.loads(r.read())["result"]
+    except urllib.error.HTTPError as e:
+        try:
+            aciklama = json.loads(e.read()).get("description", "")
+        except ValueError:
+            aciklama = ""
+        raise TelegramHatasi(f"{yontem} {e.code}: {aciklama}") from None
+
+
+def telegram_indir(file_id):
+    yol = telegram("getFile", {"file_id": file_id})["file_path"]
+    adres = f"https://api.telegram.org/file/bot{os.environ['TELEGRAM_ONAY_TOKEN'].strip()}/{yol}"
+    with urllib.request.urlopen(adres, timeout=300) as r:
+        return r.read()
+
+
+def yaz(metin, yanit=None):
+    p = {"chat_id": os.environ["ONAY_CHAT_ID"].strip(), "text": metin}
+    if yanit:
+        p["reply_parameters"] = {"message_id": yanit, "allow_sending_without_reply": True}
+    try:
+        telegram("sendMessage", p)
+    except (TelegramHatasi, OSError) as e:
+        print("  bilgi mesaji gonderilemedi:", e if isinstance(e, TelegramHatasi) else type(e).__name__)
+
+
+def dugmeler(kimlik, durum):
+    p = {"text": "✅ Paylaş", "callback_data": f"e:{kimlik}"}
+    h = {"text": "❌ Paylaşma", "callback_data": f"h:{kimlik}"}
+    if durum == "onay":
+        satir = [{"text": "✅ Onaylandı · Vazgeç", "callback_data": f"h:{kimlik}"}]
+    elif durum == "ret":
+        satir = [{"text": "❌ Paylaşılmayacak · Fikrimi değiştirdim, paylaş", "callback_data": f"e:{kimlik}"}]
+    elif durum == "yayinda":
+        satir = []
+    else:
+        satir = [p, h]
+    return {"inline_keyboard": [satir] if satir else []}
+
+
+# ---------- durum ----------
+def oku():
+    d = {"offset": 0, "videolar": {}}
+    if os.path.exists(DURUM):
+        with open(DURUM, encoding="utf-8") as f:
+            d.update(json.load(f))
+    return d
+
+
+def kaydet(d):
+    """Diske yazar; bulutta GitHub'a da gonderir. Gonderemezse hata verir, boylece kayitsiz paylasim olmaz."""
+    yeni = json.dumps(d, ensure_ascii=False, indent=1)
+    if os.path.exists(DURUM):
+        with open(DURUM, encoding="utf-8") as f:
+            if f.read() == yeni:
+                return
+    gecici = DURUM + ".tmp"
+    with open(gecici, "w", encoding="utf-8") as f:
+        f.write(yeni)
+    os.replace(gecici, DURUM)
+    if os.environ.get("GIT_KAYDET") != "1":
+        return
+
+    def git(*a, **k):
+        return subprocess.run(["git", "-C", KLASOR, *a], **k)
+    git("add", "durum.json", check=True)
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    git("commit", "-q", "-m", "telegram onay: durum", check=True)
+    for _ in range(4):
+        if git("push", "-q").returncode == 0:
+            return
+        git("pull", "-q", "--rebase", check=True)
+    raise RuntimeError("durum GitHub'a kaydedilemedi")
+
+
+# ---------- cevaplari isleme ----------
+def sade(metin):
+    s = (metin or "").replace("I", "ı").replace("İ", "i").lower()
+    return " ".join(re.sub(r"[^a-zçğıöşü ]", " ", s).split())
+
+
+def karar_ver(d, kimlik, evet):
+    v = d["videolar"].get(kimlik)
+    if not v:
+        return
+    if v["durum"] in ("yayinda", "yayinlaniyor", "hata"):
+        yaz({"yayinda": "Bu video zaten paylaşıldı.", "yayinlaniyor": "Bu videonun paylaşımı başladı, durduramıyorum.",
+             "hata": "Bu video hata verdiği için bekletiliyor."}[v["durum"]], v["mesaj"])
+        return
+    yeni = "onay" if evet else "ret"
+    if v["durum"] == yeni:
+        return
+    if not evet:
+        v["durum"] = "ret"                           # once karar: dugme guncellenemese de vazgecme gecerli
+        v.pop("onay", None)
+    mesaj = {}
+    try:
+        mesaj = telegram("editMessageReplyMarkup", {
+            "chat_id": os.environ["ONAY_CHAT_ID"].strip(), "message_id": v["mesaj"],
+            "reply_markup": dugmeler(kimlik, yeni)})
+    except TelegramHatasi as e:
+        if evet and not v.get("aciklama"):
+            raise                                    # aciklama alinamadan onay sayilmaz
+        print("  dugme guncellenemedi:", e)
+    if evet:
+        if not v.get("aciklama"):
+            aciklama = mesaj.get("caption", "")
+            if ozet(aciklama.encode()) != v["aciklama_ozet"]:
+                raise RuntimeError(f"{kimlik}: aciklama gonderilenle ayni degil")
+            if os.environ.get("YAYIN") == "acik":
+                v["aciklama"] = aciklama             # deneme onayinda herkese acik depoya yazma
+        v["onay"] = simdi().isoformat(timespec="seconds")
+        v.pop("deneme_bildirildi", None)
+        v["durum"] = "onay"
+        v["deneme"] = os.environ.get("YAYIN") != "acik"
+    print(f"  {kimlik}: {yeni}")
+    if not evet:
+        yaz("Tamam, bu video paylaşılmayacak.", v["mesaj"])
+    elif os.environ.get("YAYIN") != "acik":
+        yaz("Onayınızı aldım. Şu an deneme aşamasındayız, paylaşım kapalı; hiçbir şey yayınlanmayacak.", v["mesaj"])
+    else:
+        yaz("Onayınızı aldım. Sırası gelince akşam 18.30 civarında paylaşılacak. O zamana kadar vazgeçebilirsiniz.", v["mesaj"])
+
+
+def guncelleme_isle(d, g):
+    sahip = os.environ["ONAY_CHAT_ID"].strip()
+    if "callback_query" in g:
+        c = g["callback_query"]
+        try:
+            telegram("answerCallbackQuery", {"callback_query_id": c["id"]})
+        except TelegramHatasi:
+            pass                                     # gec cevapta Telegram hata verir, onemsiz
+        if str(c["from"]["id"]) != sahip or str(c.get("message", {}).get("chat", {}).get("id")) != sahip:
+            print("  yabanci dugme basimi yok sayildi")
+            return
+        islem, _, kimlik = c.get("data", "").partition(":")
+        if islem in ("e", "h"):
+            karar_ver(d, kimlik, islem == "e")
+        return
+    m = g.get("message")
+    if not m:
+        return
+    if str(m.get("from", {}).get("id")) != sahip or str(m["chat"]["id"]) != sahip:
+        print("  yabanci mesaj yok sayildi")
+        return
+    metin = m.get("text", "")
+    if metin.startswith("/"):
+        yaz("Merhaba! Hazırlanan videoları buraya göndereceğim. Siz \"Paylaş\" demeden hiçbiri paylaşılmaz.")
+        return
+    s = sade(metin)
+    if s not in EVET and s not in HAYIR:
+        yaz("Bunu onay olarak anlayamadım, hiçbir şey değiştirmedim. Videonun altındaki Paylaş ya da Paylaşma düğmesine basın.")
+        return
+    evet = s in EVET
+    yanit = m.get("reply_to_message", {}).get("message_id")
+    if yanit:
+        adaylar = [k for k, v in d["videolar"].items() if v["mesaj"] == yanit]
+    else:
+        adaylar = [k for k, v in d["videolar"].items() if v["durum"] == "bekliyor"]
+        if not evet and not adaylar:
+            adaylar = [k for k, v in d["videolar"].items() if v["durum"] == "onay"]
+    if len(adaylar) != 1:
+        yaz("Hangi video için olduğunu anlayamadım. Videonun altındaki düğmeye basın ya da videoyu yanıtlayarak yazın."
+            if adaylar or yanit else "Şu an cevap bekleyen video yok.")
+        return
+    karar_ver(d, adaylar[0], evet)
+
+
+def bak(d):
+    while True:
+        gelen = telegram("getUpdates", {"offset": d["offset"], "timeout": 0,
+                                        "allowed_updates": ["message", "callback_query"]})
+        if not gelen:
+            return
+        for g in gelen:
+            try:
+                guncelleme_isle(d, g)
+            except (TelegramHatasi, RuntimeError) as e:
+                print("  cevap islenemedi:", e)
+                yaz("Cevabınızı işlerken hata oldu, onay kaydedilmedi. Lütfen düğmeye tekrar basın.")
+            d["offset"] = g["update_id"] + 1
+        kaydet(d)
+
+
+# ---------- paylasim ----------
+def ozet(veri):
+    return hashlib.sha256(veri).hexdigest()
+
+
+def siradaki(d, an):
+    """Paylasilacak videonun kimligi ya da None."""
+    v = d["videolar"]
+    for k, x in v.items():
+        if x["durum"] == "yayinlaniyor":
+            return k                                 # yarim kalan once tamamlanir
+    if not (YAYIN_SAATI <= an.time() < YAYIN_BITIS):
+        return None
+    if any(x.get("yayin", "")[:10] == an.date().isoformat() for x in v.values()):
+        return None
+    sinir = datetime.datetime.combine(an.date(), YAYIN_SAATI, TR)
+    for k, x in v.items():                           # gonderim sirasi = seri sirasi
+        if x["durum"] == "onay" and datetime.datetime.fromisoformat(x["onay"]) < sinir:
+            return k
+    return None
+
+
+def instagram():
+    sys.path.insert(0, os.path.join(os.path.dirname(KLASOR), "ig-senkron"))
+    import senkron                                   # yalnizca istek() ve hazir_bekle(); yayinla() HEDEF hesaba atar!
+    return senkron, senkron.TOK["kaynak"]
+
+
+def zaten_yayinda(s, tok, aciklama):
+    son = s.istek(f"{KAYNAK_IG}/media", tok, {"fields": "id,caption", "limit": 25}).get("data", [])
+    return next((m["id"] for m in son if (m.get("caption") or "").split() == aciklama.split()), None)
+
+
+def bitir(d, kimlik, medya):
+    v = d["videolar"][kimlik]
+    v.update(durum="yayinda", yayin=simdi().isoformat(timespec="seconds"), medya=medya)
+    kaydet(d)
+    print(f"  {kimlik}: yayinda")
+    try:
+        telegram("editMessageReplyMarkup", {"chat_id": os.environ["ONAY_CHAT_ID"].strip(), "message_id": v["mesaj"],
+                                            "reply_markup": dugmeler(kimlik, "yayinda")})
+    except TelegramHatasi:
+        pass
+    yaz("Paylaşıldı: @anahtarteslimeticaret 🎉", v["mesaj"])
+
+
+def paylas(d, kimlik):
+    s, tok = instagram()
+    v = d["videolar"][kimlik]
+    if v.get("konteyner"):                           # onceki calisma yarida kalmis
+        kod = s.istek(v["konteyner"], tok, {"fields": "status_code"}).get("status_code")
+        if kod == "PUBLISHED":
+            return bitir(d, kimlik, zaten_yayinda(s, tok, v["aciklama"]) or "")
+        if kod != "FINISHED":
+            v.pop("konteyner")
+    medya = zaten_yayinda(s, tok, v["aciklama"])
+    if medya:
+        return bitir(d, kimlik, medya)
+    if not v.get("konteyner"):
+        veri = telegram_indir(v["dosya"])
+        if ozet(veri) != v["dosya_ozet"]:
+            raise RuntimeError("indirilen video gonderilenle ayni degil")
+        c = s.istek(f"{KAYNAK_IG}/media", tok, {"media_type": "REELS", "upload_type": "resumable", "thumb_offset": "0",
+                                                "caption": v["aciklama"], "share_to_feed": "true"}, post=True)
+        adres = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v24.0/{c['id']}"
+        with urllib.request.urlopen(urllib.request.Request(adres, data=veri, method="POST", headers={
+                "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(veri))}), timeout=600) as r:
+            r.read()
+        s.hazir_bekle(c["id"], tok)
+        v["konteyner"] = c["id"]
+    v["durum"] = "yayinlaniyor"
+    kaydet(d)                                        # yayindan ONCE: cokerse ikinci kez paylasilmaz
+    bitir(d, kimlik, s.istek(f"{KAYNAK_IG}/media_publish", tok, {"creation_id": v["konteyner"]}, post=True)["id"])
+
+
+def deneme_onaylarini_sifirla(d):
+    """Paylasim kapaliyken verilen onay gercek onay degildir: paylasim acilinca yeniden sorulur."""
+    for k, v in d["videolar"].items():
+        if v["durum"] != "onay" or not v.get("deneme", True):
+            continue
+        v["durum"] = "bekliyor"
+        for a in ("onay", "deneme", "deneme_bildirildi", "aciklama"):
+            v.pop(a, None)
+        kaydet(d)
+        try:
+            telegram("editMessageReplyMarkup", {"chat_id": os.environ["ONAY_CHAT_ID"].strip(), "message_id": v["mesaj"],
+                                                "reply_markup": dugmeler(k, "bekliyor")})
+        except TelegramHatasi as e:
+            print("  dugme guncellenemedi:", e)
+        yaz("Paylaşım artık açık. Önceki cevabınız denemeydi, onu saymadım. Bunu gerçekten paylaşayım mı?", v["mesaj"])
+
+
+def calis():
+    if not os.environ.get("TELEGRAM_ONAY_TOKEN", "").strip() or not os.environ.get("ONAY_CHAT_ID", "").strip():
+        print("Bot anahtari henuz eklenmemis; bir sey yapilmadi.")
+        return
+    an = simdi()
+    if an.hour in (12, 20) and an.minute < 32:
+        print("Bulut paylasim araligi; beklendi.")
+        return
+    d = oku()
+    if os.environ.get("YAYIN") == "acik":
+        deneme_onaylarini_sifirla(d)
+    bak(d)
+    kimlik = siradaki(d, an)
+    if not kimlik:
+        print("Paylasilacak onayli video yok.")
+        return
+    v = d["videolar"][kimlik]
+    if os.environ.get("YAYIN") != "acik":
+        print(f"YAYIN KAPALI: {kimlik} paylasilacakti.")
+        if not v.get("deneme_bildirildi"):
+            v["deneme_bildirildi"] = True
+            kaydet(d)
+            yaz("Deneme: paylaşım açık olsaydı bu video şimdi yayınlanacaktı. Hiçbir şey paylaşılmadı.", v["mesaj"])
+        return
+    try:
+        paylas(d, kimlik)
+    except Exception as e:
+        v["hata_sayisi"] = v.get("hata_sayisi", 0) + 1
+        print(f"  {kimlik}: paylasilamadi ({v['hata_sayisi']}): {type(e).__name__} {str(e)[:300]}")
+        if v["hata_sayisi"] >= EN_COK_DENEME:
+            v["durum"] = "hata"
+            yaz("Bu videoyu paylaşamadım, bekletiyorum. Claude'a haber verin; tekrar denemeden önce bakılmalı.", v["mesaj"])
+        kaydet(d)
+        sys.exit(1)
+
+
+# ---------- gonderme (bilgisayarda) ----------
+def gonder(senaryo_yolu, stok):
+    with open(senaryo_yolu, encoding="utf-8") as f:
+        s = json.load(f)
+    kimlik = os.path.splitext(os.path.basename(senaryo_yolu))[0]
+    d = oku()
+    if kimlik in d["videolar"]:
+        sys.exit(f"{kimlik} zaten gonderilmis: {d['videolar'][kimlik]['durum']}")
+    temel = os.path.join(stok, os.path.splitext(s["cikti"])[0])
+    with open(temel + "_kapakli.mp4", "rb") as f:
+        video = f.read()
+    aciklama = s["aciklama"].strip()
+    if len(video) > 19_000_000 or len(aciklama) > 1024:
+        sys.exit("Video 19 MB'i ya da aciklama 1024 karakteri asiyor.")
+    from io import BytesIO
+    from PIL import Image
+    kucuk = BytesIO()
+    Image.open(temel + "_kapak.jpg").convert("RGB").resize((180, 320)).save(kucuk, "JPEG", quality=85)
+    m = telegram("sendVideo", {
+        "chat_id": os.environ["ONAY_CHAT_ID"].strip(), "caption": aciklama, "width": "1080", "height": "1920",
+        "supports_streaming": "true", "reply_markup": dugmeler(kimlik, "bekliyor")},
+        {"video": (kimlik + ".mp4", video, "video/mp4"), "thumbnail": ("kapak.jpg", kucuk.getvalue(), "image/jpeg")})
+    d["videolar"][kimlik] = {"durum": "bekliyor", "mesaj": m["message_id"], "dosya": m["video"]["file_id"],
+                             "dosya_ozet": ozet(video), "aciklama_ozet": ozet(m.get("caption", "").encode()),
+                             "gonderim": simdi().isoformat(timespec="seconds")}
+    kaydet(d)
+    yaz("Bunu paylaşayım mı?", m["message_id"])
+    ayni = ozet(telegram_indir(m["video"]["file_id"])) == ozet(video)
+    print(f"{kimlik} gonderildi. Aciklama ayni: {m.get('caption', '') == aciklama}, video ayni: {ayni}")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    komut = sys.argv[1] if len(sys.argv) > 1 else ""
+    if komut == "calis":
+        calis()
+    elif komut == "bak":
+        bak(oku())
+    elif komut == "gonder" and len(sys.argv) == 4:
+        gonder(sys.argv[2], sys.argv[3])
+    else:
+        sys.exit(__doc__)
