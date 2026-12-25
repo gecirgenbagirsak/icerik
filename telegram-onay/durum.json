@@ -2,14 +2,12 @@
  "offset": 100176921,
  "videolar": {
   "seri-emre-01": {
-   "durum": "onay",
+   "durum": "bekliyor",
    "mesaj": 2,
    "dosya": "BAACAgQAAxkDAAMCay7W_-9zCMBzX3VgUm8zKZlg3gsAAvIjAAJSCnhRlAcXn4O5D989BA",
    "dosya_ozet": "eaf165210d8547e11a12362f36edb8929507809cb81fb2ee55ca853f71494047",
    "aciklama_ozet": "c0ff0447cb0a03c39107622b3a9e402df6982e09d90efa7d48effeff6f0fb361",
-   "gonderim": "2026-12-25T23:50:09+03:00",
-   "onay": "2026-12-25T23:50:39+03:00",
-   "deneme": true
+   "gonderim": "2026-12-25T23:50:09+03:00"
   }
  }
 }
