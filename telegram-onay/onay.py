@@ -1,6 +1,7 @@
 """Telegram onayli paylasim: @anahtarteslimeticaret kalem adam serileri.
 
   gonder <senaryo.json>  (bilgisayarda) videoyu Paylas / Paylasma dugmeleriyle kullaniciya gonderir
+  yukle <stok> <senaryo...>  (bilgisayarda) videolari sormadan siraya koyar; calis gunde birini sorar
   bak                    yalnizca gelen cevaplari isler, hicbir sey paylasmaz
   calis                  cevaplari isler; YAYIN=acik ise zamani gelen ONAYLI videoyu paylasir
 
@@ -26,6 +27,8 @@ KLASOR = os.path.dirname(os.path.abspath(__file__))
 DURUM = os.path.join(KLASOR, "durum.json")
 KAYNAK_IG = "17841459038061731"      # @anahtarteslimeticaret
 TR = datetime.timezone(datetime.timedelta(hours=3))
+KUYRUK = os.path.join(KLASOR, "kuyruk.json")
+SORMA = (10, 18)                     # TR saati: yeni video bu aralikta sorulur
 YAYIN_SAATI = datetime.time(18, 30)
 YAYIN_BITIS = datetime.time(22, 0)
 EN_COK_DENEME = 3
@@ -349,6 +352,10 @@ def calis():
     if os.environ.get("YAYIN") == "acik":
         deneme_onaylarini_sifirla(d)
     bak(d)
+    if os.environ.get("YAYIN") == "acik":
+        sor(d, an)
+    elif os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        instagram_yetkisi()
     kimlik = siradaki(d, an)
     if not kimlik:
         print("Paylasilacak onayli video yok.")
@@ -373,14 +380,48 @@ def calis():
         sys.exit(1)
 
 
+# ---------- gunluk soru ----------
+def kuyruk_oku():
+    if not os.path.exists(KUYRUK):
+        return []
+    with open(KUYRUK, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def sor(d, an):
+    """Gunde en fazla bir yeni video sorar. Cevap ya da paylasim bekleyen video varken yenisini gondermez."""
+    v = d["videolar"]
+    if not (SORMA[0] <= an.hour < SORMA[1]):
+        return
+    if any(x["durum"] in ("bekliyor", "onay", "yayinlaniyor") for x in v.values()):
+        return
+    if any(x.get("gonderim", "")[:10] == an.date().isoformat() for x in v.values()):
+        return
+    k = next((k for k in kuyruk_oku() if k["kimlik"] not in v), None)
+    if not k:
+        print("Sirada yeni video yok.")
+        return
+    m = telegram("sendVideo", {"chat_id": os.environ["ONAY_CHAT_ID"].strip(), "video": k["dosya"], "caption": k["aciklama"],
+                               "supports_streaming": True, "reply_markup": dugmeler(k["kimlik"], "bekliyor")})
+    v[k["kimlik"]] = {"durum": "bekliyor", "mesaj": m["message_id"], "dosya": k["dosya"], "dosya_ozet": k["dosya_ozet"],
+                      "aciklama_ozet": ozet(m.get("caption", "").encode()), "gonderim": an.isoformat(timespec="seconds")}
+    kaydet(d)
+    print(f"  {k['kimlik']}: soruldu")
+    yaz("Bunu paylaşayım mı?", m["message_id"])
+
+
+def instagram_yetkisi():
+    s, tok = instagram()
+    b = s.istek("debug_token", tok, {"input_token": tok}).get("data", {})
+    ad = s.istek(KAYNAK_IG, tok, {"fields": "username"}).get("username")
+    print("Instagram:", ad, "| anahtar gecerli:", b.get("is_valid"), "| paylasim yetkisi:",
+          "instagram_content_publish" in b.get("scopes", []))
+
+
 # ---------- gonderme (bilgisayarda) ----------
-def gonder(senaryo_yolu, stok):
+def hazirla(senaryo_yolu, stok):
     with open(senaryo_yolu, encoding="utf-8") as f:
         s = json.load(f)
-    kimlik = os.path.splitext(os.path.basename(senaryo_yolu))[0]
-    d = oku()
-    if kimlik in d["videolar"]:
-        sys.exit(f"{kimlik} zaten gonderilmis: {d['videolar'][kimlik]['durum']}")
     temel = os.path.join(stok, os.path.splitext(s["cikti"])[0])
     with open(temel + "_kapakli.mp4", "rb") as f:
         video = f.read()
@@ -391,17 +432,47 @@ def gonder(senaryo_yolu, stok):
     from PIL import Image
     kucuk = BytesIO()
     Image.open(temel + "_kapak.jpg").convert("RGB").resize((180, 320)).save(kucuk, "JPEG", quality=85)
+    kimlik = os.path.splitext(os.path.basename(senaryo_yolu))[0]
+    return kimlik, video, aciklama, {"video": (kimlik + ".mp4", video, "video/mp4"),
+                                     "thumbnail": ("kapak.jpg", kucuk.getvalue(), "image/jpeg")}
+
+
+def gonder(senaryo_yolu, stok):
+    kimlik, video, aciklama, dosyalar = hazirla(senaryo_yolu, stok)
+    d = oku()
+    if kimlik in d["videolar"]:
+        sys.exit(f"{kimlik} zaten gonderilmis: {d['videolar'][kimlik]['durum']}")
     m = telegram("sendVideo", {
         "chat_id": os.environ["ONAY_CHAT_ID"].strip(), "caption": aciklama, "width": "1080", "height": "1920",
-        "supports_streaming": "true", "reply_markup": dugmeler(kimlik, "bekliyor")},
-        {"video": (kimlik + ".mp4", video, "video/mp4"), "thumbnail": ("kapak.jpg", kucuk.getvalue(), "image/jpeg")})
+        "supports_streaming": "true", "reply_markup": dugmeler(kimlik, "bekliyor")}, dosyalar)
     d["videolar"][kimlik] = {"durum": "bekliyor", "mesaj": m["message_id"], "dosya": m["video"]["file_id"],
                              "dosya_ozet": ozet(video), "aciklama_ozet": ozet(m.get("caption", "").encode()),
                              "gonderim": simdi().isoformat(timespec="seconds")}
     kaydet(d)
     yaz("Bunu paylaşayım mı?", m["message_id"])
-    ayni = ozet(telegram_indir(m["video"]["file_id"])) == ozet(video)
-    print(f"{kimlik} gonderildi. Aciklama ayni: {m.get('caption', '') == aciklama}, video ayni: {ayni}")
+    print(f"{kimlik} gonderildi. Aciklama ayni: {m.get('caption', '') == aciklama}, "
+          f"video ayni: {ozet(telegram_indir(m['video']['file_id'])) == ozet(video)}")
+
+
+def yukle(stok, senaryolar):
+    """Videoyu sessizce Telegram'a yukler, mesaji hemen siler; dosya numarasi siraya yazilir."""
+    d, q = oku(), kuyruk_oku()
+    sohbet = os.environ["ONAY_CHAT_ID"].strip()
+    for yol in senaryolar:
+        kimlik, video, aciklama, dosyalar = hazirla(yol, stok)
+        if kimlik in d["videolar"] or any(x["kimlik"] == kimlik for x in q):
+            print(f"{kimlik}: zaten var")
+            continue
+        m = telegram("sendVideo", {"chat_id": sohbet, "width": "1080", "height": "1920", "supports_streaming": "true",
+                                   "disable_notification": "true"}, dosyalar)
+        telegram("deleteMessage", {"chat_id": sohbet, "message_id": m["message_id"]})
+        no = m["video"]["file_id"]
+        if ozet(telegram_indir(no)) != ozet(video):
+            sys.exit(f"{kimlik}: Telegram'daki dosya farkli, siraya konmadi")
+        q.append({"kimlik": kimlik, "dosya": no, "dosya_ozet": ozet(video), "aciklama": aciklama})
+        with open(KUYRUK, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(q, f, ensure_ascii=False, indent=1)
+        print(f"{kimlik}: siraya kondu, dosya ayni")
 
 
 if __name__ == "__main__":
@@ -413,5 +484,7 @@ if __name__ == "__main__":
         bak(oku())
     elif komut == "gonder" and len(sys.argv) == 4:
         gonder(sys.argv[2], sys.argv[3])
+    elif komut == "yukle" and len(sys.argv) > 3:
+        yukle(sys.argv[2], sys.argv[3:])
     else:
         sys.exit(__doc__)
