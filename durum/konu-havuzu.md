@@ -68,3 +68,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-24) K: Kahveden sonra tuvalete koşuyorum: sabah rutini, mide-bağırsak refleksi, 4 temel bilgi (BİLGİ §0-2, genel bilgi)
 - ✅ (2026-12-24) R: Karnın şiş, tuvalet de seyrek mi? Bağırsak ritmi, bekleyen içerik ve gaz (BİLGİ §1/§4, genel bilgi)
 - ✅ (2026-12-25) K: Birkaç lokmada doluyorum: mide, doluluk hissi, yutulan hava ve günün temposu, 4 temel bilgi (genel bilgi)
+- ✅ (2026-12-25) R: Sen uyurken bağırsağın da uyuyor mu? Gece-gündüz bağırsak ritmi ve uyku düzeni (genel bilgi)
