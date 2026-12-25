@@ -149,9 +149,10 @@ def karar_ver(d, kimlik, evet):
     v = d["videolar"].get(kimlik)
     if not v:
         return
-    if v["durum"] in ("yayinda", "yayinlaniyor", "hata"):
+    if v["durum"] in ("yayinda", "yayinlaniyor", "hata", "kaldirildi"):
         yaz({"yayinda": "Bu video zaten paylaşıldı.", "yayinlaniyor": "Bu videonun paylaşımı başladı, durduramıyorum.",
-             "hata": "Bu video hata verdiği için bekletiliyor."}[v["durum"]], v["mesaj"])
+             "hata": "Bu video hata verdiği için bekletiliyor.",
+             "kaldirildi": "Bu video sıradan çıkarıldı, paylaşılmayacak."}[v["durum"]], v["mesaj"])
         return
     yeni = "onay" if evet else "ret"
     if v["durum"] == yeni:
