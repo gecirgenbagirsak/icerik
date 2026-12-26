@@ -435,7 +435,8 @@ def sor(d, an):
 
 def hemen_sor(d, an):
     q = {k["kimlik"]: k for k in kuyruk_oku()}
-    for kimlik in HEMEN:
+    # "hemen": kullanici telefondan istedi, siradaki gunluk soruyu beklemez
+    for kimlik in (*HEMEN, *(k for k in q if q[k].get("hemen") and k not in HEMEN)):
         if kimlik in q and kimlik not in d["videolar"]:
             soru_gonder(d, q[kimlik], an)
     if URETIM_DENEMESI in d["videolar"] and "uretim" not in d:

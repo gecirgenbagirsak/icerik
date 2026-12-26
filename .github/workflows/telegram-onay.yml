@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "4-59/10 * * * *"    # 10 dakikada bir; paylasma karari betikte
   workflow_dispatch:
+  push:                           # siraya yeni video girince beklemeden calisir
+    branches: [main]
+    paths: ["telegram-onay/kuyruk.json"]
 
 permissions:
   contents: write
