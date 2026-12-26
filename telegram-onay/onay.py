@@ -32,6 +32,8 @@ SORMA = (10, 18)                     # TR saati: yeni video bu aralikta sorulur
 YAYIN_SAATI = datetime.time(18, 30)
 YAYIN_BITIS = datetime.time(22, 0)
 EN_COK_DENEME = 3
+HEMEN = ("emre-hikaye-01", "emre-hikaye-02", "hata-01")   # kullanici 26.12'de hemen gormek istedi: saat ve sira beklemeden sorulur
+URETIM_DENEMESI = "hata-01"            # buluttan uretilen ilk video; altinda gunluk uretimi baslatma sorusu cikar
 EVET = {"evet", "evet paylaş", "evet paylaşabilirsin", "paylaş", "paylas", "evet paylas", "onay", "onaylıyorum", "onayla"}
 HAYIR = {"hayır", "hayir", "hayır paylaşma", "paylaşma", "paylasma", "hayir paylasma", "vazgeç", "vazgec", "iptal"}
 
@@ -189,6 +191,29 @@ def karar_ver(d, kimlik, evet):
         yaz("Onayınızı aldım. Sırası gelince akşam 18.30 civarında paylaşılacak. O zamana kadar vazgeçebilirsiniz.", v["mesaj"])
 
 
+def uretim_dugmeleri(acik):
+    ac = {"text": "✅ Beğendim, her gün üret", "callback_data": "u:ac"}
+    kapat = {"text": "⏸ Üretimi durdur" if acik else "❌ Şimdilik başlatma", "callback_data": "u:kapat"}
+    return {"inline_keyboard": [[kapat]] if acik else [[ac], [kapat]]}
+
+
+def uretim_karari(d, ac, mesaj):
+    """Gunluk uretim izni. Bulut gorevi her calismada durum.json'daki "uretim" alanina bakar. Paylasim onayindan ayridir."""
+    yeni = "acik" if ac else "kapali"
+    if d.get("uretim") == yeni:
+        return
+    d["uretim"] = yeni
+    kaydet(d)
+    print("  gunluk uretim:", yeni)
+    try:
+        telegram("editMessageReplyMarkup", {"chat_id": os.environ["ONAY_CHAT_ID"].strip(), "message_id": mesaj,
+                                            "reply_markup": uretim_dugmeleri(ac)})
+    except TelegramHatasi as e:
+        print("  dugme guncellenemedi:", e)
+    yaz("Günlük üretim başladı. Her yeni video yine burada size sorulacak, siz \"Paylaş\" demeden yayınlanmaz."
+        if ac else "Tamam, günlük üretim kapalı. İstediğinizde üstteki düğmeyle başlatabilirsiniz.", mesaj)
+
+
 def guncelleme_isle(d, g):
     sahip = os.environ["ONAY_CHAT_ID"].strip()
     if "callback_query" in g:
@@ -203,6 +228,8 @@ def guncelleme_isle(d, g):
         islem, _, kimlik = c.get("data", "").partition(":")
         if islem in ("e", "h"):
             karar_ver(d, kimlik, islem == "e")
+        elif islem == "u" and kimlik in ("ac", "kapat"):
+            uretim_karari(d, kimlik == "ac", c["message"].get("message_id"))
         return
     m = g.get("message")
     if not m:
@@ -354,6 +381,7 @@ def calis():
         deneme_onaylarini_sifirla(d)
     bak(d)
     if os.environ.get("YAYIN") == "acik":
+        hemen_sor(d, an)
         sor(d, an)
     elif os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
         instagram_yetkisi()
@@ -402,6 +430,26 @@ def sor(d, an):
     if not k:
         print("Sirada yeni video yok.")
         return
+    soru_gonder(d, k, an)
+
+
+def hemen_sor(d, an):
+    q = {k["kimlik"]: k for k in kuyruk_oku()}
+    for kimlik in HEMEN:
+        if kimlik in q and kimlik not in d["videolar"]:
+            soru_gonder(d, q[kimlik], an)
+    if URETIM_DENEMESI in d["videolar"] and "uretim" not in d:
+        d["uretim"] = "soruldu"
+        kaydet(d)
+        telegram("sendMessage", {"chat_id": os.environ["ONAY_CHAT_ID"].strip(), "reply_markup": uretim_dugmeleri(False),
+                                 "reply_parameters": {"message_id": d["videolar"][URETIM_DENEMESI]["mesaj"], "allow_sending_without_reply": True},
+                                 "text": "Bu videoyu bulut kendi başına üretti: senaryo, çizim, ses ve kapak.\n\n"
+                                         "Beğendiyseniz her gün böyle bir video üretmeye başlayayım mı?\n\n"
+                                         "Bu düğme yalnızca üretimi başlatır. Videoyu paylaşmak için videonun altındaki Paylaş düğmesine basın."})
+
+
+def soru_gonder(d, k, an):
+    v = d["videolar"]
     m = telegram("sendVideo", {"chat_id": os.environ["ONAY_CHAT_ID"].strip(), "video": k["dosya"], "caption": k["aciklama"],
                                "supports_streaming": True, "reply_markup": dugmeler(k["kimlik"], "bekliyor")})
     v[k["kimlik"]] = {"durum": "bekliyor", "mesaj": m["message_id"], "dosya": k["dosya"], "dosya_ozet": k["dosya_ozet"],
