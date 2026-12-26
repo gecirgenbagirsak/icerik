@@ -1,0 +1,46 @@
+name: Telegram sirasina ekle
+
+# Bulut oturumlari main'e yazamaz: claude/sira-<bolum> dalina tek kayit gonderir, burada siraya katilir.
+# Yalnizca siraya koyar. Paylasim, kullanici Telegram'da onaylarsa telegram-onay is akisinda olur.
+on:
+  push:
+    branches: ["claude/sira-*"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: telegram-sira
+  cancel-in-progress: false
+
+jobs:
+  ekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DAL: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Kaydi siraya kat
+        run: |
+          set -eu
+          git config user.name "telegram-onay-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch -q origin "$DAL"
+          git show "FETCH_HEAD:telegram-onay/gelen/${DAL#claude/sira-}.json" > /tmp/kayit.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 telegram-onay/sira_ekle.py /tmp/kayit.json "${DAL#claude/sira-}"
+            git add telegram-onay/kuyruk.json
+            git diff --cached --quiet && break
+            git commit -q -m "telegram onay: yeni video sirada"
+            git push -q origin HEAD:main && break
+            [ "$i" = 5 ] && exit 1
+            sleep 5
+          done
+          gh workflow run telegram-onay.yml -R "$GITHUB_REPOSITORY" --ref main
+          git push -q origin --delete "$DAL"
