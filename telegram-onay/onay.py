@@ -3,10 +3,12 @@
   gonder <senaryo.json>  (bilgisayarda) videoyu Paylas / Paylasma dugmeleriyle kullaniciya gonderir
   yukle <stok> <senaryo...>  (bilgisayarda) videolari sormadan siraya koyar; calis gunde birini sorar
   bak                    yalnizca gelen cevaplari isler, hicbir sey paylasmaz
-  calis                  cevaplari isler; YAYIN=acik ise zamani gelen ONAYLI videoyu paylasir
+  calis                  cevaplari isler; YAYIN=acik ise ONAYLI videoyu hemen paylasir
+  dinle                  calis'i tekrarlar: cevap bekleyen video varken DINLE_DK dakika boyunca Telegram'i dinler
 
 Kurallar: onaysiz video paylasilmaz. Yalnizca ONAY_CHAT_ID'den gelen cevap gecerlidir.
-18:30'dan sonra gelen onay ertesi gune kalir, gunde en fazla 1 paylasim.
+Onaylanan video HEMEN paylasilir; saat ve gunluk sayi siniri yok (kullanici karari, 2026-12-26).
+12:00-12:32 ve 20:00-20:32 arasinda beklenir: o sirada diger hesabin bulut paylasimi ayni depoya yaziyor.
 Yalnizca @anahtarteslimeticaret'e paylasir; @gidersizeticaret ve YouTube'a mevcut senkronlar tasir.
 
 Depo HERKESE ACIK: gunluge kisi no, mesaj metni, dosya adresi yazma. Aciklama durum.json'a onaydan sonra girer.
@@ -19,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 import uuid
@@ -29,8 +32,6 @@ KAYNAK_IG = "17841459038061731"      # @anahtarteslimeticaret
 TR = datetime.timezone(datetime.timedelta(hours=3))
 KUYRUK = os.path.join(KLASOR, "kuyruk.json")
 SORMA = (10, 18)                     # TR saati: yeni video bu aralikta sorulur
-YAYIN_SAATI = datetime.time(18, 30)
-YAYIN_BITIS = datetime.time(22, 0)
 EN_COK_DENEME = 3
 HEMEN = ("emre-hikaye-01", "emre-hikaye-02", "hata-01")   # kullanici 26.12'de hemen gormek istedi: saat ve sira beklemeden sorulur
 URETIM_DENEMESI = "hata-01"            # buluttan uretilen ilk video; altinda gunluk uretimi baslatma sorusu cikar
@@ -188,7 +189,7 @@ def karar_ver(d, kimlik, evet):
     elif os.environ.get("YAYIN") != "acik":
         yaz("Onayınızı aldım. Şu an deneme aşamasındayız, paylaşım kapalı; hiçbir şey yayınlanmayacak.", v["mesaj"])
     else:
-        yaz("Onayınızı aldım. Sırası gelince akşam 18.30 civarında paylaşılacak. O zamana kadar vazgeçebilirsiniz.", v["mesaj"])
+        yaz("Onayınızı aldım, şimdi paylaşıyorum." if not mola(simdi()) else "Onayınızı aldım, birazdan paylaşıyorum.", v["mesaj"])
 
 
 def uretim_dugmeleri(acik):
@@ -281,21 +282,14 @@ def ozet(veri):
     return hashlib.sha256(veri).hexdigest()
 
 
-def siradaki(d, an):
+def siradaki(d):
     """Paylasilacak videonun kimligi ya da None."""
     v = d["videolar"]
     for k, x in v.items():
         if x["durum"] == "yayinlaniyor":
             return k                                 # yarim kalan once tamamlanir
-    if not (YAYIN_SAATI <= an.time() < YAYIN_BITIS):
-        return None
-    if any(x.get("yayin", "")[:10] == an.date().isoformat() for x in v.values()):
-        return None
-    sinir = datetime.datetime.combine(an.date(), YAYIN_SAATI, TR)
-    for k, x in v.items():                           # gonderim sirasi = seri sirasi
-        if x["durum"] == "onay" and datetime.datetime.fromisoformat(x["onay"]) < sinir:
-            return k
-    return None
+    onayli = [k for k, x in v.items() if x["durum"] == "onay"]
+    return min(onayli, key=lambda k: v[k]["onay"], default=None)   # once onaylanan once cikar
 
 
 def instagram():
@@ -368,12 +362,16 @@ def deneme_onaylarini_sifirla(d):
         yaz("Paylaşım artık açık. Önceki cevabınız denemeydi, onu saymadım. Bunu gerçekten paylaşayım mı?", v["mesaj"])
 
 
+def mola(an):
+    return an.hour in (12, 20) and an.minute < 32
+
+
 def calis():
     if not os.environ.get("TELEGRAM_ONAY_TOKEN", "").strip() or not os.environ.get("ONAY_CHAT_ID", "").strip():
         print("Bot anahtari henuz eklenmemis; bir sey yapilmadi.")
         return
     an = simdi()
-    if an.hour in (12, 20) and an.minute < 32:
+    if mola(an):
         print("Bulut paylasim araligi; beklendi.")
         return
     d = oku()
@@ -385,7 +383,7 @@ def calis():
         sor(d, an)
     elif os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
         instagram_yetkisi()
-    kimlik = siradaki(d, an)
+    kimlik = siradaki(d)
     if not kimlik:
         print("Paylasilacak onayli video yok.")
         return
@@ -406,6 +404,43 @@ def calis():
             v["durum"] = "hata"
             yaz("Bu videoyu paylaşamadım, bekletiyorum. Claude'a haber verin; tekrar denemeden önce bakılmalı.", v["mesaj"])
         kaydet(d)
+        sys.exit(1)
+
+
+def dinle():
+    """GitHub zamanlayicisi saatlerce gecikiyor; cevap beklerken acik kalip dugmeye basilinca hemen davranir."""
+    bitis, kendisi, hatali = time.time() + 60 * float(os.environ.get("DINLE_DK", "0")), ozet(open(__file__, "rb").read()), False
+    ag_hatasi = 0
+    while True:
+        try:
+            try:
+                calis()
+                bekle = 0
+            except SystemExit:                       # paylasim hatasi: sayildi, 3. denemede video bekletilir
+                hatali, bekle = True, 300
+            d = oku()
+            acik = any(x["durum"] in ("bekliyor", "onay", "yayinlaniyor") for x in d["videolar"].values()) or d.get("uretim") == "soruldu"
+            if not acik or os.environ.get("YAYIN") != "acik" or time.time() + bekle > bitis:
+                break
+            if mola(simdi()):
+                bekle = 60
+            if bekle:
+                time.sleep(bekle)
+            else:                                    # cevap gelene kadar bekler; isleme calis() -> bak() yapar
+                telegram("getUpdates", {"offset": d["offset"], "timeout": 50, "allowed_updates": ["message", "callback_query"]})
+            ag_hatasi = 0
+        except (OSError, TelegramHatasi) as e:
+            ag_hatasi += 1
+            print("  baglanti hatasi:", type(e).__name__)
+            if ag_hatasi >= 10:
+                raise
+            time.sleep(30)
+        if os.environ.get("GIT_KAYDET") == "1":      # siraya yeni video girmis ya da kod degismis olabilir
+            subprocess.run(["git", "-C", KLASOR, "pull", "-q", "--rebase"], check=True)
+            if ozet(open(__file__, "rb").read()) != kendisi:
+                print("Kod guncellendi; yeni calisma devralacak.")
+                break
+    if hatali:
         sys.exit(1)
 
 
@@ -530,6 +565,8 @@ if __name__ == "__main__":
     komut = sys.argv[1] if len(sys.argv) > 1 else ""
     if komut == "calis":
         calis()
+    elif komut == "dinle":
+        dinle()
     elif komut == "bak":
         bak(oku())
     elif komut == "gonder" and len(sys.argv) == 4:

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:                           # siraya yeni video girince beklemeden calisir
     branches: [main]
-    paths: ["telegram-onay/kuyruk.json"]
+    paths: ["telegram-onay/kuyruk.json", "telegram-onay/onay.py", ".github/workflows/telegram-onay.yml"]
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   onay:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +31,8 @@ jobs:
           IG_TOKENS: ${{ secrets.IG_TOKENS }}
           YAYIN: ${{ vars.TELEGRAM_YAYIN }}    # "acik" degilse hicbir sey paylasilmaz
           GIT_KAYDET: "1"
+          DINLE_DK: "320"                  # cevap bekleyen video varken acik kalir
         run: |
           git config user.name "telegram-onay-bot"
           git config user.email "actions@users.noreply.github.com"
-          python -u telegram-onay/onay.py calis
+          python -u telegram-onay/onay.py dinle
