@@ -70,3 +70,5 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-25) K: Birkaç lokmada doluyorum: mide, doluluk hissi, yutulan hava ve günün temposu, 4 temel bilgi (genel bilgi)
 - ✅ (2026-12-25) R: Sen uyurken bağırsağın da uyuyor mu? Gece-gündüz bağırsak ritmi ve uyku düzeni (genel bilgi)
 - ✅ (2026-12-26) K: Tuvalet sıklığım normal mi? Bağırsak ritmi, yemek sonrası ve sabah refleksi, 4 temel bilgi (BİLGİ §1-2, genel bilgi)
+
+- ✅ (2026-12-26) R: Büyük sofradan sonra karnın ağırlaşıyor mu? Mide boşalması, yağlı yemek ve yutulan hava (BİLGİ §4-5, genel bilgi)

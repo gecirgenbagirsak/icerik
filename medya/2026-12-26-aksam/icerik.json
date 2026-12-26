@@ -1,0 +1,37 @@
+{
+ "hesap": "gecirgenbagirsak",
+ "reel": {
+  "sahneler": [
+   {"video": "m:2849770", "x": 0.5, "baslik": "Büyük sofradan sonra karnın ağırlaşıyor mu?",
+    "ses": "Büyük bir sofradan sonra karnın ağırlaşıyor mu?",
+    "sahne": "kalabalık aile sofrası, yemek yiyen insanlar",
+    "goruntu": "geniş aile masa başında yemek yiyor, masada çeşitli yemekler var"},
+   {"video": "m:3202153", "x": 0.5,
+    "ses": "Mide, yediklerini önce biriktirir, sonra yavaş yavaş bağırsağa gönderir.",
+    "sahne": "yemeklerle dolu sofra",
+    "goruntu": "masada tabaklar ve yemekler, kamera masanın üzerinde yavaşça ilerliyor"},
+   {"video": "m:11287854", "x": 0.5,
+    "ses": "Öğün büyüdükçe midenin dolması ve boşalması daha uzun sürebilir.",
+    "sahne": "çok çeşit yemekle dolu masa",
+    "goruntu": "tahta masa üzerinde salata ve meze tabakları, bol çeşit yemek"},
+   {"video": "m:10495518", "x": 0.5,
+    "ses": "Yağlı ve ağır yemekler de mideden çıkışı yavaşlatabilir.",
+    "sahne": "yağlı, ağır yemek tabakları",
+    "goruntu": "restoran masasında soslu, kremalı makarna ve et yemekleri"},
+   {"video": "m:6108223", "x": 0.5,
+    "ses": "Yemek yavaş ilerlerken doluluk ve ağırlık hissi olabilir.",
+    "sahne": "kanepede elini karnına koymuş, ağırlık hisseden kadın",
+    "goruntu": "kadın kanepeye yaslanmış, eliyle karnını tutuyor, rahatsız görünüyor"},
+   {"video": "m:6290733", "x": 0.5,
+    "ses": "Hızlı yemek ve konuşurken yutulan hava da bu hissi artırabilir.",
+    "sahne": "aceleyle yemek yiyen kişi",
+    "goruntu": "kadın bilgisayar başında aceleyle bir şeyler yiyor"},
+   {"video": "m:3497589", "x": 0.5,
+    "sahne": "telefonundan mesaj yazan kişi",
+    "goruntu": "kadın kanepede oturmuş, telefonuna bakıp mesaj yazıyor",
+    "kapanis": {"ust": "Sen de yaşıyorsan", "ana": "Bize DM'den yaz"},
+    "ses": "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."}
+  ],
+  "aciklama": "Büyük bir sofradan sonra karnın ağırlaşıyor mu? 🍽️\n\nMide yediklerini önce biriktirir, sonra yavaş yavaş bağırsağa gönderir. Öğün büyüdükçe ve yemek yağlı, ağır oldukça bu süreç uzayabilir; doluluk ve ağırlık hissi olabilir. Hızlı yemek ve konuşurken yutulan hava da bu hissi artırabilir.\n\n💬 Sen de bu şikâyetleri yaşıyorsan detaylı bilgi için bize DM'den yaz.\n📩 Instagram: @gecirgenbagirsak\nℹ️ Genel bilgilendirme amaçlıdır.\n\n#bağırsak #sindirim #sindirimsistemi #şişkinlik #kabızlık #sağlıkokuryazarlığı #bilgilendirme #kadınsağlığı"
+ }
+}
