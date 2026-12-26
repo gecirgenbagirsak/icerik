@@ -24,6 +24,14 @@
    "dosya_ozet": "60b8ad7613033e9d7fe89e5d91f6d9730f89b3c6ec031c00baea62726ff4dc42",
    "aciklama_ozet": "8a1e072a9f4bc2be4bf76e3d2fb85b54e5039c8603fcfd04ea69d325f622e9a4",
    "gonderim": "2026-12-26T03:16:08+03:00"
+  },
+  "hata-01": {
+   "durum": "bekliyor",
+   "mesaj": 29,
+   "dosya": "BAACAgQAAxkDAAMcay8NJQ1fCtHLdUn1zwQS3DIKMTQAAhQvAAK4UHlR5UlUKevtumI9BA",
+   "dosya_ozet": "4db76d378114a4ed100b01f32db2ba0779f2b7581e953a7c43b533b4813fc29c",
+   "aciklama_ozet": "64915a6fbcc864e34cbb277ae576734999b208575067d4200ed1098564824282",
+   "gonderim": "2026-12-26T03:46:19+03:00"
   }
  }
 }
