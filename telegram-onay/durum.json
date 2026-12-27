@@ -1,5 +1,5 @@
 {
- "offset": 100176923,
+ "offset": 100176924,
  "videolar": {
   "seri-emre-01": {
    "durum": "kaldirildi",
@@ -10,12 +10,15 @@
    "gonderim": "2026-12-25T23:50:09+03:00"
   },
   "emre-hikaye-01": {
-   "durum": "bekliyor",
+   "durum": "onay",
    "mesaj": 24,
    "dosya": "BAACAgQAAxkDAAMWay8HH41LsTXVueiio2z2iDe1hMMAAhEvAAK4UHlRFvGmAAFcBDviPQQ",
    "dosya_ozet": "60f946a59e4de27cf63f8e1d044d4ea1cc30ab0c522e0f9beeafa33711324fd5",
    "aciklama_ozet": "9b9dac5f310b9ea7bb2584a8b36531a1bc85e72012a47d2ba1629f270c99d047",
-   "gonderim": "2026-12-26T03:16:08+03:00"
+   "gonderim": "2026-12-26T03:16:08+03:00",
+   "aciklama": "En çok satan ürün, neden en zor satılan ürün? 🤔\n\nEmre haftalarca en çok satan ürünü aradı. Sonra stok, boş vitrin, fiyat savaşı ve reklam geldi. Her adımda başka bir duvara çarptı.\n\nSen bunların hangisini yaşadın? Yorumlara yaz.\n\nSen de bu yolun başındaysan, detaylı bilgi için bize DM'den yaz.\n\nEmre'nin Hikâyesi 1/2\n\n#eticaret #kendiişinikur #onlinesatış #girişimcilik #emreninhikayesi",
+   "onay": "2026-12-27T18:31:07+03:00",
+   "deneme": false
   },
   "emre-hikaye-02": {
    "durum": "bekliyor",
