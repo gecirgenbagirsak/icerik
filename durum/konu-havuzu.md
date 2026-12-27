@@ -72,3 +72,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-26) K: Tuvalet sıklığım normal mi? Bağırsak ritmi, yemek sonrası ve sabah refleksi, 4 temel bilgi (BİLGİ §1-2, genel bilgi)
 
 - ✅ (2026-12-26) R: Büyük sofradan sonra karnın ağırlaşıyor mu? Mide boşalması, yağlı yemek ve yutulan hava (BİLGİ §4-5, genel bilgi)
+- ✅ (2026-12-27) K: Tuvaleti erteleyince ne olur? Bağırsak sinyali, bekleyen içerik ve günün temposu, 4 temel bilgi (BİLGİ §1, genel bilgi)
