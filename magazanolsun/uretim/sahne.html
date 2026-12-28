@@ -1,0 +1,95 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:400;src:url(../../motor/fonts/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(../../motor/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(../../motor/fonts/Poppins-Black.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#0b0c22;font-family:P;color:#fff;position:relative}
+#f{position:absolute;left:0;width:1080px;object-fit:cover;object-position:50% 50%}
+#g{position:absolute;left:0;bottom:0;width:1080px;height:1100px;background:linear-gradient(transparent,rgba(8,8,26,.82) 62%,rgba(8,8,26,.94))}
+#p{position:absolute;left:0;top:0;width:1080px;height:760px;overflow:hidden;background:radial-gradient(700px 480px at 72% 45%,#2b1440 0,#12122f 55%,#0b0c22 100%);border-bottom:3px solid rgba(226,30,99,.55)}
+#c{position:absolute;inset:0}
+.a{position:absolute}
+.k{background:#1a1b40;border:2px solid #34366b;border-radius:26px}
+.n{width:84px;height:84px;border-radius:50%;background:#e21e63;font-weight:900;font-size:48px;line-height:84px;text-align:center}
+.h{font-weight:600;font-size:46px;white-space:nowrap}
+.cap{position:absolute;left:90px;width:900px;text-align:center;font-weight:600;font-size:62px;line-height:1.2;text-shadow:0 3px 16px rgba(0,0,0,.75)}
+.b1{font-weight:600;font-size:70px;line-height:1.1}.b2{font-weight:900;font-size:122px;line-height:1.08;color:#fab33f;letter-spacing:-2px}
+.big{position:absolute;left:90px;width:860px;text-shadow:0 5px 24px rgba(0,0,0,.65)}
+#w{position:absolute;inset:0;background:#fff}
+</style><body><img id=f><div id=g></div><div id=p></div><div id=c></div><div id=w></div><script>
+let Z,LOGO,LOGOB;const clamp=x=>Math.max(0,Math.min(1,x)),E=(t,a,d=.35)=>{const x=clamp((t-a)/d);return 1-(1-x)**3},
+B=(t,a,d=.4)=>{const x=clamp((t-a)/d);return x<=0?0:x>=1?1:1+2.2*(x-1)**3+1.2*(x-1)**2};
+const norm=s=>s.toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9]/g,'');
+const W=(s,w,n=0)=>{const l=Z.kelime[s].filter(x=>norm(x[2]).startsWith(w));if(!l[n])throw Error(s+' '+w);return l[n][0]};
+const at=(x,y,html,{o=1,s=1,w='',cls='',st=''}={})=>`<div class="a ${cls}" style="left:${x}px;top:${y}px;${w?`width:${w}px;`:''}opacity:${o};transform:scale(${s});${st}">${html}</div>`;
+const pop=(t,a,x,y,html,o={})=>t<a?'':at(x,y,html,{...o,o:E(t,a,.18),s:B(t,a)});
+const I={
+ box:(c='#c98b4e')=>`<svg width=120 height=104 viewBox="0 0 120 104"><rect x=2 y=2 width=116 height=100 rx=8 fill="${c}"/><rect x=2 y=2 width=116 height=26 rx=8 fill="#e0a869"/><rect x=48 y=2 width=24 height=44 fill="#f3d3a6"/></svg>`,
+ lock:(c='#e21e63',s=92,open=0)=>`<svg width=${s} height=${s} viewBox="0 0 92 92"><path d="M26 42V28a20 20 0 0 1 40 0v14" fill=none stroke="${c}" stroke-width=9 stroke-linecap=round transform="rotate(${open*-28} 66 42)"/><rect x=14 y=40 width=64 height=46 rx=10 fill="${c}"/><circle cx=46 cy=62 r=7 fill="#12122f"/></svg>`,
+ key:`<svg width=110 height=56 viewBox="0 0 110 56"><g fill=none stroke="#fab33f" stroke-width=9><circle cx=27 cy=28 r=19 /><path d="M46 28H102M84 28V46M99 28V42" stroke-linecap=round /></g></svg>`,
+ ok:(s=70)=>`<svg width=${s} height=${s} viewBox="0 0 70 70"><circle cx=35 cy=35 r=33 fill="#2fd07f"/><path d="M20 36l11 11 20-23" fill=none stroke="#0b0c22" stroke-width=8 stroke-linecap=round stroke-linejoin=round /></svg>`,
+ no:(s=70)=>`<svg width=${s} height=${s} viewBox="0 0 70 70"><circle cx=35 cy=35 r=33 fill="#e21e63"/><path d="M23 23l24 24M47 23L23 47" stroke="#fff" stroke-width=8 stroke-linecap=round /></svg>`,
+ man:(c='#8f92c9',s=96)=>`<svg width=${s} height=${s} viewBox="0 0 96 96"><circle cx=48 cy=30 r=20 fill="${c}"/><path d="M10 90c2-28 18-36 38-36s36 8 38 36z" fill="${c}"/></svg>`,
+ shop:(s=110)=>`<svg width=${s} height=${s} viewBox="0 0 110 110"><rect x=14 y=46 width=82 height=54 rx=6 fill="#fff"/><path d="M8 46L18 12h74l10 34z" fill="#e21e63"/><path d="M32 12h16l-4 34H26zM64 12h16l6 34H68z" fill="#fff" opacity=.85 /><rect x=62 y=62 width=22 height=38 fill="#34366b"/><rect x=26 y=62 width=26 height=20 fill="#fab33f"/></svg>`,
+ truck:(s=130)=>`<svg width=${s} height=${s*.7} viewBox="0 0 130 91"><rect x=4 y=12 width=74 height=54 rx=6 fill="#fab33f"/><path d="M80 28h24l20 20v18H80z" fill="#fff"/><circle cx=32 cy=70 r=13 fill="#12122f" stroke="#8f92c9" stroke-width=6 /><circle cx=100 cy=70 r=13 fill="#12122f" stroke="#8f92c9" stroke-width=6 /></svg>`,
+ mark:f=>`<svg width=130 height=160 viewBox="0 0 130 160"><path d="M18 10h94v138L65 112 18 148z" fill="${f?'#fab33f':'none'}" stroke="#fab33f" stroke-width=11 stroke-linejoin=round /></svg>`,
+ plane:`<svg width=150 height=150 viewBox="0 0 150 150"><circle cx=75 cy=75 r=72 fill="#e21e63"/><path d="M112 40L34 70l30 11 11 31z" fill="#fff"/></svg>`,
+ bell:`<svg width=70 height=76 viewBox="0 0 70 76"><path d="M35 6c-14 0-22 10-22 24 0 18-8 22-8 28h60c0-6-8-10-8-28C57 16 49 6 35 6z" fill="#fab33f"/><circle cx=35 cy=66 r=8 fill="#fab33f"/></svg>`};
+const head=(t,a,n,txt)=>pop(t,a,70,190,n,{cls:'n'})+(t<a+.15?'':at(178,199,txt,{cls:'h',o:E(t,a+.15)}));
+const type=(s,t,a,d)=>s.slice(0,Math.round(s.length*clamp((t-a)/d)));
+let PAN=[],BIG=[],CLIP=[],END;
+function kur(z,logo,logob){Z=z;LOGO=logo;LOGOB=logob;const s=i=>Z.kelime[i][0][0],e=i=>Z.kelime[i].at(-1)[1];END=e(8)+1.5;
+ CLIP=[['3892594',0,50],['8318397',s(2)-.08,60],['9414927',s(3)-.08,35],['11034177',s(4)-.05,62],['7400800',s(5)-.08,45],['2467789',s(6)-.04,100],['4269722',s(7)-.1,55],['11418842',s(8)-.12,40]];
+ // paneller: [başla, bitir, çizim]
+ PAN=[
+ [W(0,'ama')-.25,s(1)-.15,t=>{const a=W(0,'ama');let h='';h+=pop(t,a,70,215,`<div class=k style="width:940px;height:118px;border-color:#e21e63;padding:26px 40px;font-size:44px;font-weight:600">${type('e-ticarete nereden başlanır?',t,a+.1,1.1)}<span style="color:#e21e63">|</span></div>`);
+  [['ne satacağım?',90,390],['ne kadar para?',500,390],['kargo nasıl?',170,520],['bana göre mi?',575,520]].forEach((q,i)=>h+=pop(t,a+.55+i*.24,q[1],q[2],`<div style="background:#fff;color:#12122f;border-radius:60px;padding:18px 38px;font-weight:600;font-size:42px;white-space:nowrap">${q[0]}</div>`));return h}],
+ [W(1,'üçünü')-.3,s(2)-.02,t=>{const a=W(1,'üçünü');let h='';for(let i=0;i<3;i++)h+=pop(t,a-.05+i*.16,110+i*300,195,`<div class=k style="width:260px;height:230px;text-align:center;padding-top:22px"><div style="font-weight:900;font-size:84px;line-height:1">${i+1}</div>${I.lock('#e21e63',84)}</div>`);
+  const b=W(1,'yolu')-.1,x=E(t,b,1.3);h+=at(110,610,'',{o:E(t,a+.3),st:'width:860px;height:16px;border-radius:9px;background:#34366b'})+at(110,610,'',{st:`width:${860*x}px;height:16px;border-radius:9px;background:#fab33f`,o:t>b?1:0});
+  h+=at(110,645,'şimdi',{o:E(t,a+.3),st:'font-size:34px;color:#b9bbe6'})+at(740,645,'videonun sonu',{o:E(t,a+.3),st:'font-size:34px;color:#b9bbe6;width:232px;text-align:right;white-space:nowrap'});
+  h+=pop(t,W(1,'videonun')-.1,790,470,`<div class=k style="border-color:#fab33f;padding:22px 34px 14px">${I.key}</div>`);return h}],
+ [s(2)-.02,s(3)-.2,t=>{const a=s(2);let h=head(t,a,1,'Stok korkusu');const p=[[0,0],[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[.5,2],[1.5,2]];const b=s(2)+.35;
+  p.forEach((q,i)=>{const c=b+i*.3;if(t>c){const y=E(t,c,.22);h+=at(80+q[0]*126,575-q[1]*108-(1-y)*160,I.box(),{o:y})}});
+  h+=at(70,682,'',{st:'width:520px;height:8px;background:#34366b;border-radius:4px',o:E(t,b-.2)});
+  h+=pop(t,W(2,'satılmaz')-.1,660,310,`<div class=k style="width:340px;padding:20px 0;text-align:center"><div style="font-size:34px;color:#b9bbe6">satılan</div><div style="font-weight:900;font-size:92px;line-height:1;color:#ff4d86">0</div></div>`);
+  h+=pop(t,W(2,'paran')-.05,660,515,`<div class=k style="width:340px;height:168px;display:flex;align-items:center;justify-content:center;gap:26px;border-color:#e21e63"><span style="font-weight:600;font-size:46px">paran</span>${I.lock('#e21e63',92)}</div>`);return h}],
+ [W(3,'kargo')-.4,s(4)-.02,t=>{let h=head(t,W(3,'kargo')-.25,2,'Koşturmaca');[['kargo','Kargo'],['fatura','Fatura'],['iade','İade']].forEach((q,i)=>{const a=W(3,q[0])-.05,n=Math.min(9+i*3,1+Math.floor(Math.max(0,t-a)*(6+i)));h+=pop(t,a,70+i*318,310,`<div class=k style="width:300px;height:170px;padding:26px 0;text-align:center;font-weight:600;font-size:46px">${q[1]}<div style="font-size:32px;color:#b9bbe6;font-weight:400">bekleyen iş</div></div>`)+pop(t,a+.1,302+i*318,284,`<div style="min-width:78px;height:78px;border-radius:40px;background:#e21e63;font-weight:900;font-size:40px;line-height:78px;text-align:center">${n}</div>`)});
+  const b=W(3,'kargo')+.2,x=1-.94*clamp((t-b)/(W(3,'kalmaz')+.2-b));h+=at(70,530,'satışa kalan vaktin',{o:E(t,b),st:'font-size:40px;font-weight:600'})+at(70,600,'',{o:E(t,b),st:'width:936px;height:56px;border-radius:30px;background:#1f2050;border:2px solid #34366b'})+at(76,606,'',{o:E(t,b),st:`width:${924*x}px;height:44px;border-radius:24px;background:${x>.4?'#fab33f':'#e21e63'}`});return h}],
+ [s(4)-.02,s(5)-.2,t=>{const a=s(4);let h=head(t,a,3,'Yalnızlık');const b=W(4,'takılırsın')-.1;
+  h+=pop(t,b,300,312,`<div style="background:#e21e63;border-radius:34px 34px 8px 34px;padding:22px 38px;font-weight:600;font-size:42px;white-space:nowrap;width:706px;text-align:center">Ürünüm neden satılmıyor?</div>`);
+  const c=W(4,'soracak');h+=at(300,418,'cevap yok',{o:E(t,c),st:'width:700px;text-align:right;font-size:34px;color:#b9bbe6'});
+  for(let i=0;i<4;i++)h+=at(70+i*110,440,I.man('#8f92c9',92),{o:E(t,a+.35+i*.12)*(1-.86*E(t,c+.15+i*.22,.35))});
+  const d=W(4,'yarıda')-.9,x=.5*E(t,d,.9);h+=at(70,622,'',{o:E(t,d-.2),st:'width:936px;height:28px;border-radius:15px;background:#34366b'})+at(70,622,'',{o:x>0?1:0,st:`width:${936*x}px;height:28px;border-radius:15px;background:#e21e63`});
+  h+=pop(t,W(4,'yarıda')-.02,470,552,I.no(72))+at(560,560,'yarıda kaldı',{o:E(t,W(4,'yarıda')+.1),st:'font-weight:600;font-size:42px'});return h}],
+ [W(5,'telefonuna')-.35,s(6)-.16,t=>{const a=W(5,'sipariş')-.1;let h='';const y=B(t,a,.45);if(t>a)h+=at(70,190-(1-y)*200,`<div style="width:940px;background:#fff;color:#12122f;border-radius:34px;padding:26px 34px;display:flex;gap:28px;align-items:center;box-shadow:0 14px 50px rgba(226,30,99,.45)">${I.bell}<div><div style="font-weight:600;font-size:46px;line-height:1.2">Yeni siparişin var</div><div style="font-size:34px;color:#565a86">Mağazandan bir müşteri alışveriş yaptı</div></div></div>`,{o:E(t,a,.15)});
+  const X=[[70,W(5,'ürün')-.1,I.shop(120),'sen','mağazan'],[410,W(5,'tedarikçide')-.1,I.box(),'tedarikçi','ürün burada'],[750,W(5,'paketleyip')+.35,I.man('#fab33f',116),'müşteri','kapısında']];
+  X.forEach((q,i)=>h+=pop(t,q[1],q[0],440,`<div class=k style="width:260px;height:290px;text-align:center;padding-top:22px;${i==1&&t>q[1]?'border-color:#fab33f':''}"><div style="height:122px">${q[2]}</div><div style="font-weight:600;font-size:42px;line-height:1.25">${q[3]}</div><div style="font-size:30px;color:#b9bbe6">${q[4]}</div></div>`));
+  const c=W(5,'paketleyip');if(t>c){const k=E(t,c,1.5);h+=at(485+k*340,352,I.truck(108),{o:1})}return h}],
+ [W(6,'her')-.2,s(7)-.14,t=>{const a=W(6,'her'),m=W(6,'mağazan')-.25;let h='';if(t<m){const q=E(t,W(6,'yerine')-.1,.3);h+=pop(t,a,70,215,`<div class=k style="width:940px;height:200px;padding:34px 40px;opacity:${1-.3*q}"><div style="font-size:36px;color:#b9bbe6">her şeyi</div><div style="font-weight:900;font-size:64px;line-height:1.2">sıfırdan kurmak</div></div>`);h+=at(110,345,'',{o:q?1:0,st:`width:${640*q}px;height:12px;border-radius:6px;background:#e21e63`});
+   h+=pop(t,W(6,'hazır')-.05,70,455,`<div style="width:940px;height:200px;padding:34px 40px;border-radius:26px;background:#fab33f;color:#12122f"><div style="font-size:36px">bunun yerine</div><div style="font-weight:900;font-size:64px;line-height:1.2">hazır sistem</div></div>`)}
+   else{h+=at(290,180,`<img src="${LOGO}" width=500>`,{o:E(t,m,.3),s:.9+.1*B(t,m)});[['kurulur','Hazır mağaza, stoksuz','stok korkusu'],['kargo','Kargo, tahsilat, iade','koşturmaca'],['eğitimlerle','Eğitim ve destek','yalnızlık']].forEach((q,i)=>{const b=W(6,q[0])-.1;h+=pop(t,b,70,345+i*126,`<div class=k style="width:940px;height:110px;display:flex;align-items:center;gap:26px;padding:0 28px">${I.ok(66)}<span style="font-weight:600;font-size:44px;flex:1;white-space:nowrap">${q[1]}</span><span style="font-size:32px;color:#b9bbe6;text-decoration:line-through;white-space:nowrap">${q[2]}</span></div>`)})}return h}],
+ [s(7)-.14,s(8)-.2,t=>{let h=at(70,190,'Açık konuşalım',{cls:'h',o:E(t,s(7))});[[W(7,'ücretsiz'),I.no(66),'Ücretsiz değil'],[W(7,'kazanç'),I.no(66),'Kazanç garantisi yok'],[W(7,'senin'),I.ok(66),'Senin işin: tanıtmak + öğrenmek']].forEach((q,i)=>h+=pop(t,q[0]-.05,70,290+i*138,`<div class=k style="width:940px;height:118px;display:flex;align-items:center;gap:28px;padding:0 30px;${i==2?'border-color:#2fd07f':''}">${q[1]}<span style="font-weight:600;font-size:46px;white-space:nowrap">${q[2]}</span></div>`));return h}],
+ [W(8,'detaylar')-.25,END+9,t=>{const a=W(8,'detaylar'),b=W(8,'evden')-.35;let h=at(290,185,`<img src="${LOGO}" width=500>`,{o:E(t,a)});
+  h+=pop(t,a+.1,70,365,`<div class=k style="width:940px;height:136px;border-radius:70px;display:flex;align-items:center;padding:0 24px 0 46px;font-size:50px;background:#fff;color:#12122f;border:0"><span style="flex:1;font-weight:900">${t<b?'<span style="color:#9a9dc0;font-weight:400">Yorum ekle…</span>':type('EVDEN',t,b,.5)+'<span style="color:#e21e63;font-weight:400">|</span>'}</span><span style="background:${t>b+.5?'#e21e63':'#c9cbe4'};color:#fff;border-radius:50px;padding:16px 38px;font-weight:600;font-size:40px;transform:scale(${1+.12*Math.sin(Math.PI*clamp((t-b-.6)/.3))})">Paylaş</span></div>`);
+  h+=at(70,545,'Detayları DM’den gönderelim',{o:E(t,b+.5),st:'width:940px;text-align:center;font-weight:600;font-size:44px'})+at(70,620,'@anahtarteslimeticaret',{o:E(t,b+.7),st:'width:940px;text-align:center;font-size:38px;color:#fab33f'});return h}]];
+ // tam ekran vurgu: [cümle, ilk kelime no, kelime sayısı, büyük kelime noları]
+ BIG=[[0,0,3,[1,2]].slice(0),[1,0,5,[2,3]],[3,0,2,[1]],[5,0,3,[1,2]],[5,3,3,[]],[6,0,3,[1,2]],[8,0,3,[2]],[8,3,6,[8]]];
+ BIG[0]=[0,0,3,[0,1]];
+}
+const p01=t=>{let v=0;for(const [a,b] of PAN){v=Math.max(v,E(t,a,.32)*(1-E(t,b,.2)))}return v};
+function dur(t){ // panel oranı, içerik
+ let v=0,h='';for(let i=0;i<PAN.length;i++){const [a,b,f]=PAN[i],nx=PAN[i+1],pr=PAN[i-1];if(t>=a&&t<b+.2){let k=(pr&&a-pr[1]<.01)?1:E(t,a,.32);if(!(nx&&nx[0]-b<.01))k*=1-E(t,b,.2);else if(t>=b)continue;if(k>=v){v=k;h=f(t)}}}return [v,h]}
+function ciz(t){const [v,h]=dur(t),P=760;const f=document.getElementById('f'),p=document.getElementById('p');
+ f.style.top=v*P-(v?2:0)+'px';f.style.height=1920-v*P+2+'px';document.getElementById('g').style.height=1100-380*v+'px';p.style.display=v>0?'':'none';p.style.transform=`translateY(${(v-1)*P}px)`;p.innerHTML=h;
+ let c='';const bigs=new Set();
+ for(const [s,i0,n,k] of BIG){const w=Z.kelime[s].slice(i0,i0+n);w.forEach((_,j)=>bigs.add(s+'_'+(i0+j)));const nx=Z.kelime[s][i0+n]||(Z.kelime[s+1]||[])[0],b=(nx?nx[0]:END)-.06;if(t<w[0][0]-.05&&t>0.05||t>=b)continue;
+  let L=[],cur=null;w.forEach((x,j)=>{const g=k.includes(i0+j);if(cur===null||cur.g!==g){cur={g,x:[]};L.push(cur)}cur.x.push([x,Z.cumle[s].split(' ')[i0+j]])});
+  c+=`<div class=big style="top:${1090}px">`+L.map(l=>`<div class=${l.g?'b2':'b1'}>`+l.x.map(([x,o])=>`<span style="display:inline-block;opacity:${s+i0==0&&w.indexOf(x)<2?1:E(t,x[0]-.05,.16)};transform:translateY(${s+i0==0&&w.indexOf(x)<2?0:(1-E(t,x[0]-.05,.2))*22}px)">${o.replace(/[.,:]$/,'')}</span>`).join(' ')+'</div>').join('')+'</div>';
+  if(s==8&&i0==0)c+=at(90,1370,I.mark(t>W(8,'kaydet')+.25),{s:B(t,W(8,'kaydet')-.1),o:E(t,W(8,'kaydet')-.1,.15)});
+  if(s==8&&i0==3){const g=W(8,'gönder');if(t>g-.1)c+=at(90+260*E(t,g+.3,.5),1420-90*E(t,g+.3,.5),I.plane,{s:B(t,g-.1)})}}
+ // kısa altyazı öbekleri
+ for(let s=0;s<Z.kelime.length;s++){const o=Z.cumle[s].split(' ');let g=[],G=[];Z.kelime[s].forEach((x,j)=>{if(bigs.has(s+'_'+j)){if(g.length)G.push(g),g=[];return}g.push([x[0],x[1],o[j]]);const len=g.reduce((a,b)=>a+b[2].length+1,0);const nxt=o[j+1]||'';if(g.length==3||/[.,:?]$/.test(o[j])||len+nxt.length>20)G.push(g),g=[]});if(g.length)G.push(g);
+  G.forEach((q,i)=>{const nx=G[i+1]?G[i+1][0][0]:(Z.kelime[s+1]?Z.kelime[s+1][0][0]-.12:q.at(-1)[1]+.5);const a=q[0][0]-.04,b=Math.min(nx-.04,q.at(-1)[1]+.6);if(t>=a&&t<b){const tx=q.map(x=>x[2]).join(' ').replace(/[.,:]$/,'').replace('evden','<span style="color:#fab33f;font-weight:900">EVDEN</span>');c+=`<div class=cap style="top:1390px;opacity:${E(t,a,.12)};transform:translateY(${(1-E(t,a,.15))*14}px)">${tx}</div>`}})}
+ document.getElementById('c').innerHTML=c;
+ let fl=0;for(const a of [CLIP[4][1],CLIP[7][1]])fl=Math.max(fl,t<a?clamp(1-(a-t)/.12):1-clamp((t-a)/.28));document.getElementById('w').style.opacity=fl*.92;
+ let ci=0;CLIP.forEach((x,i)=>{if(t>=x[1])ci=i});f.style.objectPosition=CLIP[ci][2]+'% 50%';return [ci,t-CLIP[ci][1]]}
+</script>
