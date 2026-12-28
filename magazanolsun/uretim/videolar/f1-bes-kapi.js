@@ -1,6 +1,6 @@
 // Farkında mısın? 1: Telefonundaki 5 gelir kapısı
 function SAHNE(){
- CLIP=[['6748339',0,50],['5042162',s(1)-.08,50,2.6],['9051828',s(2)-.06,50],['1881733',s(3)-.06,50],['1223604',W(3,'üç')-.08,50],['2321021',s(4)-.06,50],['4901539',W(4,'beş')-.08,50],['2400285',s(5)-.08,50],['5426964',s(6)-.06,50],['2427607',s(7)-.08,50],['9680584',W(7,'gel')-.08,50],['6748339',s(8)-.12,50]];FLAS=[7,11];
+ CLIP=[['5042162',0,36,5.7],['yK2',s(1)-.08,50],['yN8',s(2)-.06,50],['yE6',s(3)-.06,50],['N9',W(3,'üç')-.08,50],['2321021',s(4)-.06,50],['yC5',W(4,'beş')-.08,50],['2400285',s(5)-.08,50],['yJ9',s(6)-.06,50],['yM0',W(6,'çünkü')-.08,50],['2427607',s(7)-.08,50],['yJ9',W(7,'gel')-.08,50,4.8],['5042162',s(8)-.12,36,6.4],['yB8',W(8,'detaylar')-.25,50]];FLAS=[7,12];
  const no=(n,b=84)=>`<div style="width:${b}px;height:${b}px;flex:none;border-radius:50%;background:#fab33f;color:#12122f;font-weight:900;font-size:${b*.58}px;line-height:${b}px;text-align:center">${n}</div>`;
  const IK=[I.shop(104),
   `<svg width=104 height=104 viewBox="0 0 104 104"><rect x=10 y=18 width=84 height=56 rx=7 fill="#8f92c9"/><rect x=18 y=26 width=68 height=40 fill="#12122f"/><rect x=2 y=78 width=100 height=11 rx=5 fill="#fff"/><path d="M34 56L62 28l9 9-28 28-12 3z" fill="#fab33f"/></svg>`,
