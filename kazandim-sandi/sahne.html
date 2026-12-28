@@ -1,0 +1,162 @@
+<!doctype html><meta charset="utf-8"><title>Kazandım Sandı</title>
+<style>
+@font-face{font-family:Sora;src:url(font/sora-latin-ext-wght-normal.woff2);font-weight:100 800;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Sora;src:url(font/sora-latin-wght-normal.woff2);font-weight:100 800;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212}
+body{margin:0;background:#000}canvas{display:block}
+</style><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,cv=document.getElementById('c'),c=cv.getContext('2d');
+const INDIGO='#1F1140',INK2='#3A2668',MAG='#B0006B',PINK='#F0359B',CORAL='#FF9466',LIGHT='#F8F3FB',WHITE='#fff',MUTE='#B9A9D6',MUTEL='#6A5A8C';
+let R,K,CAP=false;
+// ---- yardımcılar
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,d)=>cl((t-a)/d);
+const oc=x=>1-Math.pow(1-x,3), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const ob=x=>x<=0?0:x>=1?1:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const L=(a,b,p)=>a+(b-a)*p;
+const n=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+$)/g,'.');
+function G(fn,{x=0,y=0,s=1,r=0,a=1}={}){if(a<=0)return;c.save();c.globalAlpha*=a;c.translate(x,y);c.rotate(r);c.scale(s,s);fn();c.restore()}
+function T(s,x,y,size,o={}){const{w=700,col=WHITE,al='left',a=1,ls=0,max}=o;if(a<=0)return 0;c.save();c.globalAlpha*=a;
+ c.font=`${w} ${size}px Sora`;c.letterSpacing=ls+'px';let m=c.measureText(s).width;if(max&&m>max){size*=max/m;c.font=`${w} ${size}px Sora`;m=max}
+ c.textAlign=al;c.fillStyle=col;c.textBaseline='alphabetic';c.fillText(s,x,y);c.restore();return m}
+function M(v,x,y,size,o={}){ // sayı + küçük TL
+ const s=(o.pre||'')+n(v);c.font=`800 ${size}px Sora`;const a=c.measureText(s).width;const u=Math.max(26,size*.42);c.font=`700 ${u}px Sora`;const b=c.measureText('TL').width,g=size*.13,t=a+b+g;
+ let x0=o.al==='center'?x-t/2:o.al==='right'?x-t:x;T(s,x0,y,size,{...o,w:800,al:'left'});T('TL',x0+a+g,y,u,{...o,w:700,al:'left',a:(o.a??1)*.75});return t}
+function RR(x,y,w,h,r,f,st,lw=4){c.beginPath();c.roundRect(x,y,w,h,r);if(f){c.fillStyle=f;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=lw;c.stroke()}}
+function ln(pts,col,lw){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=col;c.lineWidth=lw;c.lineCap=c.lineJoin='round';c.stroke()}
+function dark(){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,INDIGO);g.addColorStop(.62,'#33114F');g.addColorStop(1,'#5C0A5B');c.fillStyle=g;c.fillRect(0,0,W,H)}
+function light(){c.fillStyle=LIGHT;c.fillRect(0,0,W,H)}
+// kumaş dokusu
+let weave;function mkWeave(){const k=document.createElement('canvas');k.width=k.height=24;const q=k.getContext('2d');q.fillStyle='#D4117F';q.fillRect(0,0,24,24);q.fillStyle='#E62B94';q.fillRect(0,0,12,12);q.fillRect(12,12,12,12);weave=c.createPattern(k,'repeat')}
+// ---- çizimler
+function dressPath(){c.beginPath();c.moveTo(-62,-200);c.quadraticCurveTo(-50,-128,0,-122);c.quadraticCurveTo(50,-128,62,-200);c.lineTo(92,-200);c.quadraticCurveTo(84,-120,112,-92);c.quadraticCurveTo(84,-20,78,30);c.quadraticCurveTo(130,170,196,292);c.quadraticCurveTo(100,330,0,330);c.quadraticCurveTo(-100,330,-196,292);c.quadraticCurveTo(-130,170,-78,30);c.quadraticCurveTo(-84,-20,-112,-92);c.quadraticCurveTo(-84,-120,-92,-200);c.closePath()}
+function dress(col){dressPath();c.fillStyle=col||weave;c.fill();c.save();dressPath();c.clip();c.fillStyle='rgba(31,17,64,.16)';c.beginPath();c.moveTo(20,30);c.quadraticCurveTo(60,180,70,340);c.lineTo(220,340);c.lineTo(78,30);c.fill();c.fillRect(-120,24,240,16);c.restore()}
+function hanger(col){ln([[-140,-196],[0,-262],[140,-196],[-140,-196]],col,10);c.beginPath();c.arc(0,-300,24,Math.PI*.9,Math.PI*2.35);c.strokeStyle=col;c.lineWidth=10;c.stroke();ln([[0,-262],[0,-276]],col,10)}
+function tag(label,val,w=300){c.beginPath();c.moveTo(40,0);c.lineTo(w,0);c.lineTo(w,150);c.lineTo(40,150);c.lineTo(0,112);c.lineTo(0,38);c.closePath();c.fillStyle=WHITE;c.fill();c.beginPath();c.arc(34,75,11,0,7);c.fillStyle=INDIGO;c.fill();T(label,64,50,28,{w:700,col:MUTEL});M(val,64,124,66,{col:INDIGO})}
+const icon={
+ kira(){ln([[-46,-8],[-46,46],[46,46],[46,-8]],WHITE,7);ln([[-56,-14],[-42,-46],[42,-46],[56,-14],[-56,-14]],WHITE,7);ln([[-12,46],[-12,14],[14,14],[14,46]],WHITE,7)},
+ eleman(){c.beginPath();c.arc(0,-24,21,0,7);c.strokeStyle=WHITE;c.lineWidth=7;c.stroke();c.beginPath();c.arc(0,50,42,Math.PI,0);c.stroke();ln([[-42,50],[42,50]],WHITE,7)},
+ diger(){ln([[8,-50],[-26,8],[4,8],[-8,50],[28,-10],[-2,-10],[8,-50]],WHITE,7)}};
+function scissors(open){c.save();c.strokeStyle=WHITE;c.lineCap='round';for(const s of[1,-1]){c.save();c.rotate(s*open);c.lineWidth=9;c.beginPath();c.moveTo(-14,s*10);c.lineTo(66,s*-8);c.stroke();c.beginPath();c.arc(-38,s*20,20,0,7);c.stroke();c.restore()}c.restore()}
+const foot=(t,a,s,col)=>T(s,W/2,1392,30,{w:500,col,al:'center',a});
+
+// ---- şerit sahnesi: 550 TL = 900 px, her dilim gerçek oranında
+const SX=110,SW=330,SY=470,SH=900;
+function strip(t,cuts,head){
+ const u=SH/K.sandi;let y=SY;
+ const ust=[]; // makas ve düşen parça kumaşın üstünde çizilir
+ // başlık sayısı
+ let val=K.sandi;for(const q of cuts)val-=q.v*io(P(t,q.at+.45,.7));
+ T(head(t),SX,300,40,{w:600,col:MUTE});
+ const hot=cuts.some(q=>t>q.at+.45&&t<q.at+1.15);
+ M(val,SX-4,425,132,{col:hot?CORAL:WHITE});
+ for(const q of cuts){const h=q.v*u,cut=P(t,q.at,.45),fly=P(t,q.at+.45,.9);
+  if(fly>0){ // boş kalan yer
+   c.save();c.setLineDash([10,10]);RR(SX+3,y+3,SW-6,h-6,6,'rgba(255,255,255,.045)','rgba(255,255,255,.28)',3);c.restore()}
+  const y0=y;if(fly<1){const f=fly*fly,ciz=()=>G(()=>{c.fillStyle=weave;c.fillRect(-SW/2,-h/2,SW,h)},{x:SX+SW/2+f*260,y:y0+h/2+f*420,r:f*.5,a:1-P(fly,.55,.45)});fly>0?ust.push(ciz):ciz()}
+  if(cut>0&&cut<1)ust.push(()=>{const x=SX-30+cut*(SW+90);ln([[SX,y0+h],[Math.min(x,SX+SW),y0+h]],WHITE,5);G(()=>scissors(.12+.3*Math.abs(Math.sin(cut*14))),{x,y:y0+h})});
+  const la=oc(P(t,q.at+.35,.45));if(la>0){const cy=y+h/2,big=h>140;ln([[SX+SW+14,cy],[SX+SW+14+34*la,cy]],'rgba(255,255,255,.4)',3);
+   if(big){T(q.ad,SX+SW+66,cy-14,40,{w:600,a:la});M(q.v,SX+SW+64,cy+66,76,{pre:'−',col:CORAL,a:la})}
+   else{T(q.ad,SX+SW+66,cy+13,36,{w:600,a:la,max:280});M(q.v,W-90,cy+15,46,{pre:'−',col:CORAL,al:'right',a:la})}}
+  y+=h}
+ const rest=SY+SH-y;c.fillStyle=weave;c.fillRect(SX,y,SW,rest);
+ c.save();c.setLineDash([16,12]);c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=3;c.beginPath();c.moveTo(SX+16,y);c.lineTo(SX+16,SY+SH);c.moveTo(SX+SW-16,y);c.lineTo(SX+SW-16,SY+SH);c.stroke();c.restore();
+ ust.forEach(f=>f());return y}
+function cutsAt(){return[{ad:'KDV farkı',v:R.kdv_farki,at:12.6},{ad:'Kart komisyonu',v:R.kart_komisyonu,at:15.6},{ad:'Kira, eleman, fatura',v:K.sabitPay,at:34.2},{ad:'Stok, indirim',v:R.stok_indirim_payi,at:42.6},{ad:'Vergi, Bağkur',v:R.vergi_bagkur_payi,at:47.6}]}
+const kes=(t)=>strip(t,cutsAt(),t=>t<12.9?'Kazandım sandığı':'Kalan');
+
+// ---- sahneler (t = videonun saniyesi)
+const S={
+kanca(t){dark();const inn=oc(P(t,-.5,.9));
+ T('Bu elbiseden cebine',W/2,330,60,{w:700,al:'center'});T('kaç lira kaldı?',W/2,412,60,{w:800,al:'center',col:PINK});
+ const sw=Math.sin(t*2.1)*.045*Math.exp(-t*.12);
+ const mv=io(P(t,4.1,.6));
+ G(()=>{G(()=>{hanger(WHITE);dress()},{})},{x:W/2-mv*190-80*(1-mv),y:L(905,790,mv),s:L(1.2,.92,mv)*inn,r:sw});
+ const a1=ob(P(t,.5,.45)),a2=ob(P(t,2.2,.45));
+ G(()=>tag('Aldığı',R.alis),{x:L(660,600,mv),y:L(720,640,mv),s:a1,r:-.05+sw});
+ G(()=>tag('Sattığı',R.satis,350),{x:L(660,600,mv),y:L(920,830,mv),s:a2,r:.03+sw});
+ const b=ob(P(t,4.3,.5));G(()=>{M(K.sandi,0,0,170,{pre:'+',al:'center',col:WHITE})},{x:W/2,y:1262,s:b,a:P(t,4.3,.2)});
+ const k=P(t,5.7,.22);if(k>0)G(()=>{RR(-330,-62,660,124,14,CORAL);T('KAZANDIM SANDI',0,24,64,{w:800,col:INDIGO,al:'center'})},{x:W/2,y:1352,r:-.05,s:L(1.9,1,oc(k)),a:k})},
+kart(t){dark();const q=t-7;const a=oc(P(q,0,.35));
+ c.save();c.globalAlpha=1;G(()=>{c.fillStyle=weave;c.fillRect(0,0,W*a,520)},{x:0,y:640});c.restore();
+ c.save();c.setLineDash([26,18]);c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=5;c.beginPath();c.moveTo(0,672);c.lineTo(W*a,672);c.moveTo(0,1128);c.lineTo(W*a,1128);c.stroke();c.restore();
+ T('KAZANDIM',90+(1-oc(P(q,.15,.4)))*-200,868,142,{w:800,a:P(q,.15,.25),max:900});T('SANDI',90+(1-oc(P(q,.3,.4)))*-200,1040,142,{w:800,a:P(q,.3,.25)});
+ T('1. bölüm: Butik',90,1240,54,{w:600,a:P(q,.7,.3)});T('Cebe kalan gerçek para',90,1308,38,{w:500,col:MUTE,a:P(q,.9,.3)})},
+kes1(t){dark();kes(t)},
+sabit(t){dark();
+ const go=io(P(t,31.9,.55)); // döküm çıkar, şerit girer
+ if(go<1)G(()=>{
+  T('Dükkânın aylık gideri',90,330,54,{w:700,a:P(t,20,.35)});
+  const rows=[['kira','Kira',R.kira,20.7],['eleman','1 eleman',R.eleman_maliyeti,22.8],['diger','Fatura ve diğer',R.diger_giderler,25]];
+  rows.forEach(([i,ad,v,at],k)=>{const a=oc(P(t,at,.45)),y=460+k*160;if(a<=0)return;G(()=>{c.beginPath();c.arc(56,0,56,0,7);c.fillStyle=MAG;c.fill();G(icon[i],{x:56,s:.62});T(ad,140,14,38,{w:600,max:370});M(v*oc(P(t,at,.7)),900,20,64,{al:'right'})},{x:90-(1-a)*80,y,a})});
+  const a=P(t,27.2,.35);if(a>0){ln([[90,880],[90+900*oc(a),880]],'rgba(255,255,255,.5)',4);T('Ayda',90,975,40,{w:600,col:MUTE,a});M(K.sabit*oc(P(t,27.2,.7)),990,985,96,{al:'right',col:CORAL,a})}
+  const b=oc(P(t,28.9,.4));if(b>0)G(()=>{T(`÷ ${n(R.aylik_adet)} parça satış`,990,0,48,{w:600,al:'right',col:MUTE})},{y:1090,x:(1-b)*60,a:b});
+  const d=ob(P(t,30,.45));if(d>0)G(()=>{RR(-450,-100,900,200,24,CORAL);T('Her elbiseye',-405,16,46,{w:700,col:INDIGO});M(K.sabitPay,410,36,110,{al:'right',col:INDIGO})},{x:W/2,y:1255,s:d})
+ },{y:-go*140,a:1-go});
+ if(go>0)G(()=>kes(t),{y:(1-go)*160,a:go})},
+stok(t){dark();const go=io(P(t,41.5,.55));
+ if(go<1)G(()=>{T('Sezon bitti,',90,330,60,{w:700,a:P(t,38,.3)});T('bunlar askıda kaldı',90,408,60,{w:800,col:PINK,a:P(t,38.2,.3)});
+  ln([[60,560],[1020,560]],MUTE,12);
+  for(let k=0;k<5;k++){const a=ob(P(t,38.2+k*.13,.4)),x=165+k*188;const old=k>1,g=P(t,39.5+k*.1,.3);
+   G(()=>{G(()=>hanger(MUTE),{});dress();if(old){c.globalAlpha*=g;dress('#7B6A9C')}},{x,y:560+327*.62,s:.62*a,r:Math.sin(t*2.2+k)*.02});
+   if(old){const s=ob(P(t,39.7+k*.12,.35));G(()=>{c.beginPath();c.arc(0,0,66,0,7);c.fillStyle=CORAL;c.fill();T('%50',0,17,44,{w:800,col:INDIGO,al:'center'})},{x,y:845,s,r:-.12})}}
+  const b=P(t,40.2,.4);T('Kârdan verilen pay',90,1130,42,{w:600,col:MUTE,a:b});M(R.stok_indirim_payi,86,1265,130,{pre:'−',col:CORAL,a:b})},{y:-go*140,a:1-go});
+ if(go>0)G(()=>kes(t),{y:(1-go)*160,a:go})},
+vergi(t){dark();kes(t)},
+sonuc(t){dark();const g=io(P(t,56.4,.6));
+ const a=io(P(t,52,.6));
+ if(a<1)G(()=>kes(t),{a:1-a});
+ if(g<1)G(()=>{T('Kazandım sandı',W/2,520,48,{w:600,col:MUTE,al:'center'});M(K.sandi,W/2,640,120,{al:'center',col:MUTE});
+  const s=oc(P(t,52.9,.35));if(s>0)ln([[330,602],[330+420*s,602]],CORAL,12);
+  const b=P(t,53.6,.3);G(()=>{T('Cebine kalan',0,-250,56,{w:700,al:'center'});M(K.kalan,0,40,330,{al:'center',col:CORAL})},{x:W/2,y:1110,s:L(1.35,1,oc(b)),a:b});
+  T('1 elbiseden',W/2,1262,44,{w:500,col:MUTE,al:'center',a:P(t,54.2,.3)})},{a:a*(1-g),y:-g*120});
+ if(g>0)G(()=>{T('Bir ayın sonunda',W/2,320,56,{w:700,al:'center'});
+  const mx=Math.max(K.aylik,R.eleman_net_maas),h=v=>640*v/mx,base=1200;
+  const bar=(x,v,at,col,ad,alt)=>{const p=oc(P(t,at,.8)),hh=h(v)*p;c.fillStyle=col;c.beginPath();c.roundRect(x-150,base-hh,300,hh,[14,14,0,0]);c.fill();M(v*p,x,base-hh-28,72,{al:'center',a:P(t,at,.2)});T(ad,x,base+62,42,{w:700,al:'center',a:P(t,at,.3)});T(alt,x,base+112,32,{w:500,col:MUTE,al:'center',a:P(t,at,.3)})};
+  bar(300,K.aylik,56.8,CORAL,'Dükkân sahibi',`${n(K.kalan)} TL × ${n(R.aylik_adet)} parça`);bar(780,R.eleman_net_maas,58.7,MUTE,'Yanındaki eleman','2027 net asgari ücret');
+  ln([[90,base],[990,base]],'rgba(255,255,255,.5)',4);foot(t,P(t,57.5,.4),'Örnek hesap',MUTE)},{a:g,y:(1-g)*120});
+ // ekranın temizlenmesi
+ const w=io(P(t,63.1,.9));if(w>0){c.fillStyle=LIGHT;c.fillRect(0,H*(1-w),W,H*w)}},
+magaza(t){light();
+ T('Mağazanolsun’da',90,330,68,{w:800,col:MAG,a:P(t,64,.35)});T('1 satışın hesabı',90,405,50,{w:600,col:INDIGO,a:P(t,64.3,.35)});
+ const row=(y,at,ad,f)=>{const a=oc(P(t,at,.45));if(a<=0)return;G(()=>{T(ad,90,0,46,{w:600,col:INDIGO});f()},{x:(1-a)*-60,y,a})};
+ row(590,65.4,'Satış fiyatı',()=>M(R.satis,990,6,84,{al:'right',col:INDIGO}));
+ row(740,68,`Kazanç oranın %${R.kazanc_orani}`,()=>M(K.prim*oc(P(t,68,.7)),990,6,84,{al:'right',col:INDIGO}));
+ row(890,71,`Vergi kesintisi %${R.vergi_kesintisi}`,()=>M(K.stopaj,990,6,84,{pre:'−',al:'right',col:MUTEL}));
+ for(const[y,at]of[[640,65.6],[790,68.2]])ln([[90,y],[90+900*oc(P(t,at,.5)),y]],P(t,at,.1)?'#DCCFE8':'transparent',3);
+ const a=ob(P(t,73.4,.5));if(a>0)G(()=>{RR(-450,-165,900,330,32,MAG);T('Hesabına geçen',0,-75,50,{w:600,al:'center'});M(K.net*oc(P(t,73.4,.7)),0,100,190,{al:'center'})},{x:W/2,y:1130,s:a});
+ T(`Örnek hesap, ${R.paket_notu}.`,W/2,1362,32,{w:500,col:MUTEL,al:'center',a:P(t,74.2,.4)});T('Reklam ve paket bedeli hariç.',W/2,1406,32,{w:500,col:MUTEL,al:'center',a:P(t,74.2,.4)})},
+yanyana(t){dark();const a=io(P(t,78,.6));c.fillStyle=LIGHT;c.fillRect(L(0,W/2,a),0,W,H);
+ 
+ const mx=Math.max(K.kalan,K.net),base=900,h=v=>360*v/mx;
+ [[270,'Butik',K.kalan,CORAL,WHITE,78.5],[810,'Mağazanolsun',K.net,MAG,INDIGO,78.8]].forEach(([x,ad,v,col,tx,at])=>{const p=oc(P(t,at,.7));T(ad,x,330,50,{w:700,al:'center',col:tx,a:P(t,at-.2,.3),max:440});c.fillStyle=col;c.beginPath();c.roundRect(x-130,base-h(v)*p,260,h(v)*p,[12,12,0,0]);c.fill();M(v*p,x,base-h(v)*p-26,92,{al:'center',col:x>540?MAG:CORAL,a:P(t,at,.2)})});
+ ln([[80,base],[460,base]],'rgba(255,255,255,.4)',4);ln([[620,base],[1000,base]],'#CDBCE0',4);
+ ['Kira','Eleman','Elde kalan beden'].forEach((s,k)=>{const at=79.2+k*.75,y=985+k*78,p=oc(P(t,at,.35));if(p<=0)return;
+  T(s+' var',270,y,38,{w:600,al:'center',a:p,max:440});T(s+' yok',810,y,38,{w:600,al:'center',col:INDIGO,a:p,max:440})});
+ const b=oc(P(t,82,.45));if(b>0)G(()=>{RR(70,1200,940,150,24,INK2,WHITE,3);T('Reklam verirsen ayrıca düşersin.',W/2,1263,38,{w:700,al:'center'});T('Paket ve yıllık bedel baştan belli.',W/2,1318,38,{w:500,al:'center'})},{a:b,y:(1-b)*50});
+ T('Örnek hesap',270,1398,28,{w:500,col:MUTE,al:'center',a});T(`${n(R.satis)} TL’lik 1 satış`,810,1398,28,{w:500,col:MUTEL,al:'center',a})},
+kapanis(t){dark();const q=t-86;T('Sırada hangi',90,460,104,{w:800,a:P(q,-.1,.3)});T('iş olsun?',90,585,104,{w:800,col:PINK,a:P(q,.1,.3)});
+ let x=90,y=690;['Kafe','Market','Lokanta','Pazaryeri','Telefon aksesuarı','Kendi e-ticaret sitesi'].forEach((s,k)=>{c.font='600 46px Sora';const w=c.measureText(s).width+76;if(x+w>990){x=90;y+=124}const a=ob(P(q,1.6+k*.18,.4));G(()=>{RR(-w/2,-48,w,96,48,null,WHITE,4);T(s,0,16,46,{w:600,al:'center'})},{x:x+w/2,y:y+48,s:a});x+=w+24});
+ const b=oc(P(q,3,.4));G(()=>{RR(90,1130,900,150,28,MAG);T('Yorumlara yaz, hesaplayalım',W/2,1222,50,{w:700,al:'center'})},{a:b,y:(1-b)*40})}
+};
+const SAHNE=[['01-kanca',0,7,'kanca'],['02-seri-karti',7,10,'kart'],['03-kdv-kart',10,20,'kes1'],['04-sabit-gider',20,38,'sabit'],['05-kalan-stok',38,46,'stok'],['06-vergi',46,52,'vergi'],['07-cebine-kalan',52,64,'sonuc'],['08-magazanolsun',64,78,'magaza'],['09-yan-yana',78,86,'yanyana'],['10-kapanis',86,92,'kapanis']];
+function altyazi(){const bin=v=>v%1000?n(v):`${v/1000} bin`;return[
+[0,2.1,`Butikçi bu elbiseyi ${n(R.alis)} liraya aldı,`],[2.1,3.9,`${n(R.satis)} liraya sattı.`],[3.9,5.6,`${n(K.sandi)} lira kazandı, değil mi?`],[5.6,7,'Kazandım sandı.'],
+[7,10,'Gelin, cebine ne kaldığına bakalım.'],[10,12.3,'Önce devlet ve banka.'],[12.3,15.2,`KDV farkı ${n(R.kdv_farki)} lira,`],[15.2,17.6,`kart komisyonu ${n(R.kart_komisyonu)} lira.`],[17.6,20,`Kaldı ${n(K.k2)}.`],
+[20,22.5,`Dükkânın kirası ${bin(R.kira)}.`],[22.5,24.8,`Bir elemanın maliyeti ${bin(R.eleman_maliyeti)}.`],[24.8,27.8,`Elektrik, muhasebe, poşet ${bin(R.diger_giderler)}.`],[27.8,30,`Ayda ${n(R.aylik_adet)} parça satsa,`],[30,34,`her elbiseye ${n(K.sabitPay)} lira gider biniyor.`],[34.8,38,`Kaldı ${n(K.k3)}.`],
+[38,41.5,'Satılmayan bedenler, sezon sonu indirimi:'],[41.5,43.6,`${n(R.stok_indirim_payi)} lira daha.`],[43.6,46,`Kaldı ${n(K.k4)}.`],[46,50.5,`Bağkur ve gelir vergisi: ${n(R.vergi_bagkur_payi)} lira.`],
+[52.2,53.6,`${n(K.sandi)} kazandım sandı,`],[53.6,56.4,`cebine ${n(K.kalan)} lira kaldı.`],[56.4,58.6,`Ayda ${bin(K.aylik)} lira.`],[58.6,62,`Yanında çalışan elemanın maaşı ${n(R.eleman_net_maas)}.`],
+[64,67.8,`Şimdi Mağazanolsun’da ${n(R.satis)} liralık bir satış.`],[67.8,70.8,`Kazanç oranın yüzde ${R.kazanc_orani}: ${n(K.prim)} lira.`],[70.8,73.2,`Vergi kesintisi ${n(K.stopaj)} lira.`],[73.2,76,`Hesabına geçen ${n(K.net)} lira.`],[76,78,'Hesap bu kadar.'],
+[78.9,81.9,'Kira yok, eleman yok, elde kalan beden yok.'],[81.9,83.8,'Reklam verirsen onu düşersin,'],[83.8,86,'paket ve yıllık bedel de baştan belli.'],
+[86,87.6,'Birinde ay sonunda öğrenirsin,'],[87.6,89.2,'diğerinde satmadan önce bilirsin.'],[89.2,92,'Sırada hangi iş olsun? Yorumlara yaz.']]}
+function draw(t){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const s=SAHNE.find(s=>t<s[2])||SAHNE.at(-1);S[s[3]](t);
+ if(CAP){const k=altyazi().find(k=>t>=k[0]&&t<k[1]);if(k){c.font='600 42px Sora';const w=Math.min(960,c.measureText(k[2]).width+64);RR(W/2-w/2,1446,w,88,20,'rgba(18,9,40,.88)');T(k[2],W/2,1505,42,{w:600,al:'center',max:900})}}}
+function kapak(){dark();G(()=>{hanger(WHITE);dress()},{x:W/2,y:1130,s:1.12});T('550 KAZANDIM'.replace('550',n(K.sandi)),W/2,420,112,{w:800,al:'center',max:920});T('SANDI',W/2,560,150,{w:800,al:'center',col:PINK});
+ G(()=>{RR(-400,-100,800,200,24,CORAL);T('Cebine kalan',-355,18,50,{w:700,col:INDIGO});M(K.kalan,360,40,120,{al:'right',col:INDIGO})},{x:W/2,y:1420,r:-.04})}
+async function kur(r,cap){R=r;CAP=cap;const sabit=r.kira+r.eleman_maliyeti+r.diger_giderler,sabitPay=sabit/r.aylik_adet,sandi=r.satis-r.alis;
+ const k2=sandi-r.kdv_farki-r.kart_komisyonu,k3=k2-sabitPay,k4=k3-r.stok_indirim_payi,kalan=k4-r.vergi_bagkur_payi,prim=r.satis*r.kazanc_orani/100,stopaj=prim*r.vergi_kesintisi/100;
+ K={sabit,sabitPay,sandi,k2,k3,k4,kalan,aylik:kalan*r.aylik_adet,prim,stopaj,net:prim-stopaj};
+ if(kalan<=0)throw Error('Kalan sıfır veya eksi: şerit grafiği bu durumu çizemez.');
+ await Promise.all(['500','600','700','800'].map(w=>document.fonts.load(w+' 40px Sora','ağışİ 0₺')));mkWeave();return{K,SAHNE}}
+function kare(t){draw(t);return cv.toDataURL('image/jpeg',.95).slice(23)}
+</script>

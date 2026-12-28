@@ -1,0 +1,17 @@
+{
+  "_not": "Örnek rakamlar. Gerçekleri girip `node render.js` çalıştırın; ekrandaki tüm sayılar buradan hesaplanır.",
+  "alis": 450,
+  "satis": 1000,
+  "kdv_farki": 50,
+  "kart_komisyonu": 30,
+  "kira": 60000,
+  "eleman_maliyeti": 53000,
+  "diger_giderler": 15000,
+  "aylik_adet": 400,
+  "stok_indirim_payi": 50,
+  "vergi_bagkur_payi": 45,
+  "eleman_net_maas": 36521,
+  "kazanc_orani": 20,
+  "vergi_kesintisi": 15,
+  "paket_notu": "PREMIUM paket"
+}
