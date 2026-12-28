@@ -17,7 +17,7 @@ def tel(n,d,g):
 def ped(ns,d,g):
     t=np.arange(int(d*R))/R;e=np.minimum(1,t/.5)*np.minimum(1,(d-t)/.5);return g*e*sum(np.sin(2*np.pi*f(n)*t)+.5*np.sin(2*np.pi*f(n)*1.003*t) for n in ns)
 min_=[[57,60,64],[53,57,60],[50,53,57],[52,56,59]];maj=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]]
-donus=next(a for c in K for a,b,t in c if t.lower()=='şimdi');t=0;i=0
+donus=next(a for c in K for a,b,t in c if t.lower() in ('şimdi','peki'));t=0;i=0
 while t<SON:
     A=(maj if t>=donus-1 else min_)[i%4];ekle(m,t,ped(A,4*b+.4,.05));ekle(m,t,ped([A[0]-12],4*b+.2,.07))
     for j in range(8): ekle(m,t+j*b/2,tel(A[[0,1,2,1][j%4]]+12*(1+(j%4==2)),.7,.10))
