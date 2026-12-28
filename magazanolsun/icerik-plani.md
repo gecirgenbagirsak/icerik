@@ -112,3 +112,10 @@ Amaç: rakam vermeden, online gelir yollarını fark ettirmek.
 3. **Bildiğin şey değerli:** "Benim bir becerim yok" mu diyorsun?
 4. **Bir saatin nereye gidiyor?** 20 dk ürün seç, 20 dk içerik hazırla, 20 dk mesajlara dön.
 5. **Bir mağazanın gelir kalemleri:** Tek ürün, ürün sepeti, tekrar gelen müşteri. (Önce teyit: tekrar gelen müşterinin alışverişinden de prim alınıyor mu?)
+
+## Ana fikir (28.12.2026, kullanıcı düzeltmesi)
+Model tavsiye ticareti değildir. Anlatılacak olan: **hiç tanımadığın insana sosyal medyada içerikle ulaşmak** ve **düzenli tüketilen, bitince yeniden alınan ürün satmak** (şampuan, diş macunu, deodorant, vitamin). "Çevrene, komşuna, arkadaşına sat" örneği yeni videolarda kullanılmaz.
+- Örnek izleyenin kendi alışverişinden kurulur: karşına video çıktı, beğendin, aldın; şimdi videoyu paylaşan sen ol.
+- Amaç tanıtmak: portföy bilinmiyor. "Önce ürünleri tanı, kararını sonra ver."
+- Vitamin ve kozmetikte fayda ya da tedavi iddiası yazılmaz.
+- Teyit bekliyor: müşterinin ikinci alışverişinde de prim alınıyor mu?

@@ -30,7 +30,7 @@
 - 💭 Vazgeçersem param geri gelir mi? · Bu kadar iyiyse neden kendileri satmıyor? · Satamazsam kim yardım edecek?
 
 ## Videolar için sıra
-1. Ne satabilirim?
+1. Ne satabilirim? ✅ video hazır: `2026-12-28-ne-satabilirim/reel.mp4`
 2. Güvenilir mi, nasıl anlarım?
 3. Müşteri neden benden alsın?
 4. İade gelirse ne olur? (bilgi teyidi gerekli)
