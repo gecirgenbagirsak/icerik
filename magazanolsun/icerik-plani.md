@@ -35,7 +35,7 @@ Kurgu: Üstte konuşulanı çizen hareketli panel, altta insan. Panel 3-6 saniye
 
 **Üst panel:** 24 saatlik saat halkası doluyor, geriye 1 saatlik sarı dilim kalıyor → telefon, sipariş bildirimi → üç yeşil tik.
 
-## 3. Emekli ✅ video hazır
+## 3. Emekli ✅ video hazır ama yayınlanmayacak ("çevrene tanıt" fikri eski, yeni ana fikre göre düzeltilecek)
 `2026-12-28-emekli/reel.mp4` (son metin videodakidir, aşağıdaki taslaktır)
 
 **İlk 6 saniye:** Emeklisin, maaş yetmiyor ama "bu yaştan sonra kim iş verir" mi diyorsun? Kimsenin iş vermesine gerek olmayan bir yol var.
