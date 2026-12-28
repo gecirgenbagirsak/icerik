@@ -25,8 +25,8 @@ Kurgu: Üstte konuşulanı çizen hareketli panel, altta insan. Panel 3-6 saniye
 ## 1. Nereden başlayacağını bilmeyen ✅ yayında (28.12.2026)
 `2026-12-28-uc-engel/reel.mp4` · https://www.instagram.com/reel/DhfiBCiqWJk/
 
-## 2. Ev hanımı, küçük çocuklu anne ✅ video hazır
-`2026-12-28-anne/reel.mp4` (son metin videodakidir, aşağıdaki taslaktır)
+## 2. Ev hanımı, küçük çocuklu anne ✅ yayında (28.12.2026)
+`2026-12-28-anne/reel.mp4` · https://www.instagram.com/reel/DhgCpLaBBqB/ (son metin videodakidir, aşağıdaki taslaktır)
 
 **İlk 6 saniye:** Çalışmak istiyorsun ama çocuğu bırakacak kimsen yok mu? Mesaisiz bir yol var, sonunda anlatacağım.
 
