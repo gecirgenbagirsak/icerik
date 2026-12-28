@@ -15,7 +15,8 @@ Kurgu: Üstte konuşulanı çizen hareketli panel, altta insan. Panel 3-6 saniye
 
 ## Her videoda uyulacaklar
 
-- Kazanç rakamı ve garanti yok. "Ücretsiz değil, garanti yok" cümlesi güven için kalıyor.
+- Kazanç rakamı ve garanti yok. Uyarı dili sert olmasın: kapanış "gel dinle, aklına takılanı sor, sana uygun mu kararını sen ver". Ücretli olduğu, açıklama metninde nötr tek cümleyle yazılır.
+- "Az zaman ayır, para kazan" kalıbı yok (Meta kolay para vaadi sayabilir). Süre söylenebilir, karşılığında para sözü verilmez.
 - "Sermayesiz" veya "bedava" denmez: paketler ücretli, ayrıca yıllık yenileme ücreti var.
 - Vergi istisnasında tutar söylenmez: sitede iki farklı rakam geçiyor (3 milyon ve 5,3 milyon TL).
 - Kapanış hep aynı: "Bu videoyu kaydet, [kişi] bir arkadaşına gönder. Detaylar için yorumlara EVDEN yaz."
@@ -100,3 +101,14 @@ Kurgu: Üstte konuşulanı çizen hareketli panel, altta insan. Panel 3-6 saniye
 
 Hesabın geçmişinde en çok izlenenler kitleyi adıyla çağıran videolar. Bu yüzden: **1 → 3 → 2 → 4 → 9 → 6 → 10 → 5 → 7 → 8**, haftada 3 video.
 Bakılacak sayı: ilk saniyelerdeki izleyici tutma oranı ve kaydetme/gönderme. En iyi çalışan ilk cümleyi sonraki videolarda kalıp olarak kullan.
+
+---
+
+# Seri: "Farkında mısın?" (online gelir yolları)
+Amaç: rakam vermeden, online gelir yollarını fark ettirmek.
+
+1. **Telefonundaki 5 gelir kapısı** ✅ video hazır: `2026-12-28-bes-kapi/reel.mp4`
+2. **Zaten yapıyorsun:** Beğendiğin ürünü herkese öneriyorsun ama kazanan hep başkası mı?
+3. **Bildiğin şey değerli:** "Benim bir becerim yok" mu diyorsun?
+4. **Bir saatin nereye gidiyor?** 20 dk ürün seç, 20 dk içerik hazırla, 20 dk mesajlara dön.
+5. **Bir mağazanın gelir kalemleri:** Tek ürün, ürün sepeti, tekrar gelen müşteri. (Önce teyit: tekrar gelen müşterinin alışverişinden de prim alınıyor mu?)
