@@ -74,3 +74,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-26) R: Büyük sofradan sonra karnın ağırlaşıyor mu? Mide boşalması, yağlı yemek ve yutulan hava (BİLGİ §4-5, genel bilgi)
 - ✅ (2026-12-27) K: Tuvaleti erteleyince ne olur? Bağırsak sinyali, bekleyen içerik ve günün temposu, 4 temel bilgi (BİLGİ §1, genel bilgi)
 - ✅ (2026-12-27) R: Hareketsiz günde karnın da yavaşlıyor mu? Günün temposu, uzun oturma ve bağırsak ritmi (BİLGİ §1, genel bilgi)
+- ✅ (2026-12-28) K: Yemekten sonra neden ağırlık basıyor? Mide gerilmesi, doygunluk sinyali, yutulan hava ve çiğneme, 4 temel bilgi (genel bilgi)
