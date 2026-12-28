@@ -22,17 +22,21 @@ Kurgu: Üstte konuşulanı çizen hareketli panel, altta insan. Panel 3-6 saniye
 
 ---
 
-## 1. Nereden başlayacağını bilmeyen ✅ video hazır
-`2026-12-28-uc-engel/reel.mp4`
+## 1. Nereden başlayacağını bilmeyen ✅ yayında (28.12.2026)
+`2026-12-28-uc-engel/reel.mp4` · https://www.instagram.com/reel/DhfiBCiqWJk/
 
-## 2. Ev hanımı, küçük çocuklu anne
+## 2. Ev hanımı, küçük çocuklu anne ✅ video hazır
+`2026-12-28-anne/reel.mp4` (son metin videodakidir, aşağıdaki taslaktır)
+
 **İlk 6 saniye:** Çalışmak istiyorsun ama çocuğu bırakacak kimsen yok mu? Mesaisiz bir yol var, sonunda anlatacağım.
 
 **Metin:** Sabah kahvaltı, öğlen okul, akşam ödev. Sana kalan zaman, çocuk uyuduktan sonraki bir saat. Hiçbir iş ilanı o bir saate göre yazılmıyor. Peki o bir saate sığan bir iş olsa? Çocuk uyudu. Telefonunu aldın, bir ürünü tanıttın. Ertesi gün sipariş geldi. Kargoya koşmadın, çünkü ürün sende değil, tedarikçide. İşte yol bu: Mağazanolsun'da mağazan kurulur, kargo ve iadeyle sistem ilgilenir, sen boş vaktinde tanıtım yaparsın. Hemen kazandırır diyemem, düzenli emek ister.
 
 **Üst panel:** 24 saatlik saat halkası doluyor, geriye 1 saatlik sarı dilim kalıyor → telefon, sipariş bildirimi → üç yeşil tik.
 
-## 3. Emekli
+## 3. Emekli ✅ video hazır
+`2026-12-28-emekli/reel.mp4` (son metin videodakidir, aşağıdaki taslaktır)
+
 **İlk 6 saniye:** Emeklisin, maaş yetmiyor ama "bu yaştan sonra kim iş verir" mi diyorsun? Kimsenin iş vermesine gerek olmayan bir yol var.
 
 **Metin:** İş ilanına bakıyorsun: en fazla 35 yaş. Dükkân açmaya kalksan kira, depo, eleman. Oysa sende gençlerde olmayan bir şey var: insan tanıyorsun, çevren var, sana güveniyorlar. Diyelim komşun bir ürün sordu. Mağazandan bağlantısını attın, siparişini verdi. Ürün tedarikçiden kapısına gitti. İşte yol bu: hazır kurulmuş bir mağaza, sıfırdan anlatılan eğitim ve senin çevren. Bilgisayar kurdu olman gerekmiyor ama öğrenmeye açık olman şart.
@@ -46,7 +50,9 @@ Kurgu: Üstte konuşulanı çizen hareketli panel, altta insan. Panel 3-6 saniye
 
 **Üst panel:** Takvimde 15'inde biten maaş çubuğu → iki iş saat kutusu taşıyor → mola saati ve sipariş bildirimi.
 
-## 5. Elinde ürün kalan
+## 5. Elinde ürün kalan ✅ video hazır
+`2026-12-28-elde-kalan/reel.mp4` (son metin videodakidir, aşağıdaki taslaktır)
+
 **İlk 6 saniye:** Evin bir köşesi satılmayan ürünle mi dolu? Bir daha aynı yere düşmemenin yolunu sonunda söyleyeceğim.
 
 **Metin:** Toptancı "çok gider" dedi, elli tane aldın. Beşini eşe dosta sattın, kırk beşi hâlâ dolapta. Sorun sende değil, sırada. Çoğu kişi önce alıyor, sonra müşteri arıyor. Sırayı ters çevir: önce ürünü tanıt, müşteri sipariş versin, ürün o zaman tedarikçiden çıksın. Tutmadı mı? Başka ürünü tanıtırsın, dolapta bir şey kalmaz. Mağazanolsun'daki model bu sırayla çalışıyor. Tanıtım işi yine senin, ürün kendi kendine satılmaz.
