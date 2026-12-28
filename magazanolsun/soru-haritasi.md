@@ -32,7 +32,7 @@
 ## Videolar için sıra
 1. Ne satabilirim? ✅ video hazır: `2026-12-28-ne-satabilirim/reel.mp4` (yayın: 29.12.2026 12.30)
 2. Güvenilir mi, nasıl anlarım?
-3. Müşteri neden benden alsın?
+3. Müşteri neden benden alsın? ✅ video hazır: `2026-12-28-neden-benden/reel.mp4`
 4. İade gelirse ne olur? (bilgi teyidi gerekli)
 5. Şirket kurmam gerekiyor mu? (mali müşavir teyidi gerekli)
 6. Emekliyim, maaşım kesilir mi? (mali müşavir / SGK teyidi gerekli)
