@@ -35,7 +35,7 @@
 2. Güvenilir mi, nasıl anlarım?
 3. Müşteri neden benden alsın? ✅ video hazır: `2026-12-28-neden-benden/reel.mp4`
 4. İade gelirse ne olur? (bilgi teyidi gerekli)
-5. Şirket kurmam gerekiyor mu? (mali müşavir teyidi gerekli)
+5. Şirket kurmam gerekiyor mu? (Teyitli, 29.12.2026: Mağazanolsun'da şirket kurmadan başlanabilir, isteyen şirket de açar. "Vergi yok" denmez.)
 6. Emekliyim, maaşım kesilir mi? (mali müşavir / SGK teyidi gerekli)
 7. Takipçim yok, yüzümü göstermek istemiyorum
 8. Ne kadar para lazım?

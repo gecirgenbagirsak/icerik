@@ -18,6 +18,7 @@ Kurgu: Üstte konuşulanı çizen hareketli panel, altta insan. Panel 3-6 saniye
 - Kazanç rakamı ve garanti yok. Uyarı dili sert olmasın: kapanış "gel dinle, aklına takılanı sor, sana uygun mu kararını sen ver". Ücretli olduğu, açıklama metninde nötr tek cümleyle yazılır.
 - "Az zaman ayır, para kazan" kalıbı yok (Meta kolay para vaadi sayabilir). Süre söylenebilir, karşılığında para sözü verilmez.
 - "Sermayesiz" veya "bedava" denmez: paketler ücretli, ayrıca yıllık yenileme ücreti var.
+- "Şirket kurmadan da başlayabilirsin, istersen şirketini de açarsın" denebilir (kullanıcı teyidi, 29.12.2026). Vergi ödenmeyeceği anlamına gelecek söz söylenmez.
 - Vergi istisnasında tutar söylenmez: sitede iki farklı rakam geçiyor (3 milyon ve 5,3 milyon TL).
 - Ekrandaki kişiler Türkiye'deki insan profiline uysun: ten rengi, saç, göz. Uymayan stok klip kullanılmaz, mümkünse Türkiye'den mekân görüntüsü eklenir.
 - Kapanış hep aynı: "Bu videoyu kaydet, [kişi] bir arkadaşına gönder. Detaylar için yorumlara EVDEN yaz."
