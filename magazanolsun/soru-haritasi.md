@@ -12,6 +12,7 @@
 
 ## 2. Ne gerekiyor?
 - 🔎 e ticaret yapmak için ne gerekli · e ticarete sıfırdan nasıl başlanır
+- 🔎 (29.12.2026) gerekli belgeler · gerekli evraklar · gerekli şartlar · vergi levhası gerekli mi · başlamak için sermaye
 - 🔎 e ticaret yapmak için ne kadar para lazım · sermayesiz e ticaret yapılır mı
 - 🔎 şirket kurmak gerekir mi · şirket kurmadan satış yapmak cezası · instagramdan satış yapanlar vergi ödüyor mu
 - 🔎 e ticaret yapanlar bağkur öder mi · emekli şirket kurarsa maaşı kesilir mi · ev hanımı vergi muafiyeti
@@ -38,6 +39,7 @@
 6. Emekliyim, maaşım kesilir mi? (mali müşavir / SGK teyidi gerekli)
 7. Takipçim yok, yüzümü göstermek istemiyorum
 8. Ne kadar para lazım?
+9. E-ticarete başlamak için ne gerekli? Metin taslağı onay bekliyor: `2026-12-29-ne-gerekli/metin-taslak.md`
 
 Din konusunda (caiz/helal) hüküm verilmez; istenirse model açıkça anlatılır, hüküm için Diyanet'e yönlendirilir.
 "Günde 1 saat" aramasında iş ya da gelirle ilgili öneri çıkmadı: zaman, başlık değil yan mesaj olmalı.
