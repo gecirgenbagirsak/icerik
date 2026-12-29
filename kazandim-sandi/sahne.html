@@ -148,7 +148,7 @@ function altyazi(){const bin=v=>v%1000?n(v):`${v/1000} bin`;return[
 [52.2,53.6,`${n(K.sandi)} kazandım sandı,`],[53.6,56.4,`cebine ${n(K.kalan)} lira kaldı.`],[56.4,58.6,`Ayda ${bin(K.aylik)} lira.`],[58.6,62,`Yanında çalışan elemanın maaşı ${n(R.eleman_net_maas)}.`],
 [64,67.8,`Şimdi Mağazanolsun’da ${n(R.satis)} liralık bir satış.`],[67.8,70.8,`Kazanç oranın yüzde ${R.kazanc_orani}: ${n(K.prim)} lira.`],[70.8,73.2,`Vergi kesintisi ${n(K.stopaj)} lira.`],[73.2,76,`Hesabına geçen ${n(K.net)} lira.`],[76,78,'Hesap bu kadar.'],
 [78.9,81.9,'Kira yok, eleman yok, elde kalan beden yok.'],[81.9,83.8,'Reklam verirsen onu düşersin,'],[83.8,86,'paket ve yıllık bedel de baştan belli.'],
-[86,87.6,'Birinde ay sonunda öğrenirsin,'],[87.6,89.2,'diğerinde satmadan önce bilirsin.'],[89.2,92,'Sırada hangi iş olsun? Yorumlara yaz.']]}
+[86,87.6,'Birinde ne kaldığını ay sonunda öğrenirsin,'],[87.6,89.2,'diğerinde satmadan önce bilirsin.'],[89.2,92,'Sırada hangi iş olsun? Yorumlara yaz.']]}
 function draw(t){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const s=SAHNE.find(s=>t<s[2])||SAHNE.at(-1);S[s[3]](t);
  if(CAP){const k=altyazi().find(k=>t>=k[0]&&t<k[1]);if(k){c.font='600 42px Sora';const w=Math.min(960,c.measureText(k[2]).width+64);RR(W/2-w/2,1446,w,88,20,'rgba(18,9,40,.88)');T(k[2],W/2,1505,42,{w:600,al:'center',max:900})}}}
 function kapak(){dark();G(()=>{hanger(WHITE);dress()},{x:W/2,y:1130,s:1.12});T('550 KAZANDIM'.replace('550',n(K.sandi)),W/2,420,112,{w:800,al:'center',max:920});T('SANDI',W/2,560,150,{w:800,al:'center',col:PINK});
