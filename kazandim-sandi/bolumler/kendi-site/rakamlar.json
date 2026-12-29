@@ -1,0 +1,16 @@
+{
+  "_not": "Örnek rakamlar, giderler KDV dahil. Satış başı reklam = tiklama_ucreti x kac_tikta_satis.",
+  "alis": 450,
+  "satis": 1000,
+  "tiklama_ucreti": 4,
+  "kac_tikta_satis": 50,
+  "sanal_pos": 43,
+  "kargo": 105,
+  "kac_paketten_biri_iade": 4,
+  "site_paketi_poset": 20,
+  "bagkur_muhasebe_kdv_vergi": 72,
+  "aylik_adet": 400,
+  "kazanc_orani": 20,
+  "vergi_kesintisi": 15,
+  "paket_notu": "PREMIUM paket"
+}
