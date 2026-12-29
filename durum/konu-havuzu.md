@@ -77,3 +77,5 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-28) K: Yemekten sonra neden ağırlık basıyor? Mide gerilmesi, doygunluk sinyali, yutulan hava ve çiğneme, 4 temel bilgi (genel bilgi)
 
 - ✅ (2026-12-28) R: Karnında gaz hissi mi var? Gazın oluşumu, yutulan hava ve bağırsak hassasiyeti (BİLGİ §4, genel bilgi)
+
+- ✅ (2026-12-29) K: Neden sürekli geğiriyorum? Yutulan hava, gazlı içecek ve geğirme, 4 temel bilgi (BİLGİ §4, genel bilgi)
