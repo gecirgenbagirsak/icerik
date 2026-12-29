@@ -79,3 +79,5 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-28) R: Karnında gaz hissi mi var? Gazın oluşumu, yutulan hava ve bağırsak hassasiyeti (BİLGİ §4, genel bilgi)
 
 - ✅ (2026-12-29) K: Neden sürekli geğiriyorum? Yutulan hava, gazlı içecek ve geğirme, 4 temel bilgi (BİLGİ §4, genel bilgi)
+
+- ✅ (2026-12-29) R: Stresli günde karnın geriliyor mu? Yoğun tempo, bağırsak-beyin haberleşmesi ve hassasiyet (BİLGİ §0, genel bilgi)
