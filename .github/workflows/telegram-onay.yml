@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write                   # biten nobet yenisini baslatir
 
 concurrency:
   group: telegram-onay
@@ -21,6 +22,8 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main                    # sirada bekleyen calisma, tetiklendigi andaki eski durumla baslamasin
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,8 +34,19 @@ jobs:
           IG_TOKENS: ${{ secrets.IG_TOKENS }}
           YAYIN: ${{ vars.TELEGRAM_YAYIN }}    # "acik" degilse hicbir sey paylasilmaz
           GIT_KAYDET: "1"
+          GH_TOKEN: ${{ github.token }}     # uzun videonun gecici baglantisi
           DINLE_DK: "320"                  # cevap bekleyen video varken acik kalir
         run: |
           git config user.name "telegram-onay-bot"
           git config user.email "actions@users.noreply.github.com"
           python -u telegram-onay/onay.py dinle
+      - name: Nobeti devret            # GitHub zamanlayicisi saatlerce gecikebiliyor
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --rebase
+          if grep -qE '"durum": "(bekliyor|onay|yayinlaniyor)"|"uretim": "soruldu"' telegram-onay/durum.json; then
+            sleep 20
+            gh workflow run telegram-onay.yml -R "$GITHUB_REPOSITORY" --ref main
+          fi

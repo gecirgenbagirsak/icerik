@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -33,6 +34,9 @@ TR = datetime.timezone(datetime.timedelta(hours=3))
 KUYRUK = os.path.join(KLASOR, "kuyruk.json")
 SORMA = (10, 18)                     # TR saati: yeni video bu aralikta sorulur
 EN_COK_DENEME = 3
+GECICI = "yayin-gecici"
+EN_COK_CEVAPSIZ = 3                  # bu kadar video cevap beklerken yenisi sorulmaz
+YENIDEN_SOR = {"emre-hikaye-01": "sure-siniri"}   # nedeni duzeltilen "hata" videolari bir kez yeniden sorulur
 HEMEN = ("emre-hikaye-01", "emre-hikaye-02", "hata-01")   # kullanici 26.12'de hemen gormek istedi: saat ve sira beklemeden sorulur
 URETIM_DENEMESI = "hata-01"            # buluttan uretilen ilk video; altinda gunluk uretimi baslatma sorusu cikar
 EVET = {"evet", "evet paylaş", "evet paylaşabilirsin", "paylaş", "paylas", "evet paylas", "onay", "onaylıyorum", "onayla"}
@@ -152,9 +156,8 @@ def karar_ver(d, kimlik, evet):
     v = d["videolar"].get(kimlik)
     if not v:
         return
-    if v["durum"] in ("yayinda", "yayinlaniyor", "hata", "kaldirildi"):
+    if v["durum"] in ("yayinda", "yayinlaniyor", "kaldirildi"):
         yaz({"yayinda": "Bu video zaten paylaşıldı.", "yayinlaniyor": "Bu videonun paylaşımı başladı, durduramıyorum.",
-             "hata": "Bu video hata verdiği için bekletiliyor.",
              "kaldirildi": "Bu video sıradan çıkarıldı, paylaşılmayacak."}[v["durum"]], v["mesaj"])
         return
     yeni = "onay" if evet else "ret"
@@ -180,6 +183,7 @@ def karar_ver(d, kimlik, evet):
             if os.environ.get("YAYIN") == "acik":
                 v["aciklama"] = aciklama             # deneme onayinda herkese acik depoya yazma
         v["onay"] = simdi().isoformat(timespec="seconds")
+        v.pop("hata_sayisi", None)                   # hatali videoda Paylas = yeniden dene
         v.pop("deneme_bildirildi", None)
         v["durum"] = "onay"
         v["deneme"] = os.environ.get("YAYIN") != "acik"
@@ -316,6 +320,49 @@ def bitir(d, kimlik, medya):
     yaz("Paylaşıldı: @anahtarteslimeticaret 🎉", v["mesaj"])
 
 
+class YuklemeReddi(RuntimeError):
+    pass
+
+
+def dogrudan_yukle(s, tok, veri, alanlar):
+    c = s.istek(f"{KAYNAK_IG}/media", tok, {**alanlar, "upload_type": "resumable"}, post=True)
+    adres = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v24.0/{c['id']}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(adres, data=veri, method="POST", headers={
+                "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(veri))}), timeout=600) as r:
+            r.read()
+    except urllib.error.HTTPError as e:
+        raise YuklemeReddi(f"{e.code}: {e.read().decode(errors='replace').replace(tok, '***')}") from None
+    s.hazir_bekle(c["id"], tok)
+    return c["id"]
+
+
+def gecici_sil():
+    subprocess.run(["gh", "release", "delete", GECICI, "-R", os.environ["GITHUB_REPOSITORY"], "--yes", "--cleanup-tag"],
+                   capture_output=True)
+
+
+def baglantiyla_yukle(s, tok, veri, alanlar):
+    """Instagram dogrudan yuklenen videoyu ~30 sn icinde isleyemezse reddediyor (olcum 2026-12-29); uzun videolar gecemiyor.
+    Baglantiyla verilince arka planda isler. Video birkac dakika herkese acik durur, sonra silinir: yalnizca ONAYLI video
+    icin cagrilir (kullanici izni, 2026-12-29)."""
+    depo = os.environ["GITHUB_REPOSITORY"]
+    gecici_sil()                                     # yarida kalmis calismadan kalan
+    with tempfile.TemporaryDirectory() as k:
+        yol = os.path.join(k, "video.mp4")
+        with open(yol, "wb") as f:
+            f.write(veri)
+        try:
+            subprocess.run(["gh", "release", "create", GECICI, yol, "-R", depo, "--target", "main", "--prerelease",
+                            "--title", GECICI, "--notes", "Gecici dosya, birazdan silinir."], check=True, capture_output=True)
+            c = s.istek(f"{KAYNAK_IG}/media", tok, {
+                **alanlar, "video_url": f"https://github.com/{depo}/releases/download/{GECICI}/video.mp4"}, post=True)
+            s.hazir_bekle(c["id"], tok)
+        finally:
+            gecici_sil()
+    return c["id"]
+
+
 def paylas(d, kimlik):
     s, tok = instagram()
     v = d["videolar"][kimlik]
@@ -332,14 +379,12 @@ def paylas(d, kimlik):
         veri = telegram_indir(v["dosya"])
         if ozet(veri) != v["dosya_ozet"]:
             raise RuntimeError("indirilen video gonderilenle ayni degil")
-        c = s.istek(f"{KAYNAK_IG}/media", tok, {"media_type": "REELS", "upload_type": "resumable", "thumb_offset": "0",
-                                                "caption": v["aciklama"], "share_to_feed": "true"}, post=True)
-        adres = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v24.0/{c['id']}"
-        with urllib.request.urlopen(urllib.request.Request(adres, data=veri, method="POST", headers={
-                "Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(veri))}), timeout=600) as r:
-            r.read()
-        s.hazir_bekle(c["id"], tok)
-        v["konteyner"] = c["id"]
+        alanlar = {"media_type": "REELS", "thumb_offset": "0", "caption": v["aciklama"], "share_to_feed": "true"}
+        try:
+            v["konteyner"] = dogrudan_yukle(s, tok, veri, alanlar)
+        except YuklemeReddi as e:
+            print(f"  {kimlik}: dogrudan yukleme reddedildi ({str(e)[:200]}); baglantiyla deneniyor")
+            v["konteyner"] = baglantiyla_yukle(s, tok, veri, alanlar)
     v["durum"] = "yayinlaniyor"
     kaydet(d)                                        # yayindan ONCE: cokerse ikinci kez paylasilmaz
     bitir(d, kimlik, s.istek(f"{KAYNAK_IG}/media_publish", tok, {"creation_id": v["konteyner"]}, post=True)["id"])
@@ -366,6 +411,27 @@ def mola(an):
     return an.hour in (12, 20) and an.minute < 32
 
 
+def dugme_yenile(kimlik, v):
+    try:
+        telegram("editMessageReplyMarkup", {"chat_id": os.environ["ONAY_CHAT_ID"].strip(), "message_id": v["mesaj"],
+                                            "reply_markup": dugmeler(kimlik, v["durum"])})
+    except TelegramHatasi as e:
+        print("  dugme guncellenemedi:", e)
+
+
+def yeniden_sor(d):
+    for k, neden in YENIDEN_SOR.items():
+        v = d["videolar"].get(k)
+        if not v or v["durum"] != "hata" or v.get("yeniden") == neden:
+            continue
+        v.update(durum="bekliyor", yeniden=neden)
+        for a in ("onay", "hata_sayisi", "konteyner"):
+            v.pop(a, None)
+        kaydet(d)
+        dugme_yenile(k, v)
+        yaz("Bu videonun paylaşılamama nedenini düzelttim. Hâlâ istiyorsanız Paylaş düğmesine tekrar basın.", v["mesaj"])
+
+
 def calis():
     if not os.environ.get("TELEGRAM_ONAY_TOKEN", "").strip() or not os.environ.get("ONAY_CHAT_ID", "").strip():
         print("Bot anahtari henuz eklenmemis; bir sey yapilmadi.")
@@ -379,6 +445,7 @@ def calis():
         deneme_onaylarini_sifirla(d)
     bak(d)
     if os.environ.get("YAYIN") == "acik":
+        yeniden_sor(d)
         hemen_sor(d, an)
         sor(d, an)
     elif os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
@@ -402,7 +469,8 @@ def calis():
         print(f"  {kimlik}: paylasilamadi ({v['hata_sayisi']}): {type(e).__name__} {str(e)[:300]}")
         if v["hata_sayisi"] >= EN_COK_DENEME:
             v["durum"] = "hata"
-            yaz("Bu videoyu paylaşamadım, bekletiyorum. Claude'a haber verin; tekrar denemeden önce bakılmalı.", v["mesaj"])
+            yaz("Bu videoyu paylaşamadım, bekletiyorum. Tekrar denemek için videonun altındaki Paylaş düğmesine basın; yine olmazsa Merkez sohbetine yazın.", v["mesaj"])
+            dugme_yenile(kimlik, v)
         kaydet(d)
         sys.exit(1)
 
@@ -453,11 +521,11 @@ def kuyruk_oku():
 
 
 def sor(d, an):
-    """Gunde en fazla bir yeni video sorar. Cevap ya da paylasim bekleyen video varken yenisini gondermez."""
+    """Gunde en fazla bir yeni video sorar. EN_COK_CEVAPSIZ video cevap beklerken yenisini gondermez."""
     v = d["videolar"]
     if not (SORMA[0] <= an.hour < SORMA[1]):
         return
-    if any(x["durum"] in ("bekliyor", "onay", "yayinlaniyor") for x in v.values()):
+    if sum(x["durum"] in ("bekliyor", "onay", "yayinlaniyor") for x in v.values()) >= EN_COK_CEVAPSIZ:
         return
     if any(x.get("gonderim", "")[:10] == an.date().isoformat() for x in v.values()):
         return
