@@ -1,8 +1,8 @@
-"""Altyazı metnini ElevenLabs ile seslendirir, cümleleri sahnelere yayar: ses/ses.wav + ses/zaman.json
-Kullanım: python3 seslendir.py [--yeniden]   (sonra: node render.js). Ses kimliği ve model motor/uret.py ile aynı."""
+"""Altyazı metnini ElevenLabs ile seslendirir, cümleleri sahnelere yayar: bolumler/<bölüm>/ses/
+Kullanım: python3 seslendir.py <bölüm> [--yeniden]   (sonra: node render.js <bölüm>). Ses kimliği ve model motor/uret.py ile aynı."""
 import base64, json, os, re, subprocess, sys, urllib.request
 from pathlib import Path
-D = Path(__file__).resolve().parent; S = D / "ses"; S.mkdir(exist_ok=True)
+D = Path(__file__).resolve().parent; AD = next((a for a in sys.argv[1:] if a[0] != "-"), "butik"); S = D / "bolumler" / AD / "ses"; S.mkdir(exist_ok=True)
 SES = os.environ.get("ELEVENLABS_VOICE_ID") or "fg8pljYEn5ahwjyOQaro"  # Mustafa Silici
 MODEL = os.environ.get("ELEVENLABS_MODEL") or "eleven_v4"
 BIR = " bir iki üç dört beş altı yedi sekiz dokuz".split(" "); ON = " on yirmi otuz kırk elli altmış yetmiş seksen doksan".split(" ")
@@ -16,13 +16,14 @@ def yazi(n):
     return " ".join(x for x in p + [ON[n // 10], BIR[n % 10]] if x)
 
 def oku(t):
+    t = re.sub(r"(\d+),5\b", lambda m: yazi(int(m[1])) + " buçuk", t)
     t = re.sub(r"\d{1,3}(?:\.\d{3})+|\d+", lambda m: yazi(int(m[0].replace(".", ""))), t)
     return t.replace("Mağazanolsun’da", "Mağazan Olsun'da")
 
-satir = json.loads(subprocess.check_output(["node", D / "render.js", "metin"]))
+satir = json.loads(subprocess.check_output(["node", D / "render.js", AD, "metin"]))
 metin = [oku(k[2]) for k in satir]
 # sahne sonlarında nefes payı (cümle sırası sahne saniyesinden bulunur)
-SAHNE_SONU = {7: .35, 10: .45, 20: .5, 38: .5, 46: .4, 50.5: .5, 56.4: 1.6, 62: 1.7, 78: .7, 86: .5, 89.2: .4, 92: 2.2}
+SAHNE_SONU = {7: .35, 10: .45, 20: .5, 37: .5, 38: .5, 45: .4, 46: .4, 50.5: .5, 56.4: 1.6, 62: 1.7, 78: .7, 86: .5, 89.2: .4, 92: 2.2}
 tam = " ".join(metin); ham = S / "ham.json"
 if "--yeniden" in sys.argv or not ham.exists() or json.loads(ham.read_text())["metin"] != tam:
     print(len(tam), "karakter seslendiriliyor")

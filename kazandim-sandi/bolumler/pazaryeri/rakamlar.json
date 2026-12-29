@@ -1,0 +1,16 @@
+{
+  "_not": "Örnek rakamlar, tüm kesintiler KDV dahil. Giderlerin KDV'si satışın KDV'sini karşıladığı için ayrı KDV satırı yok.",
+  "alis": 450,
+  "satis": 1000,
+  "komisyon_orani": 21.5,
+  "kargo_hizmet_bedeli": 110,
+  "iade_basina_kargo": 195,
+  "kac_paketten_biri_iade": 4,
+  "reklam": 50,
+  "paketleme": 10,
+  "bagkur_muhasebe_vergi": 65,
+  "aylik_adet": 400,
+  "kazanc_orani": 20,
+  "vergi_kesintisi": 15,
+  "paket_notu": "PREMIUM paket"
+}
