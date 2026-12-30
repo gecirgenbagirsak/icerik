@@ -81,3 +81,5 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-29) K: Neden sürekli geğiriyorum? Yutulan hava, gazlı içecek ve geğirme, 4 temel bilgi (BİLGİ §4, genel bilgi)
 
 - ✅ (2026-12-29) R: Stresli günde karnın geriliyor mu? Yoğun tempo, bağırsak-beyin haberleşmesi ve hassasiyet (BİLGİ §0, genel bilgi)
+
+- ✅ (2026-12-30) K: Gün boyu su içmeyi unutuyor musun? Sıvı, dışkı kıvamı ve bağırsak ritmi, 4 temel bilgi (genel bilgi)
