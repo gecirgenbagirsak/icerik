@@ -109,7 +109,7 @@ Bakılacak sayı: ilk saniyelerdeki izleyici tutma oranı ve kaydetme/gönderme.
 # Seri: "Farkında mısın?" (online gelir yolları)
 Amaç: rakam vermeden, online gelir yollarını fark ettirmek.
 
-1. **Telefonundaki 5 gelir kapısı** ✅ video hazır: `2026-12-28-bes-kapi/reel.mp4`
+1. **Telefonundaki 5 gelir kapısı** ✅ yayında (30.12.2026): `2026-12-28-bes-kapi/reel-yeni-kadro.mp4` · https://www.instagram.com/reel/DhkVf2cu11i/
 2. **Zaten yapıyorsun:** Beğendiğin ürünü herkese öneriyorsun ama kazanan hep başkası mı?
 3. **Bildiğin şey değerli:** "Benim bir becerim yok" mu diyorsun?
 4. **Bir saatin nereye gidiyor?** 20 dk ürün seç, 20 dk içerik hazırla, 20 dk mesajlara dön.
