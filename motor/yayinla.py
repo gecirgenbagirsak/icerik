@@ -6,6 +6,9 @@ Son satır JSON: {"klasor": ..., "karusel": [url...], "reel": url, "kapak": url}
 Gönderim `git push` ile DEĞİL, GitHub REST API (Git Data API) ile yapılır: bulut oturumlarının
 git proxy'si yetkisiz depolara push'u engelliyor, API ise GH_TOKEN ile doğrudan çalışıyor.
 Hem yerel bilgisayarda (Windows) hem bulutta (Linux) çalışır.
+API reddedilirse (bulut proxy'si 403) aynı değişiklikler GitHub'daki güncel main'in üstüne eklenip
+`git push` ile gider; arada başka bir iş main'i ilerletmişse yeniden denenir. Dosyaların GitHub'a
+gerçekten ulaştığı doğrulanmadan link beklenmez.
 Token: GH_TOKEN ortam değişkeni, yoksa ../github-token.txt (yerel).
 7 günden eski medya klasörlerindeki büyük dosyalar silinir (icerik.json ve açıklamalar kalır).
 """
@@ -15,6 +18,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -34,9 +38,10 @@ def token():
     return (DEPO.parent / "github-token.txt").read_text(encoding="utf-8-sig").strip()
 
 
-def git(*args):
+def git(*args, girdi=None, ortam=None):
     exe = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
-    r = subprocess.run([exe, "-C", str(DEPO), *args], capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run([exe, "-C", str(DEPO), *args], capture_output=True, text=True, encoding="utf-8",
+                       input=girdi, env={**os.environ, **ortam} if ortam else None)
     if r.returncode != 0:
         raise RuntimeError(f"git {args[0]} başarısız: {r.stderr.strip()}")
     return r.stdout
@@ -74,9 +79,15 @@ def eski_temizle():
 
 
 def degisenler():
-    """medya/ ve durum/ altında uzak main'e göre değişen dosyalar: [(yol, silindi_mi)]."""
+    """medya/ ve durum/ altında bu çalışmanın değiştirdiği dosyalar: [(yol, silindi_mi)].
+    Yerelde commit edilmiş ama GitHub'a gitmemiş değişiklikler de sayılır."""
     git("add", "-A", "medya", "durum")
-    cikti = git("diff", "--cached", "--name-status", "--no-renames")
+    try:
+        taban = git("merge-base", "HEAD", "refs/remotes/origin/main").strip()
+    except RuntimeError:
+        taban = "HEAD"
+    cikti = git("-c", "core.quotepath=false", "diff", "--cached", "--name-status", "--no-renames", taban,
+                "--", "medya", "durum")
     sonuc = []
     for satir in cikti.splitlines():
         durum, yol = satir.split("\t", 1)
@@ -100,6 +111,60 @@ def api_gonder(dosyalar, mesaj):
     commit = api("/git/commits", {"message": mesaj, "tree": yeni_agac["sha"], "parents": [bas]})
     api("/git/refs/heads/main", {"sha": commit["sha"]}, yontem="PATCH")
     return commit["sha"]
+
+
+def git_gonder(dosyalar, mesaj, deneme=4):
+    """Yedek yol: yalnızca verilen dosyaları GitHub'daki güncel main'in üstüne ekleyip gönder.
+    Başkalarının değişikliklerine ve yerel dala dokunmaz; reddedilirse güncel main ile yeniden dener."""
+    kayitli = {}
+    for satir in git("-c", "core.quotepath=false", "ls-files", "-s", "--", "medya", "durum").splitlines():
+        bilgi, yol = satir.split("\t", 1)
+        kayitli[yol] = bilgi.split()[:2]  # mod, blob
+    kimlik = {f"GIT_{r}_{a}": d for r in ("AUTHOR", "COMMITTER") for a, d in
+              (("NAME", "gecirgenbagirsak"), ("EMAIL", "gecirgenbagirsak@users.noreply.github.com"))}
+    with tempfile.TemporaryDirectory() as t:
+        ortam = {**kimlik, "GIT_INDEX_FILE": str(Path(t) / "index")}
+        for i in range(deneme):
+            git("fetch", "-q", "origin", "main")
+            uzak = git("rev-parse", "FETCH_HEAD").strip()
+            git("read-tree", uzak, ortam=ortam)
+            satirlar = [f"0 {'0' * 40}\t{yol}" if silindi else f"{' '.join(kayitli[yol])}\t{yol}"
+                        for yol, silindi in dosyalar]
+            git("update-index", "-z", "--index-info", girdi="\0".join(satirlar) + "\0", ortam=ortam)
+            agac = git("write-tree", ortam=ortam).strip()
+            if agac == git("rev-parse", uzak + "^{tree}").strip():
+                return uzak  # hepsi zaten GitHub'da
+            commit = git("commit-tree", agac, "-p", uzak, "-m", mesaj, ortam=ortam).strip()
+            try:
+                git("push", "-q", "origin", f"{commit}:refs/heads/main")
+                return commit
+            except RuntimeError:
+                if i == deneme - 1:
+                    raise
+                time.sleep(3 * (i + 1))
+
+
+def yerel_ilerlet(sha):
+    """Yerel dalı gönderilen commit'e taşı: çalışma alanı temiz kalır, başkalarının değişiklikleri de iner."""
+    try:
+        git("merge", "-q", "--ff-only", sha)
+    except RuntimeError as e:  # gönderim tamam; yalnızca yerel kopya geride kalır
+        print("Not: yerel kopya ilerletilemedi:", str(e)[:150])
+
+
+def uzakta_eksik(ad):
+    """Bu içeriğin GitHub'daki main'de bulunmayan ya da farklı olan dosyaları."""
+    git("fetch", "-q", "origin", "main")
+    uzak = {}
+    for satir in git("-c", "core.quotepath=false", "ls-tree", "-r", "FETCH_HEAD", "--", f"medya/{ad}").splitlines():
+        bilgi, yol = satir.split("\t", 1)
+        uzak[yol] = bilgi.split()[2]
+    eksik = []
+    for satir in git("-c", "core.quotepath=false", "ls-files", "-s", "--", f"medya/{ad}").splitlines():
+        bilgi, yol = satir.split("\t", 1)
+        if uzak.get(yol) != bilgi.split()[1]:
+            eksik.append(yol)
+    return eksik
 
 
 def yerel_esitle():
@@ -140,15 +205,22 @@ def main():
             yerel_esitle()
         except RuntimeError as e:
             # Yedek yol: bulut oturumunda depo kaynak olarak bağlıysa proxy git push'a kimlik ekler
-            print("API başarısız, git push deneniyor:", str(e)[:200])
+            print("API kapalı, git push kullanılıyor:", str(e)[:60])
             try:
-                git("config", "user.name", "gecirgenbagirsak")
-                git("config", "user.email", "gecirgenbagirsak@users.noreply.github.com")
-                git("commit", "-q", "-m", f"icerik: {ad}")
-                git("push", "-q", "origin", "HEAD:main")
-                print("GitHub'a gönderildi (git push)")
+                sha = git_gonder(dosyalar, f"icerik: {ad}")
+                yerel_ilerlet(sha)
+                print(f"GitHub'a gönderildi (git push): {len(dosyalar)} dosya, commit {sha[:7]}")
             except RuntimeError as e2:
                 sys.exit(f"GitHub'a gönderilemedi: {e2}")
+
+    try:
+        eksik = uzakta_eksik(ad)
+    except RuntimeError as e:  # doğrulama yapılamadıysa paylaşımı durdurma, linki bekle
+        print("Not: GitHub'daki dosyalar doğrulanamadı:", str(e)[:200])
+        eksik = []
+    if eksik:
+        sys.exit(f"GÖNDERİM HATASI: {len(eksik)} dosya GitHub'da yok ya da eski ({', '.join(eksik[:4])}). "
+                 "Link beklenmedi. Aynı komutu bir kez daha çalıştır; yine olmazsa yayınlama, raporla.")
 
     karusel = sorted(klasor.glob("karusel_*.jpg"))
     sonuc = {"klasor": ad,

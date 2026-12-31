@@ -19,7 +19,7 @@ Bu dosya, her gün otomatik çalışan içerik görevinin uyduğu kurallardır. 
 
 ## Token tasarrufu (kullanıcı istedi: etkileşim düşmesin ama limit de bitmesin)
 - Görsel aramasında tasarruf YAPILMAZ: her slayt/sahne için metne birebir uyan görsel çıkana kadar en fazla 4 farklı sorgu dene (bkz. "Görsel–metin uyumu"). Tasarruf okuma ve raporda yapılır.
-- Gereksiz dosya okuma yok: sadece KURALLAR.md, konu-havuzu.md, yayin-gunlugu.json ve örnek icerik.json.
+- Gereksiz dosya okuma yok: `motor/ozet.py <slot>` gereken her şeyi (sağlık beyanı kuralları TAM) tek çıktıda verir; dosyaları ayrıca açma.
 - Kalite kontrolünde tek birleşik görsel aç (karusel için tüm slaytlar bir görselde, reel için tüm kareler bir görselde).
 - Kısa düşün, kısa raporla.
 
@@ -91,7 +91,7 @@ Amaç: bu şikâyetleri yaşayan izleyicinin DM'den bize yazması. Ürün konuş
 - uret.py karuselden ayrıca `karusel_video.mp4` (YouTube Shorts) üretir: her slayt ekranda, slayt metni seslendirilir. Seslendirme varsayılan olarak başlık + metindir; daha akıcı olsun istersen slayta `"ses": "..."` alanı ekle (sade, tek-iki cümle). Kapakta 'Kaydırarak oku' videoda otomatik gizlenir. Video ≤ 90 sn olmalı.
 
 ## Reels (akşam)
-- 6-8 sahne, toplam 30-45 sn. İlk sahne kanca + `baslik` (üstte turuncu kutu, kısa soru). Her sahne 1 cümle seslendirme.
+- 6-8 sahne, toplam 30-45 sn (bütün sahnelerin `ses` metni toplam ~430-580 karakter; genelde 7-8 sahne). İlk sahne kanca + `baslik` (üstte turuncu kutu, kısa soru). Her sahne 1 cümle seslendirme.
 - Sahne akışı: belirti (1-2 sahne) → sindirim sistemi nasıl çalışır / neler eşlik edebilir (3-4 sahne, genel bilgi) → kapanış kartı (seslendirme: "Bu şikâyetleri sen de yaşıyorsan bize DM'den yaz, detaylı bilgi verelim."). Çözüm/ipucu/ürün sahnesi YOK.
 - Her sahneye konuya uyan 1-2 Pixabay video klibi (`video: id` veya `[id, id]`).
 - Dosya ≤ 20 MB (uret.py zaten sınırlıyor).

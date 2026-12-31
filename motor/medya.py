@@ -149,7 +149,8 @@ def m_ara(tur, sorgu, adet=12):
         resimler = h.get("thumbnails") or h.get("previews") or [{}]
         sonuc.append({"id": f"m:{h['id']}", "onizleme": resimler[0].get("url"),
                       "bilgi": f"{_sure_sn(h.get('duration'))}s {h.get('quality', '')}",
-                      "etiket": h.get("name", "")})
+                      "etiket": h.get("name", ""),
+                      "klip": ((h.get("previews") or [{}])[0]).get("url")})
     return sonuc
 
 
@@ -394,11 +395,78 @@ def indir_video(vid):
     return yol
 
 
+# ---------------------------------------------------------------- hızlı önizleme + tekrar kontrolü
+KLIP_DIZINI = CACHE / "onizleme_klipleri.json"
+
+
+def _klip_dizini():
+    try:
+        return json.loads(KLIP_DIZINI.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def klipleri_kaydet(hits):
+    """Aramada çıkan Magnific videolarının küçük önizleme klip adreslerini sakla (onizleme.py kullanır)."""
+    yeni = {h["id"]: h["klip"] for h in hits if h.get("klip")}
+    if yeni:
+        CACHE.mkdir(exist_ok=True)
+        KLIP_DIZINI.write_text(json.dumps({**_klip_dizini(), **yeni}), encoding="utf-8")
+
+
+def onizleme_video(vid):
+    """Kontrol için küçük klip. Magnific: aynı kadrajlı küçük önizleme (büyük ham dosya inmez).
+    Adresi bilinmiyorsa ya da başka kaynaksa asıl klip."""
+    if not _magnific_mi(vid):
+        return indir_video(vid)
+    asil = CACHE / f"video_m{vid[2:]}.mp4"
+    yol = CACHE / f"klip_m{vid[2:]}.mp4"
+    if asil.exists():
+        return asil
+    if not yol.exists():
+        url = _klip_dizini().get(vid)
+        if not url:
+            return indir_video(vid)
+        try:
+            CACHE.mkdir(exist_ok=True)
+            yol.write_bytes(_get(url, deneme=2))
+        except Exception as e:
+            print(f"[medya] küçük önizleme alınamadı ({e}), asıl klip indiriliyor", file=sys.stderr)
+            yol.unlink(missing_ok=True)
+            return indir_video(vid)
+    return yol
+
+
+def _kimlik_no(kimlik):
+    """Depo (d:) ve Magnific (m:) aynı numarayı paylaşır; Pixabay ayrıdır."""
+    k = str(kimlik)
+    return "m" + k[2:] if k[:2] in ("d:", "m:") else "p" + k
+
+
+def son_kullanilanlar(gun=14):
+    """Son günlerde paylaşılan görsel ID'leri -> tarih (durum/yayin-gunlugu.json)."""
+    import datetime
+    sinir = (datetime.date.today() - datetime.timedelta(days=gun)).isoformat()
+    try:
+        d = json.loads((KOK / "durum" / "yayin-gunlugu.json").read_text(encoding="utf-8-sig"))
+    except Exception as e:
+        print(f"[medya] yayın günlüğü okunamadı ({e}), tekrar kontrolü yapılamadı", file=sys.stderr)
+        return {}
+    return {_kimlik_no(k): e["tarih"] for e in d if e.get("tarih", "") >= sinir for k in e.get("pixabay") or []}
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "ara":
         tur, sorgu = sys.argv[2], sys.argv[3]
         cikis = Path(sys.argv[4]) if len(sys.argv) > 4 else KOK / f"_onizleme_{tur}.jpg"
         hits = ara(tur, sorgu)
+        klipleri_kaydet(hits)
+        kullanilan = son_kullanilanlar()
+        for h in hits:
+            t = kullanilan.get(_kimlik_no(h["id"]))
+            if t:
+                h["bilgi"] += " KULLANILDI"
+                h["etiket"] = f"[KULLANILDI {t}, SEÇME] {h['etiket']}"
         kontak_sayfasi(hits, cikis)
         kaynak = ", ".join(sorted({"depo" if _depo_mu(h["id"]) else "Magnific" if _magnific_mi(h["id"])
                                    else "Pixabay" for h in hits}))

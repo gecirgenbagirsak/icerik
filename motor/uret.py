@@ -44,6 +44,8 @@ EL_ANAHTAR_DOSYASI = Path(__file__).resolve().parent.parent.parent / "elevenlabs
 # Güvenli alan (1080x1920 dikey video): Instagram/YouTube arayüzü üstte ~200 px, altta ~480 px ve
 # sağ kenarda (beğen/yorum ikonları) ~140 px'i kapatır. Yazılar bu bölgelere girmez.
 GUVENLI_UST, GUVENLI_ALT, GUVENLI_SAG = 200, 1440, 940
+REEL_SURE = (30, 45)  # KURALLAR.md: reels toplam süresi (sn)
+KONUSMA_HIZI = 14.3   # karakter/sn; 25-30.12.2026 reels'lerinden ölçüldü (14,0-14,6)
 KANCA_MAX = 50  # kapak / ilk sahne kancası en fazla bu kadar karakter
 
 
@@ -546,6 +548,29 @@ def kanca_kontrol(spec):
         raise SystemExit("KANCA HATASI:\n- " + "\n- ".join(hatalar))
 
 
+def sahne_suresi(s):
+    """Sahnenin seslendirme üretilmeden tahmini süresi (sn)."""
+    return len(s["ses"]) / KONUSMA_HIZI + 0.25
+
+
+def tahmini_sure(spec):
+    return sum(sahne_suresi(s) for s in spec["sahneler"])
+
+
+def sure_uyarisi(spec):
+    """Reels 30-45 sn dışında kalacaksa uyarı metni, değilse None (üretimi durdurmaz)."""
+    t = tahmini_sure(spec)
+    en_az, en_cok = REEL_SURE
+    if t < en_az:
+        ek = int((en_az + 3 - t) * KONUSMA_HIZI)
+        return (f"SÜRE UYARISI: reels yaklaşık {t:.0f} sn olacak, en az {en_az} sn olmalı. "
+                f"Seslendirmeye toplam ~{ek} karakter ekle (tercihen yeni bir genel bilgi sahnesi).")
+    if t > en_cok:
+        return (f"SÜRE UYARISI: reels yaklaşık {t:.0f} sn olacak, en çok {en_cok} sn olmalı. "
+                f"Seslendirmeden ~{int((t - en_cok + 2) * KONUSMA_HIZI)} karakter çıkar.")
+    return None
+
+
 # Görselde istenmeyen içerik (goruntu açıklamasında ya da depo görsel başlığında geçerse üretim durur)
 import re  # noqa: E402
 GORSEL_YASAK = re.compile(
@@ -610,6 +635,8 @@ def main():
         if sadece_video:
             return
     if "reel" in spec:
+        if handle == "gecirgenbagirsak" and sure_uyarisi(spec["reel"]):
+            print(sure_uyarisi(spec["reel"]))
         f = reel(spec["reel"], klasor, handle)
         (klasor / "reel_aciklama.txt").write_text(spec["reel"]["aciklama"], encoding="utf-8")
         print(f"reel: {f.name} {sure(f):.1f} sn, {f.stat().st_size / 1e6:.1f} MB")
