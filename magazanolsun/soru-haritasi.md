@@ -35,11 +35,11 @@
 2. Güvenilir mi, nasıl anlarım?
 3. Müşteri neden benden alsın? ✅ video hazır: `2026-12-28-neden-benden/reel.mp4`
 4. İade gelirse ne olur? (bilgi teyidi gerekli)
-5. Şirket kurmam gerekiyor mu? (Teyitli, 29.12.2026: Mağazanolsun'da şirket kurmadan başlanabilir, isteyen şirket de açar. "Vergi yok" denmez.)
+5. Şirket kurmadan başlayabilir miyim? ✅ video hazır: `2026-12-31-sirketsiz/reel.mp4` (yayın: 02.01.2027 12.30). Kullanıcı teyidi 29.12.2026: şirket kurmadan başlanabilir, isteyen şirket de açar. "Vergi yok" denmez.
 6. Emekliyim, maaşım kesilir mi? (mali müşavir / SGK teyidi gerekli)
 7. Takipçim yok, yüzümü göstermek istemiyorum
 8. Ne kadar para lazım?
-9. E-ticarete başlamak için ne gerekli? Metin taslağı onay bekliyor: `2026-12-29-ne-gerekli/metin-taslak.md`
+9. E-ticarete başlamak için ne gerekli? Metin taslağı bekliyor: `2026-12-29-ne-gerekli/metin-taslak.md`. Şirket bölümü ayrı video oldu (5. sıra); 30.12.2026'daki "15 iş" reeliyle de örtüşüyor, yeniden yazılmadan üretilmez.
 
 Din konusunda (caiz/helal) hüküm verilmez; istenirse model açıkça anlatılır, hüküm için Diyanet'e yönlendirilir.
 "Günde 1 saat" aramasında iş ya da gelirle ilgili öneri çıkmadı: zaman, başlık değil yan mesaj olmalı.
