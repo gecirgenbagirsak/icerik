@@ -50,6 +50,9 @@ Günlükte bugünün tarihi (Europe/Istanbul) + bu slot + instagram linki varsa 
 ## 4. Üret ve kontrol et
 - KANCA (zorunlu): karuselin ilk slaytı `"tip": "kapak"` + `baslik`; reels'in ilk sahnesinde `baslik`. Kanca en fazla 50 karakter, kısa, merak uyandıran bir soru/iddia. Yoksa `uret.py` "KANCA HATASI" ile durur → düzelt.
 - `$PY motor/uret.py medya/<klasör>` — yazı alana sığmazsa önce kendiliğinden küçülür; yine sığmazsa "sığmıyor, kısalt" hatasıyla durur → o metni kısalt, tekrar üret. Taşan/kesilen yazı ASLA yayınlanmaz.
+- **BEKLEME KURALI (aksam slotu, ZORUNLU):** her "bitti mi?" kontrolü bütün konuşmayı yeniden okutur ve kullanıcının Claude limitini yer. Reels üretimini (her tekrar üretimde de) TEK komutla başlatıp bekle; Bash aracının `timeout` değerini **600000** ver:
+  `cd <depo kökü>; export PY=/tmp/venv/bin/python; rm -f /tmp/uret.log; nohup sh -c '$PY motor/uret.py medya/<klasör>; echo "BITTI kod=$?"' > /tmp/uret.log 2>&1 </dev/null & SECONDS=0; until grep -q "^BITTI" /tmp/uret.log 2>/dev/null || [ $SECONDS -gt 570 ]; do sleep 5; done; tail -15 /tmp/uret.log`
+  Çıktıda `BITTI` yoksa üretim sürüyordur: üretimi YENİDEN BAŞLATMA, yalnızca aynı beklemeyi (`SECONDS=0; until ... done; tail -15 /tmp/uret.log`) yine `timeout` 600000 ile tekrarla. `kod=0` değilse hata mesajına göre düzelt. Beklerken `ps`, `ls`, kısa `sleep` gibi ara kontroller yapma, ara mesaj yazma.
 - Görsel kontrol: `$PY motor/kontrol.py medya/<klasör> /tmp/kontrol.jpg` → görseli aç. Kırmızı taralı alanlar Instagram/YouTube arayüzünün kapattığı yerlerdir. Kontrol et: (1) hiçbir yazı kırmızı alana girmiyor, (2) yazı taşmamış/kesilmemiş, (3) yüz ve konu kadrajda (videoda gerekirse `"x"`, karuselde `"odak"` ile düzelt), (4) kapak kancası ilk bakışta okunuyor, (5) HER slaytta/sahnede görsel, üstündeki başlık + metnin anlattığı eylemi/durumu gösteriyor (slayt slayt tek tek sor: "Bu fotoğraf bu cümleyi anlatıyor mu?"; KURALLAR.md eşleme tablosu), (6) yasak görsel içerik yok (alkol, sigara, tartı/kilo, hap, kan), (7) aynı poz tekrarlanmıyor. Biri bile tutmuyorsa görseli değiştir ve tekrar üret. Raporda her slayt için "metin → görsel" eşleşmesini tek satırla yaz.
 - Sağlık beyanı denetimi: `uret.py` üretimden önce `motor/beyan_kontrol.py` çalıştırır; "SAĞLIK BEYANI HATASI" verirse metni SAGLIK-BEYANI.md'ye göre düzelt (kelime oyunuyla atlatmak YASAK) ve tekrar üret. Elle de çalıştırılabilir: `$PY motor/beyan_kontrol.py medya/<klasör>`.
 - Metin kontrolü: tüm slayt/sahne metinlerini ve açıklamayı tek tek oku; SAGLIK-BEYANI.md'deki 10 yasağın her birini tek tek sor. Tavsiye, ipucu, "yap/yapma" önerisi varsa çıkar; yerine genel bilgi koy; kapanış her zaman DM çağrısıdır. Emin değilsen o cümleyi çıkar.
@@ -58,10 +61,12 @@ Günlükte bugünün tarihi (Europe/Istanbul) + bu slot + instagram linki varsa 
 ## 5. Kaydet ve yayınla
 1. `durum/yayin-gunlugu.json`'a kaydı ekle (tarih, slot, format, konu, klasor, pixabay ID'leri; linkler boş) ve `durum/konu-havuzu.md`'de konuyu ✅ (tarih) ile işaretle.
 2. `$PY motor/yayinla.py medya/<klasör>` → son satırdaki JSON'dan URL'leri al. (Medya + durum GitHub'a gider.)
+   - aksam slotunda bu komut 7 dakikaya kadar link bekleyebilir: Bash `timeout` değerini 600000 ver, tek komutta bitmesini bekle, arada kontrol etme.
 3. Instagram: ChatPlace aracı `virale_publish_content` — botId `01a1caef-0eda-7327-b1c8-4ff3afb8f256`, idempotencyKey `ig-<klasör>`.
    - ogle: publishType "carousel", carouselItems = karusel URL'leri sırayla, caption = karusel_aciklama.txt.
    - aksam: publishType "reel", videoUrl = reel URL, coverUrl = kapak URL, caption = reel_aciklama.txt.
    - `virale_publication_status` ile "published" olana kadar 30-60 sn aralıkla kontrol et. failed + submittedAt boş → AYNI key ile tekrar dene. timeout → ASLA tekrar deneme, raporla.
+   - aksam: ilk durum kontrolünden önce tek seferde 90 sn bekle (`sleep 90`); reels genelde o sürede yayınlanır.
 4. YouTube (iki slotta da): ogle → video = `medya/<klasör>/karusel_video.mp4` (uret.py otomatik üretir), açıklama = karusel_aciklama.txt; aksam → video = reel.mp4, açıklama = reel_aciklama.txt. Komut: `$PY motor/youtube.py yukle <video> --baslik "<≤90 karakter> #Shorts" --aciklama-dosyasi <açıklama> --etiketler "<5-8 etiket>" --gizlilik public`. Oturum hatası olursa YouTube'u atla ve raporla. Instagram başarısız olsa bile YouTube'u dene (ve tersi).
 5. Günlükteki kayda instagram permalink ve youtube linkini yaz, sonra tekrar `$PY motor/yayinla.py medya/<klasör>` çalıştır (durum dosyası GitHub'a gider).
 
