@@ -35,7 +35,7 @@
 2. Güvenilir mi, nasıl anlarım?
 3. Müşteri neden benden alsın? ✅ video hazır: `2026-12-28-neden-benden/reel.mp4`
 4. İade gelirse ne olur? (bilgi teyidi gerekli)
-5. Şirket kurmadan başlayabilir miyim? ✅ video hazır: `2026-12-31-sirketsiz/reel.mp4` (yayın: 02.01.2027 12.30). Kullanıcı teyidi 29.12.2026: şirket kurmadan başlanabilir, isteyen şirket de açar. "Vergi yok" denmez.
+5. Şirket kurmadan başlayabilir miyim? ✅ video hazır: `2026-12-31-sirketsiz/reel.mp4` (yayın: 01.01.2027 Cuma 12.00). Kullanıcı teyidi 29.12.2026: şirket kurmadan başlanabilir, isteyen şirket de açar. "Vergi yok" denmez.
 6. Emekliyim, maaşım kesilir mi? (mali müşavir / SGK teyidi gerekli)
 7. Takipçim yok, yüzümü göstermek istemiyorum
 8. Ne kadar para lazım?
