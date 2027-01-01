@@ -87,3 +87,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 - ✅ (2026-12-30) R: Adet döneminde karnın şişiyor mu? Hormon düzeyleri, bağırsak hareketi ve gaz-şişkinlik hissi (genel bilgi)
 
 - ✅ (2026-12-31) K: Acılı yemekten sonra karnın yanıyor mu? Mide-bağırsak sinir uçları ve bağırsak hareketi, 4 temel bilgi (genel bilgi)
+- ✅ (2027-01-01) K: Akşam pantolonun düğmesi sıkıyor mu? Gaz oluşumu, hassasiyet ve kabızlık, 4 temel bilgi (genel bilgi)
