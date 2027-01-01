@@ -88,3 +88,4 @@ Havuz azalınca aynı çerçevede yeni **genel bilgi** konuları üretip "Açık
 
 - ✅ (2026-12-31) K: Acılı yemekten sonra karnın yanıyor mu? Mide-bağırsak sinir uçları ve bağırsak hareketi, 4 temel bilgi (genel bilgi)
 - ✅ (2027-01-01) K: Akşam pantolonun düğmesi sıkıyor mu? Gaz oluşumu, hassasiyet ve kabızlık, 4 temel bilgi (genel bilgi)
+- ✅ (2027-01-01) R: Yemeği hızlı yiyince karnın şişiyor mu? Yutulan hava ve gaz oluşumu (genel bilgi)
