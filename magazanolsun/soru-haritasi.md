@@ -32,7 +32,7 @@
 
 ## Videolar için sıra
 1. Ne satabilirim? ✅ yayında (29.12.2026): `2026-12-28-ne-satabilirim/reel-yeni-kadro.mp4` · https://www.instagram.com/reel/DhhwsgtsN1K/
-2. Güvenilir mi, nasıl anlarım?
+2. Güvenilir mi, nasıl anlarım? Metin taslağı onay bekliyor: `2027-01-01-guvenilir-mi/metin-taslak.md` (icerik-plani.md 6. ve 8. fikrin yerine geçer)
 3. Müşteri neden benden alsın? ✅ yayında (31.12.2026): https://www.instagram.com/reel/DhngCTWgOyO/ · `2026-12-28-neden-benden/reel.mp4`
 4. İade gelirse ne olur? (bilgi teyidi gerekli)
 5. Şirket kurmadan başlayabilir miyim? ✅ yayında (01.01.2027): https://www.instagram.com/reel/DhpbodbsK0Z/ · `2026-12-31-sirketsiz/reel.mp4`. Kullanıcı teyidi 29.12.2026: şirket kurmadan başlanabilir, isteyen şirket de açar. "Vergi yok" denmez.
