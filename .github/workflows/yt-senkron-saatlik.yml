@@ -38,5 +38,4 @@ jobs:
         run: |
           git config user.name "yt-senkron-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add yt-senkron/durum.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "yt senkron: durum" && git pull --rebase -q && git push)
+          bash .github/kaydet.sh "yt senkron: durum" yt-senkron/durum.json

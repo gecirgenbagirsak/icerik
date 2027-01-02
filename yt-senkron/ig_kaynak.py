@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -70,10 +71,37 @@ def gh(url, data=None, method=None, tip=None):
                                              timeout=900).read() or b"{}")
 
 
+def varlik_bul(rel_id, ad):
+    """Release'teki aynı adlı dosyanın kimliği (yoksa None)."""
+    for sayfa in range(1, 12):
+        liste = gh(f"https://api.github.com/repos/{REPO}/releases/{rel_id}/assets?per_page=100&page={sayfa}")
+        for v in liste or []:
+            if v["name"] == ad:
+                return v["id"]
+        if not liste or len(liste) < 100:
+            return None
+    return None
+
+
 def release_yukle(yol, ad, tip):
     rel = gh(f"https://api.github.com/repos/{REPO}/releases/tags/yt-senkron")
     with open(yol, "rb") as f:
-        gh(f"https://uploads.github.com/repos/{REPO}/releases/{rel['id']}/assets?name={ad}", f.read(), "POST", tip)
+        veri = f.read()
+    url = f"https://uploads.github.com/repos/{REPO}/releases/{rel['id']}/assets?name={ad}"
+    try:
+        gh(url, veri, "POST", tip)
+    except urllib.error.HTTPError as e:
+        govde = e.read().decode("utf-8", "replace")
+        if e.code != 422 or "already_exists" not in govde:
+            print(f"[yükleme hatası] {ad}: {e.code} {govde[:300]}")
+            raise
+        # Önceki çalışma dosyayı yükleyip kuyruğu kaydedememiş: eskisini silip yenisini koy.
+        eski = varlik_bul(rel["id"], ad)
+        if eski is None:
+            raise
+        print("[üzerine yazılıyor]", ad)
+        gh(f"https://api.github.com/repos/{REPO}/releases/assets/{eski}", method="DELETE")
+        gh(url, veri, "POST", tip)
 
 
 def baslik_cikar(caption):
